@@ -1,6 +1,6 @@
 %global commit0 ca7ce7b70a605b41a9933991de13cbfdee251a78
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 9
+%global bumpver 10
 
 Name:    calendarsupport
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -35,6 +35,7 @@ BuildRequires:  cmake(Qt6Test)
 BuildRequires:  cmake(Qt6Widgets)
 
 Obsoletes:      kf5-%{name} < 24.01.75
+Obsoletes:      kcalutils < 27.03.70
 
 %description
 %{summary}.
