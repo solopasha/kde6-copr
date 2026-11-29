@@ -1,6 +1,6 @@
-%global commit0 9dc02a831d9ba18be8b2137b71e7c876dd452d7d
+%global commit0 46bc5388f3becc07c6ffd21802d2fa87386334df
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 8
+%global bumpver 9
 
 Name:           messagelib
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -80,18 +80,19 @@ Obsoletes:      kf5-%{name} < 24.01.80
 Summary:        Development files for %{name}
 Conflicts:      kf5-%{name}-devel < 23.08.3-2
 Requires:       %{name}%{?_isa} = %{version}-%{release}
+Requires:       cmake(KF6Contacts)
 Requires:       cmake(KF6Mime)
+Requires:       cmake(KF6Service)
+Requires:       cmake(KF6TextAutoCorrectionWidgets)
+Requires:       cmake(KPim6Akonadi)
+Requires:       cmake(KPim6AkonadiMime)
+Requires:       cmake(KPim6IdentityManagementWidgets)
+Requires:       cmake(KPim6Libkleo)
 Requires:       cmake(KPim6MessageCore)
-Requires:       cmake(KPim6TemplateParser)
 Requires:       cmake(KPim6PimCommon)
 Requires:       cmake(KPim6PimCommonAkonadi)
-Requires:       cmake(KPim6Akonadi)
-Requires:       cmake(KPim6IdentityManagementWidgets)
-Requires:       cmake(KPim6AkonadiMime)
-Requires:       cmake(KPim6Libkleo)
-Requires:       cmake(KF6TextAutoCorrectionWidgets)
-Requires:       cmake(KF6Contacts)
-Requires:       cmake(KF6Service)
+Requires:       cmake(KPim6TemplateParser)
+Requires:       cmake(KPim6TextEdit)
 Requires:       cmake(Qt6WebEngineWidgets)
 %description    devel
 %{summary}.

@@ -1,6 +1,6 @@
-%global commit0 d1ac1b400bbf77e1cb773427a390c63ddf637845
+%global commit0 90a6c3f1399c61781cc2ed4b10787f18a4eca235
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 7
 
 Name:           merkuro
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -43,7 +43,6 @@ BuildRequires:  cmake(KPim6AkonadiCalendar)
 BuildRequires:  cmake(KPim6AkonadiContactCore)
 BuildRequires:  cmake(KPim6AkonadiMime)
 BuildRequires:  cmake(KPim6AkonadiSearch)
-BuildRequires:  cmake(KPim6CalendarUtils)
 BuildRequires:  cmake(KPim6IdentityManagementQuick)
 BuildRequires:  cmake(KPim6Libkdepim)
 BuildRequires:  cmake(KPim6MailCommon)

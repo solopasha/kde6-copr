@@ -1,6 +1,6 @@
-%global commit0 8b05728ffb12be6a0dc89a8fda79100cecb01e40
+%global commit0 517f79a6ccafa63e13f5c19d3b6005ca1556312c
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
 %bcond backend_ufw %[%{undefined rhel}]
 

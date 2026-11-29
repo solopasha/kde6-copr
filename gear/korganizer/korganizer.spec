@@ -1,6 +1,6 @@
 %global commit0 e7b854c92b25a06cb128cf1ff6ff5d0999c585ca
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 7
 
 #global tests 1
 
@@ -41,7 +41,6 @@ BuildRequires: cmake(KPim6Akonadi)
 BuildRequires: cmake(KPim6AkonadiCalendar)
 BuildRequires: cmake(KPim6AkonadiContactWidgets)
 BuildRequires: cmake(KPim6CalendarSupport)
-BuildRequires: cmake(KPim6CalendarUtils)
 BuildRequires: cmake(KPim6EventViews)
 BuildRequires: cmake(KPim6IncidenceEditor)
 BuildRequires: cmake(KPim6KontactInterface)

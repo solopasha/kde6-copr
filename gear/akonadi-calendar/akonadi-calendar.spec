@@ -1,6 +1,6 @@
 %global commit0 0a8b9aac4f1ad50d13a3870781e71c2c3dcd41c0
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 5
+%global bumpver 6
 
 #global tests 1
 
@@ -29,7 +29,6 @@ BuildRequires:  cmake(KF6XmlGui)
 BuildRequires:  cmake(KPim6Akonadi)
 BuildRequires:  cmake(KPim6AkonadiContactCore)
 BuildRequires:  cmake(KPim6AkonadiMime)
-BuildRequires:  cmake(KPim6CalendarUtils)
 BuildRequires:  cmake(KPim6IdentityManagementCore)
 BuildRequires:  cmake(KPim6Libkleo)
 BuildRequires:  cmake(KPim6MailTransport)

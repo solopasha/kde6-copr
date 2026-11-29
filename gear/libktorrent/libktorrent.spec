@@ -1,6 +1,6 @@
-%global commit0 0395d081fe0a2dc838ea38a6617494f3577c0dbf
+%global commit0 45e91feb70914e9140f8fce67143f4c684758e70
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 7
 
 Name:           libktorrent
 Summary:        Torrent downloading library for KDE 6 applications
