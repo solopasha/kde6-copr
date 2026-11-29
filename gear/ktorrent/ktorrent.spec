@@ -1,6 +1,6 @@
-%global commit0 a6bd2bbf9bb09021b2b6de0dbe4fa136981c1d61
+%global commit0 f9508068c04d9d26ecac6ff0f1c406130969eeed
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 Name:    ktorrent
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

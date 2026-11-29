@@ -1,6 +1,6 @@
-%global commit0 999069cc8895fe79812cfe37e48647ff42081114
+%global commit0 46b4a005960cb2c82d53b6a47f569080c148408a
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:    khelpcenter
 Summary: Show documentation for KDE applications

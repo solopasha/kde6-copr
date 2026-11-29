@@ -1,6 +1,6 @@
-%global commit0 f8ab114472dd34b76dd61657a5a82668298753bd
+%global commit0 b8348d718f985dd116e7ce859dbf696dbb923170
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
 Name:    mailcommon
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -31,18 +31,19 @@ BuildRequires:  cmake(KF6TextCustomEditor)
 BuildRequires:  cmake(KF6WidgetsAddons)
 BuildRequires:  cmake(KF6XmlGui)
 
+BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KPim6Akonadi)
 BuildRequires:  cmake(KPim6AkonadiContactWidgets)
 BuildRequires:  cmake(KPim6AkonadiMime)
 BuildRequires:  cmake(KPim6IdentityManagementCore)
 BuildRequires:  cmake(KPim6Libkdepim)
+BuildRequires:  cmake(KPim6Libkleo)
 BuildRequires:  cmake(KPim6MailImporter)
 BuildRequires:  cmake(KPim6MailTransport)
 BuildRequires:  cmake(KPim6MessageComposer)
 BuildRequires:  cmake(KPim6MessageCore)
 BuildRequires:  cmake(KPim6MessageList)
 BuildRequires:  cmake(KPim6MessageViewer)
-BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KPim6PimCommonActivities)
 BuildRequires:  cmake(KPim6PimCommonAkonadi)
 BuildRequires:  cmake(KPim6TemplateParser)

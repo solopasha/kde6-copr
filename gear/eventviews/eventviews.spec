@@ -1,6 +1,6 @@
 %global commit0 8a434f2aef1ed2f1654738a9560e58961ff9551b
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
 Name:    eventviews
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -29,7 +29,6 @@ BuildRequires:  cmake(KF6Service)
 BuildRequires:  cmake(KPim6Akonadi)
 BuildRequires:  cmake(KPim6AkonadiCalendar)
 BuildRequires:  cmake(KPim6CalendarSupport)
-BuildRequires:  cmake(KPim6CalendarUtils)
 BuildRequires:  cmake(KPim6Libkdepim)
 BuildRequires:  cmake(KF6Mime)
 
@@ -49,7 +48,6 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       cmake(KPim6Akonadi)
 Requires:       cmake(KPim6CalendarSupport)
 Requires:       cmake(KF6CalendarCore)
-Requires:       cmake(KPim6CalendarUtils)
 Requires:       cmake(KPim6AkonadiCalendar)
 %description    devel
 The %{name}-devel package contains libraries and header files for

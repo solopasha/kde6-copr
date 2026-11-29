@@ -1,6 +1,6 @@
-%global commit0 1ba96ab6020b047a35ce3c73676f424864ab2126
+%global commit0 471ae1318d816ea19d32159e07e8d3a12876ed26
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework knotifyconfig
 

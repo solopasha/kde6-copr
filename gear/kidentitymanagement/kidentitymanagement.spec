@@ -1,6 +1,6 @@
-%global commit0 5d0f3c2319fb5c4c9dcc4aa9077dcf92d35eff8e
+%global commit0 1d4831c6324f1facad2e7c7a4e8904bd3479d68b
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
 Name:    kidentitymanagement
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -18,13 +18,8 @@ BuildRequires:  cmake(KF6Codecs)
 BuildRequires:  cmake(KF6Config)
 BuildRequires:  cmake(KF6CoreAddons)
 BuildRequires:  cmake(KF6I18n)
-BuildRequires:  cmake(KF6KIO)
 BuildRequires:  cmake(KF6KirigamiAddons)
-BuildRequires:  cmake(KF6TextCustomEditor)
-BuildRequires:  cmake(KF6TextWidgets)
-BuildRequires:  cmake(KF6XmlGui)
-
-BuildRequires:  cmake(KPim6TextEdit)
+BuildRequires:  cmake(KF6WidgetsAddons)
 
 BuildRequires:  cmake(Qt6Network)
 BuildRequires:  cmake(Qt6Quick)

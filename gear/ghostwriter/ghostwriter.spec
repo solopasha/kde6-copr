@@ -1,6 +1,6 @@
-%global commit0 2a555548c6ffcf7c1ac110abbe6e51d537257f62
+%global commit0 d18b8da40a70fc55b738dbf2add11522f0694c3a
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           ghostwriter
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

@@ -1,6 +1,6 @@
 %global commit0 12850c834db747f1fb9c79d124cce5584220331e
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 7
 
 Name:    incidenceeditor
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -27,9 +27,6 @@ BuildRequires:  cmake(KPim6Akonadi)
 BuildRequires:  cmake(KPim6AkonadiCalendar)
 BuildRequires:  cmake(KPim6AkonadiMime)
 BuildRequires:  cmake(KPim6CalendarSupport)
-BuildRequires:  cmake(KPim6CalendarSupport)
-BuildRequires:  cmake(KPim6CalendarUtils)
-BuildRequires:  cmake(KPim6CalendarUtils)
 BuildRequires:  cmake(KPim6EventViews)
 BuildRequires:  cmake(KPim6EventViews)
 BuildRequires:  cmake(KPim6IdentityManagementCore)
@@ -56,7 +53,6 @@ Obsoletes:      kf5-%{name}-devel < 24.01.75
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       cmake(KPim6EventViews)
 Requires:       cmake(KPim6CalendarSupport)
-Requires:       cmake(KPim6CalendarUtils)
 Requires:       cmake(KF6CalendarCore)
 Requires:       cmake(KF6Mime)
 Requires:       cmake(KPim6AkonadiMime)
