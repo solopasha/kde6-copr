@@ -1,6 +1,6 @@
-%global commit0 f61004a9a925b1336d1db7fe04ee006d8b541a94
+%global commit0 41227f6fed6cece2a19929a6a490729e8c391526
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 16
+%global bumpver 17
 
 %global framework oxygen-icons
 

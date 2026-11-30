@@ -1,6 +1,6 @@
-%global commit0 2d14b49fc7c5363ace91bb4a80978c2a5cb690b5
+%global commit0 af95fa69f12541d14401cde56b52ce96b9dc9e75
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 5
+%global bumpver 6
 
 %global framework baloo
 

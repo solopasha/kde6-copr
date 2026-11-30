@@ -1,6 +1,6 @@
-%global commit0 4cf8968c055c07020f73bb99da2beaa0a4dfe325
+%global commit0 16470213e963dbe2bb151d9aa7e7dd61c392fc4c
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 29
+%global bumpver 30
 
 %global base_name discover
 # enable snap support (or not)
@@ -191,6 +191,12 @@ Requires:       %{name} = %{version}-%{release}
 %description    appstream-preview
 %{summary}.
 
+%package        bigscreen
+Summary:        Plasma Discover UI for Plasma Bigscreen
+Requires:       %{name} = %{version}-%{release}
+%description    bigscreen
+%{summary}.
+
 %install
 %cmake_install
 
@@ -293,6 +299,10 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/*.desktop
 %{_kf6_datadir}/applications/org.kde.discover.appstreampreview.desktop
 %{_kf6_metainfodir}/org.kde.discover.appstreampreview.metainfo.xml
 %{_kf6_qtplugindir}/discover/appstream-preview-backend.so
+
+%files bigscreen
+%{_kf6_bindir}/plasma-discover-bigscreen
+%{_kf6_datadir}/applications/org.kde.discover.bigscreen.desktop
 
 %changelog
 %{?kde_snapshot_changelog_entry}
