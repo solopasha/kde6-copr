@@ -1,6 +1,6 @@
-%global commit0 1d4e6bc6e25cc60890a7777fbd7b2ef183b286b7
+%global commit0 8bd4598834180631b8fd16657c941d943cdd5105
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 57
+%global bumpver 58
 
 Name:           kwin
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -11,6 +11,7 @@ License:        BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND G
 URL:            https://invent.kde.org/plasma/kwin
 %plasma_source
 Patch:          25b1356ffcaa76089e165f7a2bd11fb29ee343e7.patch
+Patch:          revert-no-qpair.patch
 
 BuildRequires:  systemd-rpm-macros
 

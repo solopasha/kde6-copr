@@ -1,6 +1,6 @@
-%global commit0 f04c1d48d01afd651fcb23800b2012d59a594ff8
+%global commit0 d3ac42f3a0f9703480d7500a355062651e99d828
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 5
+%global bumpver 6
 
 %global klockd_name org.kde.kclockd
 %global orig_name org.kde.kclock

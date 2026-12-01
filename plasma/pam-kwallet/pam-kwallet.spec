@@ -1,6 +1,6 @@
-%global commit0 50c6fdbca4b15e3a0cfb1317bdfdfe6484485376
+%global commit0 ffe8062203de8386b83023d0f10fdd347c299879
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 %global base_name kwallet-pam
 

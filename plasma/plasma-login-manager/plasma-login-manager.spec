@@ -1,6 +1,6 @@
-%global commit0 69c48501abf37f016b2ecf5d66bd2cea0bbaf59a
+%global commit0 91b0d225ec94d9caa583b6008bad8bbbfdb59c02
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 21
+%global bumpver 22
 
 # Disable X11 for RHEL
 %bcond x11 %[%{undefined rhel}]
@@ -13,8 +13,10 @@ Summary:        QML based login manager from KDE
 
 URL:            https://invent.kde.org/plasma/plasma-login-manager
 %plasma_source
+Source3:        https://invent.kde.org/plasma/plasma-login-manager/-/raw/%{commit0}/src/daemon/pam_plasmalogin_loadkey/build.rs
 Patch:          relax-gettext-rs.patch
 Patch:          selinux.fix
+Patch:          update-bindgen.patch
 
 # README.scripts
 Source10:       README.scripts
@@ -117,9 +119,14 @@ Requires: qt6-filesystem
 %prep -a
 %cargo_prep
 find -name "Cargo.lock" -print -delete
+cp -p %{SOURCE3} src/daemon/pam_plasmalogin_loadkey/build.rs
+
 
 %generate_buildrequires
 pushd src/failure/ > /dev/null
+%cargo_generate_buildrequires
+popd > /dev/null
+pushd src/daemon/pam_plasmalogin_loadkey/ > /dev/null
 %cargo_generate_buildrequires
 
 %conf
@@ -210,7 +217,7 @@ desktop-file-validate %{buildroot}/%{_datadir}/applications/kcm_plasmalogin.desk
 %{_userunitdir}/plasma-wallpaper.service
 %dir %{_datadir}/plasmalogin
 %{_datadir}/plasmalogin/scripts/
-
+%{_pam_moduledir}/pam_plasmalogin_loadkey.so
 
 %files -n kcm-plasmalogin -f kcm_plasmalogin.lang
 %{_kf6_libexecdir}/kauth/kcmplasmalogin_authhelper

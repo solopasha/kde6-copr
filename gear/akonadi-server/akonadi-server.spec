@@ -1,6 +1,6 @@
-%global commit0 b6ee2233f0e9753044d1c53876b483da60e30eaa
+%global commit0 8c28abdc69b8b50b58f65e286d6afceb86f543ae
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 10
+%global bumpver 11
 
 %global base_name akonadi
 %global mysql mysql
@@ -218,7 +218,7 @@ fi
 # akonadi_knut_resource
 %{_kf6_bindir}/akonadi_knut_resource
 %{_kf6_datadir}/kf6/akonadi_knut_resource/
-%{_kf6_qtplugindir}/pim6/akonadi/config/knutconfig.so
+%{_kf6_qtplugindir}/pim6/akonadi/config/knutconfig*.so
 %{_userunitdir}/akonadi_control.service
 
 %files devel

@@ -1,6 +1,6 @@
-%global commit0 7591401c7939c6465ed523c67b1ba07ad496928a
+%global commit0 d125b78c3d103513dc991bc84fd438c5dbe13161
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 ## uncomment to enable bootstrap mode
 #global bootstrap 1
