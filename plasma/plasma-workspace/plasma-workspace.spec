@@ -1,6 +1,6 @@
-%global commit0 68afb78e8f027efd57b5ac13118f21fb3f91b7e3
+%global commit0 052e3e1037e0eca0b7ee869a808a73e8fc2ce65e
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 66
+%global bumpver 67
 
 Name:           plasma-workspace
 Summary:        Plasma workspace, applications and applets

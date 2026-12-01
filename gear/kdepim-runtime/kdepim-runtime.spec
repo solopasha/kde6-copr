@@ -1,6 +1,6 @@
-%global commit0 d6b0b4031f9a9f1fdf63d179c968b82f0929a381
+%global commit0 281e75af6c756c4bddd0acba5bc38eb46eae429c
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 9
+%global bumpver 10
 
 #global tests 1
 
@@ -31,6 +31,7 @@ BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6ItemModels)
 BuildRequires:  cmake(KF6KCMUtils)
 BuildRequires:  cmake(KF6KIO)
+BuildRequires:  cmake(KF6Kirigami)
 BuildRequires:  cmake(KF6Notifications)
 BuildRequires:  cmake(KF6NotifyConfig)
 BuildRequires:  cmake(KF6TextCustomEditor)
@@ -55,12 +56,16 @@ BuildRequires:  cmake(Qt6DBus)
 BuildRequires:  cmake(Qt6Keychain)
 BuildRequires:  cmake(Qt6Network)
 BuildRequires:  cmake(Qt6NetworkAuth)
+BuildRequires:  cmake(Qt6Qml)
+BuildRequires:  cmake(Qt6Quick)
+BuildRequires:  cmake(Qt6QuickControls2)
 BuildRequires:  cmake(Qt6Test)
 BuildRequires:  cmake(Qt6TextToSpeech)
 BuildRequires:  cmake(Qt6WebEngineWidgets)
 BuildRequires:  cmake(Qt6Widgets)
 
 BuildRequires:  boost-devel
+BuildRequires:  cmake(KF6KirigamiAddons)
 BuildRequires:  cmake(Qca-qt6)
 BuildRequires:  pkgconfig(libical)
 BuildRequires:  pkgconfig(libxml-2.0)
@@ -74,6 +79,7 @@ BuildRequires:  xorg-x11-server-Xvfb
 %endif
 
 Requires:       %{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
+Requires:       kf6-kirigami-addons%{?_isa}
 
 %description
 %{summary}.

@@ -1,0 +1,10 @@
+diff --git a/src/daemon/pam_plasmalogin_loadkey/Cargo.toml b/src/daemon/pam_plasmalogin_loadkey/Cargo.toml
+index 97cdc98d..77d627c1 100644
+--- a/src/daemon/pam_plasmalogin_loadkey/Cargo.toml
++++ b/src/daemon/pam_plasmalogin_loadkey/Cargo.toml
+@@ -10,4 +10,4 @@ edition = "2024"
+ crate-type = ["cdylib"]
+ 
+ [build-dependencies]
+-bindgen = "0.71.0"
++bindgen = "0.72.0"

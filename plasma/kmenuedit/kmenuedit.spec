@@ -1,6 +1,6 @@
-%global commit0 9333aa654e62edf96f7855e3c216cd62fc591f23
+%global commit0 18d27ee7d556183aac4ede8153ba742a2c130f25
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 Name:          kmenuedit
 Summary:       KDE menu editor
