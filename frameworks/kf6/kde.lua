@@ -52,7 +52,7 @@ function kde_maps:source_url(name, namespace, is_git)
     local source
 
     if is_git then
-        local git_source = macros._kde_git_source or "github"
+        local git_source = macros._kde_git_source or "invent"
         if git_source ~= "github" and git_source ~= "invent" then
             rpm.expand("%{error:unsupported _kde_git_source '" .. git_source ..
                 "'; expected github or invent}")
