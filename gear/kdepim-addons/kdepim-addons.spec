@@ -1,6 +1,6 @@
-%global commit0 e91a1c6a1e1548cab1863781ea590a0140727478
+%global commit0 d88b54d3f5d034a62cebcbae6c46ffe813bdc2a0
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 14
+%global bumpver 15
 
 Name:    kdepim-addons
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -118,6 +118,7 @@ export CARGO_HOME=.cargo
 %{_kf6_bindir}/kmail_*.sh
 %{_kf6_datadir}/config.kcfg/webengineurlinterceptoradblock.kcfg
 %{_kf6_datadir}/knotifications6/akonadimcpprotocol.notifyrc
+%{_kf6_datadir}/mcp-servers/org.kde.akonadimcpprotocol.mcpserver.desktop
 %{_kf6_datadir}/qlogging-categories6/*%{name}.*
 %{_kf6_libdir}/libadblockplugin.so.6{,.*}
 %{_kf6_libdir}/libakonadidatasetools.so.6{,.*}
@@ -139,7 +140,6 @@ export CARGO_HOME=.cargo
 %{_kf6_sysconfdir}/xdg/autostart/org.kde.akonadimcpprotocol.desktop
 %{_kf6_sysconfdir}/xdg/kmail.antispamrc
 %{_kf6_sysconfdir}/xdg/kmail.antivirusrc
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}

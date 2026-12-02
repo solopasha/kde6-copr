@@ -1,6 +1,6 @@
-%global commit0 4f2b2553b3da49bbc3b02eacc02d1217c76b3fd7
+%global commit0 49ba34ed32510bbb9925f74089284c7a3a90c0ab
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 7
 
 Name:    kpimtextedit
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

@@ -1,6 +1,6 @@
-%global commit0 a0115ae9810af1a8ea5fba7afb35bf31a9d29f7d
+%global commit0 456c162e912c47c4f4d8527a2cd1909585b35b7f
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 7
 
 Name:    mimetreeparser
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

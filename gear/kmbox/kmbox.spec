@@ -1,6 +1,6 @@
-%global commit0 67a0780a179498c24061b304ef8946f1e80cb155
+%global commit0 c13835e0a9929df29bc7a1fc7643fa3787404b31
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 Name:    kmbox
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

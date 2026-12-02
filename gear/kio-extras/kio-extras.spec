@@ -1,6 +1,6 @@
-%global commit0 2787f23f49bbabc13ef69926f74db817206b6a2c
+%global commit0 59b0a050e4fd06ed1a419a29af4501d83ea714e9
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
 Name:    kio-extras
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
