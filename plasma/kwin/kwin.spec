@@ -11,7 +11,6 @@ License:        BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND G
 URL:            https://invent.kde.org/plasma/kwin
 %plasma_source
 Patch:          25b1356ffcaa76089e165f7a2bd11fb29ee343e7.patch
-Patch:          revert-no-qpair.patch
 
 BuildRequires:  systemd-rpm-macros
 
@@ -59,7 +58,6 @@ BuildRequires:  cmake(Plasma)
 BuildRequires:  cmake(PlasmaActivities)
 
 BuildRequires:  cmake(PlasmaWaylandProtocols)
-BuildRequires:  cmake(QAccessibilityClient6)
 BuildRequires:  hwdata-devel
 BuildRequires:  libcap-devel
 BuildRequires:  libX11-devel
