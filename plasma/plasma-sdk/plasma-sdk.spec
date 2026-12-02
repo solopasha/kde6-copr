@@ -1,6 +1,6 @@
-%global commit0 6ad3c81f06bbc365d95bd6831b35bd7b8f6701f1
+%global commit0 cb9f955c4a5fef08f2a9dc6f112788e5d503b218
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:           plasma-sdk
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}

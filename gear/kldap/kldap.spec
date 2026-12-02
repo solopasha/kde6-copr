@@ -1,6 +1,6 @@
-%global commit0 272ec7ce96f9b9b8fe355b708ca4e2b7cebf03ef
+%global commit0 0fc9695ce5514812f97c07141f2bd7c76a72a9a6
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
 Name:    kldap
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

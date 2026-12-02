@@ -1,6 +1,6 @@
-%global commit0 1d4831c6324f1facad2e7c7a4e8904bd3479d68b
+%global commit0 65126de23713958313f0a2686f6cadc3b2f1110a
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 8
+%global bumpver 9
 
 Name:    kidentitymanagement
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

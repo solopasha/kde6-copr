@@ -1,6 +1,6 @@
-%global commit0 3b4f734a6d7b3d83e4f6957bacdb25abd8b4ea4c
+%global commit0 0789816c6eb4fef9c4eaea751ce82d8b11c0013a
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:    kde-dev-utils
 Summary: Utilities for developers using KDE
@@ -29,6 +29,8 @@ BuildRequires:  cmake(KF6WidgetsAddons)
 BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6Designer)
 BuildRequires:  cmake(Qt6UiTools)
+BuildRequires:  cmake(Qt6Widgets)
+BuildRequires:  qt6-qtbase-private-devel
 
 Requires:       kpartloader = %{version}-%{release}
 Requires:       kuiviewer = %{version}-%{release}
@@ -65,14 +67,18 @@ Requires:  %{name}-common = %{version}-%{release}
 %{summary}.
 
 %package -n kuiviewer
-Summary: Displays designer UI files 
+Summary: Displays designer UI files
 Obsoletes: kdesdk-kuiviewer < 4.10.80
 Obsoletes: kde-dev-utils-kuiviewer < 17.03
 Provides:  kde-dev-utils-kuiviewer = %{version}-%{release}
 Requires:  %{name}-common = %{version}-%{release}
-%description -n kuiviewer 
+%description -n kuiviewer
 %{summary}.
 
+%package -n qpermission-simulator
+Summary: Qt plugin for interactive testing of application permission flows
+%description -n qpermission-simulator
+%{summary}.
 
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
@@ -113,6 +119,9 @@ desktop-file-validate %{buildroot}/%{_kf6_datadir}/applications/org.kde.kuiviewe
 %{_kf6_metainfodir}/org.kde.kuiviewer.metainfo.xml
 %{_kf6_metainfodir}/org.kde.kuiviewerpart.metainfo.xml
 
+%files -n qpermission-simulator
+%{_kf6_bindir}/qpermission-simulator
+%{_kf6_libdir}/qpermission-simulator/
 
 %changelog
 %{?kde_snapshot_changelog_entry}
@@ -306,7 +315,7 @@ desktop-file-validate %{buildroot}/%{_kf6_datadir}/applications/org.kde.kuiviewe
 - 20.04.1
 
 * Sat May 02 2020 Troy Dawson <tdawson@redhat.com> - 19.12.3-2
-- Added metainfo files 
+- Added metainfo files
 
 * Sat Mar 07 2020 Rex Dieter <rdieter@fedoraproject.org> - 19.12.3-1
 - 19.12.3

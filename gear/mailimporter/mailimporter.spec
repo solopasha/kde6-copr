@@ -1,6 +1,6 @@
-%global commit0 12f1a0e840725867303385b05e752fd3532dde03
+%global commit0 a559ff96249b68b685cd51ea5da2a7d53850a2ab
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 Name:    mailimporter
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

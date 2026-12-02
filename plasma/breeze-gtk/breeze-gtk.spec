@@ -1,6 +1,6 @@
-%global commit0 6eec510700ec9fcf493bf7b7de330dfac3dfb5f5
+%global commit0 51132e1f40400c1431fd07d38f922f80766a1a79
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:           breeze-gtk
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}

@@ -1,6 +1,6 @@
-%global commit0 032b4bdac844114743d9dd27a7ae0be992f8cc61
+%global commit0 1ccc2e14417d10f5b1bffdc50b501856f7686d0b
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 Name:    libgravatar
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
