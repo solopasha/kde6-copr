@@ -20,14 +20,15 @@ skip_if_unavailable=False
 gpgcheck=1
 gpgkey=https://download.copr.fedorainfracloud.org/results/solopasha/playground/pubkey.gpg
 repo_gpgcheck=0
-enabled=1
-enabled_metadata=1
+enabled=0
+enabled_metadata=0
 includepkgs=gh
 EOF
 
 RUN rm /usr/share/dnf5/repos.d/fedora-cisco-openh264.repo && \
     dnf -y in /tmp/rpms/kf6-resultdir/kf6-srpm-macros*.rpm && \
     dnf -y up && dnf -y in --nodocs --setopt=install_weak_deps=False \
+    --enablerepo=copr:copr.fedorainfracloud.org:solopasha:playground \
     'dnf5-command(repoclosure)' \
     binutils \
     bsdtar \
