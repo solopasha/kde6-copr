@@ -1,6 +1,6 @@
-%global commit0 486242b2b3c4854a5cf5a71f433deb0ec6157f2f
+%global commit0 d0056ad0911474c754f44c48c0c6be073247365f
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
 Name:           kirigami-app-components
 Version:        1.1.1%{?bumpver:^%{bumpver}.git%{shortcommit0}}

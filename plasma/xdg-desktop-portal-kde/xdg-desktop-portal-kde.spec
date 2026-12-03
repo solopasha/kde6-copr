@@ -1,6 +1,6 @@
-%global commit0 8cdc9bd171703cf4f5aced20ff96208e8f65967e
+%global commit0 6cfc998fd62bd2ecacde480adebc682b1a9cd93e
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 14
+%global bumpver 15
 
 Name:           xdg-desktop-portal-kde
 Summary:        Backend implementation for xdg-desktop-portal using Qt/KF5
@@ -47,6 +47,26 @@ BuildRequires:  pkgconfig(libei-1.0)
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(wayland-protocols)
 BuildRequires:  pkgconfig(xkbcommon)
+
+BuildRequires:  qt6qml(org.kde.iconthemes)
+BuildRequires:  qt6qml(org.kde.ki18n)
+BuildRequires:  qt6qml(org.kde.kcmutils)
+BuildRequires:  qt6qml(org.kde.pipewire)
+BuildRequires:  qt6qml(org.kde.kirigamiaddons.components)
+BuildRequires:  qt6qml(org.kde.kquickcontrols)
+BuildRequires:  qt6qml(org.kde.kitemmodels)
+# <resolverskip>
+BuildRequires:  qt6qml(org.kde.taskmanager)
+
+Requires:       qt6qml(org.kde.iconthemes)
+Requires:       qt6qml(org.kde.ki18n)
+Requires:       qt6qml(org.kde.kcmutils)
+Requires:       qt6qml(org.kde.pipewire)
+Requires:       qt6qml(org.kde.kirigamiaddons.components)
+Requires:       qt6qml(org.kde.kquickcontrols)
+Requires:       qt6qml(org.kde.kitemmodels)
+Requires:       qt6qml(org.kde.taskmanager)
+
 
 Requires:       xdg-desktop-portal
 # See https://bugzilla.redhat.com/show_bug.cgi?id=2240211

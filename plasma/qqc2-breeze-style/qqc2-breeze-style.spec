@@ -1,6 +1,6 @@
-%global commit0 c0df430c2a20eef67d77fa635a6c92f5a898689f
+%global commit0 e6f832b1ede4b73ba6d408ad45dbd4aa51f4ac42
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 10
+%global bumpver 11
 
 Name:           qqc2-breeze-style
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}
