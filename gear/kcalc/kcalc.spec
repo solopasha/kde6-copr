@@ -1,6 +1,6 @@
-%global commit0 03c170dcab7be488554ba0291122c085c6ea473b
+%global commit0 88fbb9fa55fd9801b78621f1011ac63aded644cb
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:           kcalc
 Summary:        Scientific Calculator

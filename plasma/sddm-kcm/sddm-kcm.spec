@@ -1,6 +1,6 @@
-%global commit0 e61afa2e8af6f8caaf651a08f44757e11da602bc
+%global commit0 a5541a3b840c46c480d7660542e710c02123a9bf
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 Name:           sddm-kcm
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}

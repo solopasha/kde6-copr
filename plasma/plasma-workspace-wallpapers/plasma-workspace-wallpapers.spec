@@ -1,6 +1,6 @@
-%global commit0 4e46cfb320b2a2f1929b3eac2e3fe40a64bb7e9d
+%global commit0 b9f8e1df00204fb51463e44388fe6bf0a5618584
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           plasma-workspace-wallpapers
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}

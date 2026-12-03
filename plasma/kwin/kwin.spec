@@ -1,6 +1,6 @@
-%global commit0 e38ec28d52c7c27dde328f393d9198aea6f1a7bb
+%global commit0 cf2db8e8a409aaf10599f45bedc3a95527505011
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 60
+%global bumpver 61
 
 Name:           kwin
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}

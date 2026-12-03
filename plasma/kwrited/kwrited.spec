@@ -1,6 +1,6 @@
-%global commit0 f3d756ea260b01bf55057cea0cd1f369394a5472
+%global commit0 5121229ac35c704409c24e3b583ab1e97c3d4b2a
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           kwrited
 Summary:        KDE Write Daemon
