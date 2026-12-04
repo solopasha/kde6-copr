@@ -1,11 +1,11 @@
-%global commit0 f366aa9e317c5192cdeec828908f0fdd13b51613
+%global commit0 dbcef3c7ef8c71f600d68981404ef0347a544ce6
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 1
 
 %global framework knotifications
 
 Name:           kf6-%{framework}
-Version:        6.33.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        KDE Frameworks 6 Tier 2 solution with abstraction for system notifications
 License:        BSD-3-Clause AND CC0-1.0 AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-3.0-only AND LicenseRef-KDE-Accepted-LGPL

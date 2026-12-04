@@ -1,11 +1,11 @@
-%global commit0 ff80a99de522f1ba245c06185ff25b26c7dc4ee4
+%global commit0 804e7b6548b4a7097ae1aff8d82f73013fead2fa
 %global shortcommit0 %{sub %{commit0} 1 7}
 %global bumpver 1
 
 %global framework kitemviews
 
 Name:           kf6-%{framework}
-Version:        6.33.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        KDE Frameworks 6 Tier 1 addon with item views
 License:        CC0-1.0 AND GPL-2.0-or-later AND LGPL-2.0-only AND LGPL-2.0-or-later

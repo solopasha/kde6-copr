@@ -1,7 +1,7 @@
 Name:           kf6
 # This version MUST remain in sync with KF6 versions!
-Version:        6.33.0~
-Release:        2%{?dist}
+Version:        6.34.0~
+Release:        1%{?dist}
 Summary:        Filesystem and RPM macros for KDE Frameworks 6
 License:        BSD-3-Clause
 URL:            http://www.kde.org
@@ -122,6 +122,9 @@ install -Dpm0644 %{_sourcedir}/kde.lua %{buildroot}%{_rpmluadir}/fedora/srpm/kde
 %files qch
 
 %changelog
+* Fri Dec 04 2026 Pavel Solovev <daron439@gmail.com> - 6.34.0~-1
+- new version
+
 * Tue Dec 01 2026 Pavel Solovev <daron439@gmail.com> - 6.33.0~-2
 - rebuilt
 

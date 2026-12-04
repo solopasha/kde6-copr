@@ -1,11 +1,11 @@
-%global commit0 5e732414679bf7c0ce0fc2b6be62b8791d5895db
+%global commit0 e1bc9a3c4661e8ceeacd4be613efaf5714de1727
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 1
 
 %global framework extra-cmake-modules
 
 Name:           extra-cmake-modules
-Version:        6.33.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        Extra modules and scripts for CMake
 

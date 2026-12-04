@@ -1,11 +1,11 @@
-%global commit0 071cd57f1befb7503dde259430f5161ecb204df4
+%global commit0 faa3b6b9a53c608de77ee68546d38d74eef9c4e8
 %global shortcommit0 %{sub %{commit0} 1 7}
 %global bumpver 1
 
 %global framework kdav
 
 Name:           kf6-%{framework}
-Version:        6.33.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        A DAV protocol implementation with KJobs
 

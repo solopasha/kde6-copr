@@ -1,11 +1,11 @@
-%global commit0 aa5b9afed1f1f22f76d0c8752236a63b1c01d599
+%global commit0 dce6017fe74773a0bd5692a4825e3c574726a429
 %global shortcommit0 %{sub %{commit0} 1 7}
 %global bumpver 1
 
 %global framework kpty
 
 Name:           kf6-%{framework}
-Version:        6.33.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        KDE Frameworks 6 Tier 2 module providing Pty abstraction
 
