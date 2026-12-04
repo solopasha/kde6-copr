@@ -1,12 +1,12 @@
-%global commit0 c68cab4885a64de579b3f195d3ffb968ef5877ba
+%global commit0 a99d9aa0ad6fbbc570e54c5add28203ef0711b7f
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 1
 
 %global framework kservice
 
 Name:           kf6-%{framework}
 Summary:        KDE Frameworks 6 Tier 3 solution for advanced plugin and service introspection
-Version:        6.33.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 
 # The following licenses are in the LICENSES folder but go unused: GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only, LicenseRef-KDE-Accepted-GPL

@@ -1,11 +1,11 @@
-%global commit0 02ad2d839c7169332bf06a8c968b3ea0a41581ef
+%global commit0 e5332a3e89cd6def535ec8738446985b8a4f4212
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 1
 
 %global framework karchive
 
 Name:           kf6-%{framework}
-Version:        6.33.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        KDE Frameworks 6 Tier 1 addon with archive functions
 License:        LGPL-2.0-or-later AND BSD-2-Clause

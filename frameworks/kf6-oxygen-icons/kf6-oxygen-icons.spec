@@ -1,11 +1,11 @@
-%global commit0 14709a13768d842b9d6fecff3ec2ae06a25e167b
+%global commit0 ccb3149bab5291fdb107d47e1208052784b63bce
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 21
+%global bumpver 1
 
 %global framework oxygen-icons
 
 Name:           kf6-oxygen-icons
-Version:        6.33.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        Oxygen icon theme
 

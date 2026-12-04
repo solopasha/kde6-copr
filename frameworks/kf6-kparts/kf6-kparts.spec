@@ -1,11 +1,11 @@
-%global commit0 b229d202d49f4c6e6ff0c3853b9cf5633d3a86ac
+%global commit0 9f6bf2c1e147937efffd0ac361306b6db11d543e
 %global shortcommit0 %{sub %{commit0} 1 7}
 %global bumpver 1
 
 %global framework kparts
 
 Name:           kf6-%{framework}
-Version:        6.33.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        KDE Frameworks 6 Tier 3 solution for KParts
 

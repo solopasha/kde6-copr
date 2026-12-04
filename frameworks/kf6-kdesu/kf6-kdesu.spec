@@ -1,11 +1,11 @@
-%global commit0 5014737a64a34114583387a0233ef2573cbe1eef
+%global commit0 38e100e5646fdbd478ae7e6d30ef26e9ca4586d0
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 1
 
 %global framework kdesu
 
 Name:           kf6-%{framework}
-Version:        6.33.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        User interface for running shell commands with root privileges
 

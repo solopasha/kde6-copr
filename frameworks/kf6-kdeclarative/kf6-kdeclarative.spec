@@ -1,11 +1,11 @@
-%global commit0 d78b9b5bfd1b4fd7f0e4db41960e8751373a983c
+%global commit0 e656cf072b3e5568552727d27d4272ed8470d530
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 1
 
 %global framework kdeclarative
 
 Name:           kf6-%{framework}
-Version:        6.33.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        Integration of QML and KDE work spaces
 

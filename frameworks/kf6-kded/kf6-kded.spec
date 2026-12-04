@@ -1,11 +1,11 @@
-%global commit0 9614c216d396f1d17f0a9b95de448d7f4e534bec
+%global commit0 9c90506b2f18a37e7bec652e013bb37e7e9a60a2
 %global shortcommit0 %{sub %{commit0} 1 7}
 %global bumpver 1
 
 %global framework kded
 
 Name:           kf6-%{framework}
-Version:        6.33.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        KDE Frameworks 6 Tier 3 addon with extensible daemon for system-level services
 
