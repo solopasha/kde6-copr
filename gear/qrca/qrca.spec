@@ -1,6 +1,6 @@
-%global commit0 418840c33a77bb7e5f7f550b0b7c5ab9803bc663
+%global commit0 9a2676f829ca72f66144fb429e664993430b6fef
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 Name:           qrca
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

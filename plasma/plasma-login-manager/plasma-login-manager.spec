@@ -1,6 +1,6 @@
-%global commit0 69c48501abf37f016b2ecf5d66bd2cea0bbaf59a
+%global commit0 120e8743e63028f7fa76ac74e6d170b9d2b11343
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 23
+%global bumpver 24
 
 # Disable X11 for RHEL
 %bcond x11 %[%{undefined rhel}]
