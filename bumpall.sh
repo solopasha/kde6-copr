@@ -17,6 +17,8 @@ fi
 
 exclude_packages=(
     kf6.spec
+    plasma-pa.spec
+    plasma-login-manager.spec
 )
 
 IFS=" " read -r -a exclude_rendered <<< "$(printf -- "--exclude=%s " "${exclude_packages[@]}")"
