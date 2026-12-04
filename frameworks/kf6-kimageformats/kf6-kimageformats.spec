@@ -1,6 +1,6 @@
 %global commit0 a8f9cf268725278a96ee14c93b33b8d66c8dc065
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework kimageformats
 
@@ -28,6 +28,7 @@ BuildRequires:  pkgconfig(libjxl)
 BuildRequires:  pkgconfig(libraw_r)
 BuildRequires:  pkgconfig(libraw)
 BuildRequires:  pkgconfig(zlib)
+BuildRequires:  jxrlib-devel
 
 %package        devel
 Summary:        Development files for %{name}
@@ -55,6 +56,7 @@ image formats.
 %{_kf6_qtplugindir}/imageformats/kimg_iff.so
 %{_kf6_qtplugindir}/imageformats/kimg_jp2.so
 %{_kf6_qtplugindir}/imageformats/kimg_jxl.so
+%{_kf6_qtplugindir}/imageformats/kimg_jxr.so
 %{_kf6_qtplugindir}/imageformats/kimg_kra.so
 %{_kf6_qtplugindir}/imageformats/kimg_pcx.so
 %{_kf6_qtplugindir}/imageformats/kimg_pfm.so
