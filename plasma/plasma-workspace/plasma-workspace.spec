@@ -1,6 +1,6 @@
-%global commit0 e54f59536c40c613723413d609ae257da875a4f1
+%global commit0 989208adb79f16b806ee06bad10a4b20430aa74f
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 70
+%global bumpver 71
 
 Name:           plasma-workspace
 Summary:        Plasma workspace, applications and applets
@@ -452,8 +452,6 @@ fi
 %{_kf6_datadir}/polkit-1/actions/org.kde.fontinst.policy
 %{_kf6_datadir}/qlogging-categories6/*.categories
 %{_kf6_datadir}/solid/
-%dir %{_kf6_datadir}/timezonefiles
-%{_kf6_datadir}/timezonefiles/timezones.json
 %{_kf6_datadir}/xdg-desktop-portal/kde-portals.conf
 %{_kf6_datadir}/xdg-desktop-portal/portals/plasmanotify.portal
 %{_kf6_datadir}/zsh/site-functions/_plasmashell
