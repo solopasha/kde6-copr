@@ -1,6 +1,6 @@
-%global commit0 a0a13f0730ac06b8a3864f7bbb792dae8c948b19
+%global commit0 3f8a3df56fa96034d1fefc4aac149eda104dccf1
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 7
 
 Name:    kdebugsettings
 Summary: Application to choose which QLoggingCategory are displayed

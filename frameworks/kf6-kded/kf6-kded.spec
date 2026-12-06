@@ -1,6 +1,6 @@
-%global commit0 9c90506b2f18a37e7bec652e013bb37e7e9a60a2
+%global commit0 43544e015a44cb7dc024a01783a289f8429fcb5a
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework kded
 
