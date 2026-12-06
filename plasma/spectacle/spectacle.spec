@@ -1,6 +1,6 @@
-%global commit0 c0cb6ad359529aa4ce402388e759550fe8ea112b
+%global commit0 a669635f7b06a636e69b07dcb789434522df5188
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 23
+%global bumpver 24
 
 Name:           spectacle
 Summary:        Screenshot capture utility
