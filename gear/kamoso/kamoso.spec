@@ -1,6 +1,6 @@
-%global commit0 63b3184c4470274450326e0d995abc8d32f968dc
+%global commit0 1aa3e8ddcf5224a6e1829232ce88aec13ec89e04
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           kamoso
 Summary:        Application for taking pictures and videos from a webcam

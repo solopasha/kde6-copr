@@ -1,6 +1,6 @@
-%global commit0 83bcf3e8e5f09bc6ba6baf5b3ba4f61a26788b7d
+%global commit0 adc5a29b9dc4c6b61e387617300ed3d104c881fc
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:           keepsecret
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

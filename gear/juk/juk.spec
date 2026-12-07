@@ -1,6 +1,6 @@
-%global commit0 800850595301b966c1a6ab2a4319b3f96eb9c46c
+%global commit0 e9c8c968db4cf9283d9d5f7c81c00ecfea1761ec
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:    juk
 Summary: Music player

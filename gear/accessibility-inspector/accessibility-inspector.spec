@@ -1,6 +1,6 @@
-%global commit0 ac8ec0c2a38e0c88d77163d5e5cdf0d1310ce65f
+%global commit0 2d5663566ce2699052a0790819a14f30b2cea511
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:           accessibility-inspector
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
