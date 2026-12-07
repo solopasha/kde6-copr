@@ -1,6 +1,6 @@
-%global commit0 0d1145c983bed0fea12aa5ff7b51c1cf5341bb71
+%global commit0 6f1df6a56262526c9c798e268a2997edfec4ff27
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 13
+%global bumpver 14
 
 Name:           kscreen
 Epoch:          1
@@ -21,6 +21,7 @@ BuildRequires:  cmake(KF6DBusAddons)
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6KCMUtils)
 BuildRequires:  cmake(KF6KirigamiPlatform)
+BuildRequires:  cmake(KF6Service)
 BuildRequires:  cmake(KF6Svg)
 BuildRequires:  cmake(KF6WindowSystem)
 BuildRequires:  cmake(KF6XmlGui)
@@ -45,7 +46,6 @@ BuildRequires:  wayland-protocols-devel
 
 Requires:       kf6-kimageformats%{?_isa}
 Requires:       kf6-kitemmodels%{?_isa}
-Requires:       plasma5support%{?_isa} >= %{majmin_ver_kf6}
 
 %description
 KCM and KDED modules for managing displays in KDE.

@@ -1,6 +1,6 @@
-%global commit0 0388250fb1a518e281dfb38fbe2fe93d9e69373b
+%global commit0 b556fa6829ea3d9c096b96082d2d6a38a4d604b7
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:    kcolorchooser
 Summary: A color chooser 

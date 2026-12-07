@@ -1,6 +1,6 @@
-%global commit0 8d5c36a48c3088283dc89e978e627e7d5789e3d7
+%global commit0 76961658686f61030dd1dfd85e363fcc469340d8
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework kdoctools
 
