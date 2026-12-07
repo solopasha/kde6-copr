@@ -1,6 +1,6 @@
 %global commit0 e0b58fa64524461033623c6422e34fcc8e64a39c
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 11
+%global bumpver 12
 
 Name:           kde-gtk-config
 Summary:        Configure the appearance of GTK apps in KDE
@@ -39,6 +39,12 @@ Requires:       breeze-gtk-common
 BuildRequires:  xsettingsd
 Requires:       xsettingsd
 
+%package        preview
+Summary:        GTK4 theme preview for KDE
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+%description    preview
+%{summary}.
+
 %description
 This is a System Settings configuration module for configuring the
 appearance of GTK apps in KDE.
@@ -58,6 +64,8 @@ appearance of GTK apps in KDE.
 %{_kf6_libdir}/kconf_update_bin/remove_deprecated_gtk4_option_v2
 %{_kf6_plugindir}/kded-x11/gtkconfig_xsettings.so
 %{_kf6_plugindir}/kded/gtkconfig.so
+
+%files preview
 %{_libexecdir}/gtk4_preview
 
 %changelog
