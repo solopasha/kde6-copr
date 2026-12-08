@@ -1,6 +1,6 @@
-%global commit0 3f9abf9704efcdf41dad5526a0938a29086792eb
+%global commit0 c4fa65f3fe69be6ef958db25a0b30d7c6e1032f3
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 20
+%global bumpver 21
 
 Name:           plasma-keyboard
 Epoch:          1

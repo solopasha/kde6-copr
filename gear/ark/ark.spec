@@ -1,6 +1,6 @@
-%global commit0 50707a3022620b0aab0ef6e684b399eac106aca8
+%global commit0 f00aad691892acd6e6964c931046723063a0c544
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
 %if 0%{?fedora}
 %global p7zip 1
