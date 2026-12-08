@@ -1,6 +1,6 @@
-%global commit0 828f11fdc00e574177a0d4dd5d036cf2a6e79516
+%global commit0 e3589faa48ec892f357a63e11dc1af402a117670
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 7
 
 Name:    akonadi-mime
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

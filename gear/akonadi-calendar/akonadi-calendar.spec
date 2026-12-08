@@ -1,6 +1,6 @@
-%global commit0 4cae2f80bae94d41d8f7c8cd6a17025620d15e03
+%global commit0 5867ae8ad91581d725241af74eea572b4ba21652
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 8
+%global bumpver 9
 
 #global tests 1
 
@@ -22,19 +22,18 @@ BuildRequires:  cmake(KF6Crash)
 BuildRequires:  cmake(KF6DBusAddons)
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6KIO)
+BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KF6Notifications)
 BuildRequires:  cmake(KF6WidgetsAddons)
 BuildRequires:  cmake(KF6XmlGui)
 
 BuildRequires:  cmake(KPim6Akonadi)
 BuildRequires:  cmake(KPim6AkonadiContactCore)
+BuildRequires:  cmake(KPim6AkonadiContactWidgets)
 BuildRequires:  cmake(KPim6AkonadiMime)
 BuildRequires:  cmake(KPim6IdentityManagementCore)
 BuildRequires:  cmake(KPim6Libkleo)
 BuildRequires:  cmake(KPim6MailTransport)
-BuildRequires:  cmake(KPim6MessageComposer)
-BuildRequires:  cmake(KPim6MessageCore)
-BuildRequires:  cmake(KF6Mime)
 
 BuildRequires:  cmake(Qt6Test)
 

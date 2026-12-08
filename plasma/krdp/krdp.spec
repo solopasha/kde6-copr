@@ -1,6 +1,6 @@
-%global commit0 9aa8a884f9b89cd745cc82798cad13c465c7c31c
+%global commit0 5f4ac9f781e45b530531c37e5d68e14a6ed6a970
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 19
+%global bumpver 20
 
 Name:           krdp
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}

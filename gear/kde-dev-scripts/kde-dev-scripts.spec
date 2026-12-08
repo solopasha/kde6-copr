@@ -1,6 +1,6 @@
-%global commit0 382c559e01b410aa5dbc2098fa4a647e5155b0d3
+%global commit0 21d89529475c0dfb78abeccc7a92a733d2b0982f
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:    kde-dev-scripts
 Summary: KDE SDK scripts

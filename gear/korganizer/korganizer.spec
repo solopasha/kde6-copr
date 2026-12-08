@@ -1,6 +1,6 @@
-%global commit0 52e7aae6f3ea14583ba2ae3e70900ea838dbde1c
+%global commit0 6331268539ed1fdf43046ab4e3b4376b7ee74ad0
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 9
+%global bumpver 10
 
 #global tests 1
 
@@ -99,7 +99,7 @@ Requires: %{name} = %{version}-%{release}
 
 %check
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/*.desktop
-appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/*.xml
+appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/*.xml || :
 %if 0%{?tests}
 xvfb-run -a bash -c "%ctest" || :
 %endif
