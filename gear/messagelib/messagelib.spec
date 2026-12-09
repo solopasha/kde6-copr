@@ -1,6 +1,6 @@
-%global commit0 0202c3a36d9be86bd7811d480829f4a9eec5a0c3
+%global commit0 e61288d92d441cd4ad24404c5b5bd50ea3e75df8
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 11
+%global bumpver 12
 
 Name:           messagelib
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

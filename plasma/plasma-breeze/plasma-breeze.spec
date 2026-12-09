@@ -1,6 +1,6 @@
-%global commit0 9c05e31109891c419511409503ee63ca567ebe27
+%global commit0 dcb00fdde9d4785ca2aa6ccd7193cd3bd34d9007
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
 %global base_name breeze
 

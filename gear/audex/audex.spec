@@ -1,6 +1,6 @@
-%global commit0 adca68f63d75693d34daed7d300184700c3a6983
+%global commit0 ba26cfab218bd2353a90b28485c6166bd3579a55
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:           audex
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -11,30 +11,28 @@ URL:            https://invent.kde.org/multimedia/audex
 %apps_source
 
 BuildRequires:  desktop-file-utils
-BuildRequires:  extra-cmake-modules
-BuildRequires:  gcc-c++
-BuildRequires:  gettext
-BuildRequires:  kf6-rpm-macros
 BuildRequires:  libappstream-glib
 
+BuildRequires:  cmake(Qt6Concurrent)
+BuildRequires:  cmake(Qt6Network)
 BuildRequires:  cmake(Qt6Widgets)
-BuildRequires:  cmake(Qt6Qml)
 
-BuildRequires:  cmake(KF6Config)
 BuildRequires:  cmake(KF6Completion)
+BuildRequires:  cmake(KF6Config)
 BuildRequires:  cmake(KF6CoreAddons)
 BuildRequires:  cmake(KF6Crash)
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6IconThemes)
-BuildRequires:  cmake(KF6KCMUtils)
 BuildRequires:  cmake(KF6KIO)
 BuildRequires:  cmake(KF6Solid)
 BuildRequires:  cmake(KF6TextWidgets)
 BuildRequires:  cmake(KF6WidgetsAddons)
 BuildRequires:  cmake(KF6XmlGui)
-BuildRequires:  cmake(KCddb6)
 
-BuildRequires:  libcdio-paranoia-devel
+BuildRequires:  lame-devel
+BuildRequires:  libopusenc-devel
+BuildRequires:  pkgconfig(flac)
+BuildRequires:  taglib-devel
 
 # encoder backends
 Recommends:     flac
@@ -59,18 +57,20 @@ Audex is an audio grabber tool for CD-ROM drives built with KDE Frameworks.
 
 %check
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.audex.desktop
-appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.audex.appdata.xml
+appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.audex.metainfo.xml
 
 %files -f %{name}.lang
 %doc README.md
 %license LICENSES/*.txt
 %{_kf6_bindir}/audex
+%{_kf6_bindir}/audex-cli
 %{_kf6_datadir}/applications/org.kde.audex.desktop
 %{_kf6_datadir}/audex/
 %{_kf6_datadir}/config.kcfg/audex.kcfg
 %{_kf6_datadir}/icons/hicolor/scalable/apps/org.kde.audex.svg
 %{_kf6_datadir}/solid/actions/audex-rip-audiocd.desktop
-%{_kf6_metainfodir}/org.kde.audex.appdata.xml
+%{_kf6_metainfodir}/org.kde.audex.metainfo.xml
+%{_kf6_qtplugindir}/audex_encoders/
 
 %changelog
 %{?kde_snapshot_changelog_entry}
