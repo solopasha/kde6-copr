@@ -1,6 +1,6 @@
-%global commit0 042f096a9ad023e90ad18b688bccac6be8333671
+%global commit0 4b1e6f33fd66a969448b328a808f24dc2947a622
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 65
+%global bumpver 66
 
 Name:           kwin
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -58,6 +58,7 @@ BuildRequires:  cmake(Plasma)
 BuildRequires:  cmake(PlasmaActivities)
 
 BuildRequires:  cmake(PlasmaWaylandProtocols)
+BuildRequires:  glslc
 BuildRequires:  hwdata-devel
 BuildRequires:  libcap-devel
 BuildRequires:  libX11-devel
