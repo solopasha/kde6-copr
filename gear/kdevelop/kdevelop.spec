@@ -1,6 +1,6 @@
 %global commit0 1d8dae64390fd8b1e5e8998391e5fc0dacc4065b
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global __requires_exclude ^/usr/bin/zsh$
 

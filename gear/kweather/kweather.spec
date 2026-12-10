@@ -1,6 +1,6 @@
 %global commit0 45e91926676d09fdb65643182fde9ed02c2194fa
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:           kweather
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

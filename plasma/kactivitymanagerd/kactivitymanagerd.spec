@@ -1,6 +1,6 @@
-%global commit0 b3e91d5a57df2d735da0ec14da013b04f4795460
+%global commit0 764f3c9a448fe723d6af2029e8189784364beed4
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:           kactivitymanagerd
 Summary:        Plasma service to manage user's activities

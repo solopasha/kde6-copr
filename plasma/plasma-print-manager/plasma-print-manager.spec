@@ -1,6 +1,6 @@
 %global commit0 abad8263dd58e0629803128add9d11862c8105a4
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 8
+%global bumpver 9
 
 %global base_name print-manager
 

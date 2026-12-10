@@ -1,6 +1,6 @@
-%global commit0 f054defebad824d9f5bbfa64bd1dd3f6bb0cd322
+%global commit0 020fec1e339636c58c677187ccf03f87977b3a8e
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 Name:           ksystemstats
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}
