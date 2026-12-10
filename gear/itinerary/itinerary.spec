@@ -1,6 +1,6 @@
-%global commit0 591f320cdeea1c47f978bc919314d6436cd6c731
+%global commit0 b213944ec716ec03e2b421451237171a4873636b
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 8
+%global bumpver 9
 
 Name:           itinerary
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

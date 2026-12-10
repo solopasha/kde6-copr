@@ -1,6 +1,6 @@
-%global commit0 d9c5e4b9bd2fbc2cd7140d9f76e293d464ebfad8
+%global commit0 ae609b9a19b3c551ac2fc9c03e91e5683901f17d
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 28
+%global bumpver 29
 
 Name:           libplasma
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -86,9 +86,9 @@ mkdir -p %{buildroot}%{_kf6_qmldir}/org/kde/private
 %{_kf6_datadir}/plasma/
 %{_kf6_datadir}/qlogging-categories6/*plasma*
 %{_kf6_libdir}/libPlasma.so.%{version_no_git}
-%{_kf6_libdir}/libPlasma.so.8
+%{_kf6_libdir}/libPlasma.so.9
 %{_kf6_libdir}/libPlasmaQuick.so.%{version_no_git}
-%{_kf6_libdir}/libPlasmaQuick.so.8
+%{_kf6_libdir}/libPlasmaQuick.so.9
 %{_kf6_plugindir}/kirigami/
 %{_kf6_plugindir}/packagestructure/
 %{_kf6_qmldir}/org/kde/kirigami/styles/Plasma/

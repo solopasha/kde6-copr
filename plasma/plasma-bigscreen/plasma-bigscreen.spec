@@ -1,6 +1,6 @@
-%global commit0 b05d470e06ed535d66c9a25d949121fd36a50992
+%global commit0 17c93d4ec0b91e8f4787da451d6cf7bb77a82667
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 30
+%global bumpver 31
 
 Name:           plasma-bigscreen
 Summary:        Plasma shell for TVs
@@ -64,7 +64,6 @@ Requires:       plasma-nano%{?_isa} >= %{majmin_ver_kf6}
 Requires:       plasma-nm%{?_isa} >= %{majmin_ver_kf6}
 Requires:       plasma-pa%{?_isa} >= %{majmin_ver_kf6}
 Requires:       plasma-workspace%{?_isa} >= %{majmin_ver_kf6}
-Requires:       plasma5support%{?_isa} >= %{majmin_ver_kf6}
 Requires:       qt6-qt5compat%{?_isa}
 Requires:       qt6-qtmultimedia%{?_isa}
 
