@@ -52,7 +52,7 @@ RUN rm /usr/share/dnf5/repos.d/fedora-cisco-openh264.repo && \
     tar \
     yq \
     zstd && \
-    dnf -y upgrade --enablerepo=updates-testing --refresh --advisory=FEDORA-2026-8c0b575c3c && \
+    dnf -y upgrade --enablerepo=updates-testing --refresh --advisory=FEDORA-2026-330ee4f4a4 && \
     dnf clean all && \
     useradd -M -u 1001 builduser
 
