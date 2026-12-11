@@ -1,6 +1,6 @@
 %global commit0 dc8378e73165086f323ae13d0803ee7fa7dac5f4
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:    kapptemplate
 Summary: KDE Template generator

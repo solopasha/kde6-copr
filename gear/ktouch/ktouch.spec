@@ -1,6 +1,6 @@
 %global commit0 f0dea77d84c4ddd880074a8eed81e573189ea53b
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           ktouch
 Summary:        Touch Typing Tutor

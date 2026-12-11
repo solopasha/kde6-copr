@@ -1,6 +1,6 @@
-%global commit0 b17986cc9aaf27a65394f480e8d489b63a0d6d23
+%global commit0 da776dbf2ec766c4df5a1ba065b3e27953329849
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 15
+%global bumpver 16
 
 Name:           kscreen
 Epoch:          1
@@ -17,14 +17,12 @@ BuildRequires:  systemd-rpm-macros
 
 BuildRequires:  cmake(KF6Config)
 BuildRequires:  cmake(KF6Crash)
-BuildRequires:  cmake(KF6DBusAddons)
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6KCMUtils)
 BuildRequires:  cmake(KF6KirigamiPlatform)
 BuildRequires:  cmake(KF6Service)
 BuildRequires:  cmake(KF6Svg)
 BuildRequires:  cmake(KF6WindowSystem)
-BuildRequires:  cmake(KF6XmlGui)
 
 BuildRequires:  cmake(Qt6DBus)
 BuildRequires:  cmake(Qt6Gui)

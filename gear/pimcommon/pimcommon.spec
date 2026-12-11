@@ -1,20 +1,16 @@
-%global commit0 4fe1f12676724cb00f659d8aa0c16e658ed59526
+%global commit0 0966362a24f1d955db0667ab2aa1575ae802ee80
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 10
+%global bumpver 11
 
-Name:    pimcommon
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
-Summary: PIM common libraries
+Name:           pimcommon
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
+Summary:        PIM common libraries
 
-License: BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-or-later AND LicenseRef-KDE-Accepted-GPL
-URL:     https://invent.kde.org/pim/pimcommon
+License:        BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-or-later AND LicenseRef-KDE-Accepted-GPL
+URL:            https://invent.kde.org/pim/pimcommon
 %apps_source
 
-BuildRequires:  extra-cmake-modules
-BuildRequires:  kf6-rpm-macros
-
-BuildRequires:  cmake(KF6Archive)
 BuildRequires:  cmake(KF6Codecs)
 BuildRequires:  cmake(KF6ColorScheme)
 BuildRequires:  cmake(KF6Config)
@@ -22,12 +18,10 @@ BuildRequires:  cmake(KF6Contacts)
 BuildRequires:  cmake(KF6CoreAddons)
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6ItemModels)
-BuildRequires:  cmake(KF6JobWidgets)
 BuildRequires:  cmake(KF6KCMUtils)
 BuildRequires:  cmake(KF6KIO)
 BuildRequires:  cmake(KF6NewStuff)
 BuildRequires:  cmake(KF6Purpose)
-BuildRequires:  cmake(KF6Service)
 BuildRequires:  cmake(KF6TextAddonsWidgets)
 BuildRequires:  cmake(KF6TextAutoCorrectionWidgets)
 BuildRequires:  cmake(KF6TextCustomEditor)
@@ -76,22 +70,18 @@ Requires:       cmake(Qt6Widgets)
 The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
 
-
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
-
 
 %build
 %cmake_kf6
 %cmake_build
 
-
 %install
 %cmake_install
 
 %find_lang %{name} --all-name --with-html
-
 
 %files -f %{name}.lang
 %license LICENSES/*
@@ -112,7 +102,6 @@ developing applications that use %{name}.
 %{_kf6_libdir}/libKPim6PimCommonAkonadi.so
 %{_qt6_plugindir}/designer/pimcommon6akonadiwidgets.so
 %{_qt6_plugindir}/designer/pimcommon6widgets.so
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}

@@ -1,6 +1,6 @@
-%global commit0 0d5dbd4ad899a57b38be194bec1611da848d412e
+%global commit0 9f5ef827ffba84e41c70e2921d9625647dad571c
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 16
+%global bumpver 17
 
 %global base_name akonadi
 %global mysql mysql

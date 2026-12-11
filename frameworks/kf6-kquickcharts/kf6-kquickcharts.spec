@@ -1,6 +1,6 @@
 %global commit0 c3926c3b92e831a530b5665e6039ecd28078a9ae
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework kquickcharts
 

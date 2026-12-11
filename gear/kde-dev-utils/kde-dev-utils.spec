@@ -1,6 +1,6 @@
 %global commit0 0789816c6eb4fef9c4eaea751ce82d8b11c0013a
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:    kde-dev-utils
 Summary: Utilities for developers using KDE

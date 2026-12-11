@@ -1,6 +1,6 @@
 %global commit0 4e6c6787f21122051cf9729bb8f86419ecd6e6d0
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:    filelight
 Summary: Graphical disk usage statistics

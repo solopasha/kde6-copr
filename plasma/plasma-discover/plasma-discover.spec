@@ -1,6 +1,6 @@
-%global commit0 e6df7d6992f7f5db9b8b63ea4758f190a3c412af
+%global commit0 409a4efeef146046ea388e3b7e1930886ad5122e
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 35
+%global bumpver 36
 
 %global base_name discover
 # enable snap support (or not)
@@ -103,6 +103,10 @@ Recommends:     fedora-third-party
 Obsoletes:      plasma-discover-snap < %{version}-%{release}
 %endif
 
+Obsoletes:      %{name}-bigscreen < %{version}-%{release}
+Provides:       %{name}-bigscreen = %{version}-%{release}
+Provides:       %{name}-bigscreen%{?_isa} = %{version}-%{release}
+
 %description
 KDE and Plasma resources management GUI.
 
@@ -189,12 +193,6 @@ Supplements:    (%{name} and plasma-workspace%{?_isa})
 Summary:        Preview AppStream files in Discover
 Requires:       %{name} = %{version}-%{release}
 %description    appstream-preview
-%{summary}.
-
-%package        bigscreen
-Summary:        Plasma Discover UI for Plasma Bigscreen
-Requires:       %{name} = %{version}-%{release}
-%description    bigscreen
 %{summary}.
 
 %install
@@ -299,10 +297,6 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/*.desktop
 %{_kf6_datadir}/applications/org.kde.discover.appstreampreview.desktop
 %{_kf6_metainfodir}/org.kde.discover.appstreampreview.metainfo.xml
 %{_kf6_qtplugindir}/discover/appstream-preview-backend.so
-
-%files bigscreen
-%{_kf6_bindir}/plasma-discover-bigscreen
-%{_kf6_datadir}/applications/org.kde.discover.bigscreen.desktop
 
 %changelog
 %{?kde_snapshot_changelog_entry}

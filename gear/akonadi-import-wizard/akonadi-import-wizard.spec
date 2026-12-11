@@ -1,6 +1,6 @@
-%global commit0 3b85b009c172454afa734fdd10bd5cd583c746e0
+%global commit0 fa2bde4c3e8f8e3fa9764673e1147fa9242f62d9
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 #global tests 1
 
@@ -19,7 +19,6 @@ BuildRequires: extra-cmake-modules
 BuildRequires: gettext
 BuildRequires: kf6-rpm-macros
 
-BuildRequires: cmake(KF6Archive)
 BuildRequires: cmake(KF6Auth)
 BuildRequires: cmake(KF6Config)
 BuildRequires: cmake(KF6Contacts)
@@ -28,7 +27,6 @@ BuildRequires: cmake(KF6DBusAddons)
 BuildRequires: cmake(KF6DocTools)
 BuildRequires: cmake(KF6I18n)
 BuildRequires: cmake(KF6IconThemes)
-BuildRequires: cmake(KF6KIO)
 
 BuildRequires: cmake(KPim6Akonadi)
 BuildRequires: cmake(KPim6IdentityManagementCore)

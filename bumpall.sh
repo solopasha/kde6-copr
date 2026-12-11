@@ -17,7 +17,6 @@ fi
 
 exclude_packages=(
     kf6.spec
-    plasma-pa.spec
     plasma-login-manager.spec
 )
 

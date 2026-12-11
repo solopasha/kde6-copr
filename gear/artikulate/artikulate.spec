@@ -1,6 +1,6 @@
 %global commit0 2e14d5d4b38ad5ab2e44bcc3206715aee986a51c
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           artikulate
 Summary:        Improve your pronunciation by listening to native speakers

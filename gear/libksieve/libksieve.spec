@@ -1,39 +1,37 @@
-%global commit0 919b7ba007644d780d93e8f32c1f6506901cf394
+%global commit0 0c75dcf3942b27ec7ef8620abede373cffb0aacf
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 10
+%global bumpver 11
 
-Name:    libksieve
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
-Summary: Sieve support library
+Name:           libksieve
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
+Summary:        Sieve support library
 
-License: BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.0-or-later
-URL:     https://invent.kde.org/pim/%{framework}
+License:        BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.0-or-later
+URL:            https://invent.kde.org/pim/%{framework}
 %apps_source
 
 BuildRequires:  extra-cmake-modules
 BuildRequires:  kf6-rpm-macros
 
-BuildRequires:  cmake(KF6Archive)
 BuildRequires:  cmake(KF6ColorScheme)
 BuildRequires:  cmake(KF6CoreAddons)
 BuildRequires:  cmake(KF6DocTools)
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6IconThemes)
 BuildRequires:  cmake(KF6KIO)
+BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KF6NewStuff)
 BuildRequires:  cmake(KF6Sonnet)
 BuildRequires:  cmake(KF6SyntaxHighlighting)
+
 BuildRequires:  cmake(KF6TextAddonsWidgets)
 BuildRequires:  cmake(KF6TextCustomEditor)
 BuildRequires:  cmake(KF6TextEditTextToSpeech)
-
 BuildRequires:  cmake(KF6TextUtils)
 BuildRequires:  cmake(KPim6IdentityManagementCore)
-BuildRequires:  cmake(KPim6IMAP)
 BuildRequires:  cmake(KPim6Libkdepim)
 BuildRequires:  cmake(KPim6MailTransport)
-BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KPim6PimCommon)
 
 BuildRequires:  cmake(Qt6PrintSupport)
@@ -55,22 +53,18 @@ Requires:       cmake(KF6SyntaxHighlighting)
 %description    devel
 %{summary}.
 
-
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
-
 
 %build
 %cmake_kf6
 %cmake_build
 
-
 %install
 %cmake_install
 
 %find_lang %{name} --all-name --with-html
-
 
 %files -f %{name}.lang
 %license LICENSES/*
@@ -95,7 +89,6 @@ Requires:       cmake(KF6SyntaxHighlighting)
 %{_kf6_libdir}/libKPim6KSieve.so
 %{_kf6_libdir}/libKPim6KSieveCore.so
 %{_kf6_libdir}/libKPim6KSieveUi.so
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}

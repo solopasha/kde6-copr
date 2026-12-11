@@ -1,6 +1,6 @@
 %global commit0 86cbe4e4baa6e50f6899d8838db61d018b7d890f
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 7
 
 %global base_name drkonqi
 
