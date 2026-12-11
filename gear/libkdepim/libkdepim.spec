@@ -1,6 +1,6 @@
-%global commit0 957bf8b0acc0a17483d4eeb407e58fa64cf1739c
+%global commit0 09aff447f41a5cea731f03434f0de9497424bb7d
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 7
 
 Name:    libkdepim
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

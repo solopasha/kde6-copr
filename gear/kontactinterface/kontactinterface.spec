@@ -1,6 +1,6 @@
 %global commit0 3d2df6f5f2e17cb708c1f354d912910537d59b8b
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 5
+%global bumpver 6
 
 Name:    kontactinterface
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

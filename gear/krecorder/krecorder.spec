@@ -1,6 +1,6 @@
 %global commit0 0b4639ec07935c77d6b4d76620bf14d8873454b8
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:           krecorder
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

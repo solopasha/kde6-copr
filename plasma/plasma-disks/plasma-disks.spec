@@ -1,6 +1,6 @@
-%global commit0 46dc3412f936daff797bc46102a4a5512b005891
+%global commit0 2e81237f47afce8654c9a7b89200d5eeccf02ad1
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:           plasma-disks
 Summary:        Hard disk health monitoring for KDE Plasma

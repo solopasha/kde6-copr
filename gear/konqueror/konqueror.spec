@@ -1,6 +1,6 @@
 %global commit0 ac5e630e88af1e678ff10160fe6136de39a4c995
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 ## FIXME: many tests require GLX, which doesn't appear to work as-is under koji
 #global tests 1

@@ -1,6 +1,6 @@
-%global commit0 8fb4cf57b5ea76678953d4fcbc8ff9b59f2444a9
+%global commit0 1e6112ac33ff416480d86ce75d614e2229bbe29f
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 14
+%global bumpver 15
 
 Name:           bluedevil
 Summary:        Bluetooth stack for KDE
@@ -25,7 +25,6 @@ BuildRequires:  cmake(KF6KCMUtils)
 BuildRequires:  cmake(KF6KIO)
 BuildRequires:  cmake(KF6Kirigami)
 BuildRequires:  cmake(KF6Notifications)
-BuildRequires:  cmake(KF6Service)
 BuildRequires:  cmake(KF6Svg)
 BuildRequires:  cmake(KF6WidgetsAddons)
 BuildRequires:  cmake(KF6WindowSystem)

@@ -1,29 +1,25 @@
-%global commit0 e82b297cf41cc7d8b95ac6fb0edd9a4df8df2a36
+%global commit0 3cd64d8559bcfce536c8550244c7e24452db7a8c
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 9
+%global bumpver 10
 
-Name:    mimetreeparser
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
-Summary: Parser for MIME trees
+Name:           mimetreeparser
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
+Summary:        Parser for MIME trees
 
-License: LGPL-2.0-or-later AND GPL-3.0-only AND GPL-2.0-only AND GPL-2.0-or-later AND (LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL)
-URL:     https://invent.kde.org/pim/mimetreeparser
+License:        LGPL-2.0-or-later AND GPL-3.0-only AND GPL-2.0-only AND GPL-2.0-or-later AND (LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL)
+URL:            https://invent.kde.org/pim/mimetreeparser
 %apps_source
-
-BuildRequires:  extra-cmake-modules
-BuildRequires:  kf6-rpm-macros
 
 BuildRequires:  cmake(KF6CalendarCore)
 BuildRequires:  cmake(KF6ColorScheme)
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6KIO)
-BuildRequires:  cmake(KF6Service)
+BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KF6WidgetsAddons)
 
 BuildRequires:  cmake(KPim6Libkleo)
 BuildRequires:  cmake(KPim6Mbox)
-BuildRequires:  cmake(KF6Mime)
 
 BuildRequires:  cmake(Qt6Gui)
 BuildRequires:  cmake(Qt6PrintSupport)
@@ -37,32 +33,28 @@ Requires:       kf6-kirigami%{?_isa}
 %description
 %{summary}.
 
-%package   devel
-Summary:   Development files for %{name}
-Requires:  %{name}%{?_isa} = %{version}-%{release}
-Requires:  cmake(KF6I18n)
-Requires:  cmake(KPim6Mbox)
-Requires:  cmake(KF6Mime)
+%package        devel
+Summary:        Development files for %{name}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+Requires:       cmake(KF6I18n)
+Requires:       cmake(KPim6Mbox)
+Requires:       cmake(KF6Mime)
 %description    devel
 The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
-
 
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
 
-
 %build
 %cmake_kf6
 %cmake_build
-
 
 %install
 %cmake_install
 
 %find_lang %{name} --all-name
-
 
 %files -f %{name}.lang
 %license LICENSES/*
@@ -79,7 +71,6 @@ developing applications that use %{name}.
 %{_kf6_libdir}/cmake/KPim6MimeTreeParserWidgets/
 %{_kf6_libdir}/libKPim6MimeTreeParserCore.so
 %{_kf6_libdir}/libKPim6MimeTreeParserWidgets.so
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}

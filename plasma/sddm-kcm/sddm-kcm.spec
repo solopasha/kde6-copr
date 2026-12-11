@@ -1,6 +1,6 @@
-%global commit0 a5541a3b840c46c480d7660542e710c02123a9bf
+%global commit0 db6d3395241fc4c8c2adbb7915460e2af8b31f33
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 5
+%global bumpver 6
 
 Name:           sddm-kcm
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -26,7 +26,6 @@ BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6DBus)
 BuildRequires:  cmake(Qt6Gui)
 BuildRequires:  cmake(Qt6Quick)
-BuildRequires:  cmake(Qt6QuickWidgets)
 BuildRequires:  cmake(Qt6Widgets)
 
 Requires:       sddm

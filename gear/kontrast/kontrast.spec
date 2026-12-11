@@ -1,6 +1,6 @@
 %global commit0 72b8579a7f094f5c3d6c8aaaab1d372c978172c4
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:          kontrast
 Version:       27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

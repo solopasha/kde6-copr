@@ -1,51 +1,39 @@
-%global commit0 f60a28df7e28c4eaed4c283eadf87e76f60b3ba0
+%global commit0 e2ec8a87a1798a142fde0d4feb8a88cc3692b6a5
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
-#global tests 1
+Name:           pim-sieve-editor
+Summary:        Sieve Editor
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
 
-Name:    pim-sieve-editor
-Summary: Sieve Editor
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
-
-# code (generally) GPLv2, docs GFDL
-License: GPLv2 and GFDL
-URL:     https://invent.kde.org/pim/%{name}
+License:        GPLv2 and GFDL
+URL:            https://invent.kde.org/pim/%{name}
 %apps_source
 
-BuildRequires: desktop-file-utils
-BuildRequires: extra-cmake-modules
-BuildRequires: kf6-rpm-macros
+BuildRequires:  desktop-file-utils
 
-BuildRequires: cmake(KF6Bookmarks)
-BuildRequires: cmake(KF6CoreAddons)
-BuildRequires: cmake(KF6Crash)
-BuildRequires: cmake(KF6DBusAddons)
-BuildRequires: cmake(KF6DocTools)
-BuildRequires: cmake(KF6I18n)
-BuildRequires: cmake(KF6IconThemes)
-BuildRequires: cmake(KF6KIO)
-BuildRequires: cmake(KF6UserFeedback)
-BuildRequires: cmake(KF6WindowSystem)
-BuildRequires: cmake(KF6XmlGui)
+BuildRequires:  cmake(KF6Bookmarks)
+BuildRequires:  cmake(KF6CoreAddons)
+BuildRequires:  cmake(KF6Crash)
+BuildRequires:  cmake(KF6DBusAddons)
+BuildRequires:  cmake(KF6DocTools)
+BuildRequires:  cmake(KF6I18n)
+BuildRequires:  cmake(KF6IconThemes)
+BuildRequires:  cmake(KF6UserFeedback)
+BuildRequires:  cmake(KF6WindowSystem)
+BuildRequires:  cmake(KF6XmlGui)
 
-BuildRequires: cmake(KPim6IMAP)
-BuildRequires: cmake(KPim6KSieveUi)
-BuildRequires: cmake(KPim6MailTransport)
-BuildRequires: cmake(KPim6PimCommon)
+BuildRequires:  cmake(KPim6KSieveUi)
+BuildRequires:  cmake(KPim6MailTransport)
+BuildRequires:  cmake(KPim6PimCommon)
 
-BuildRequires: cmake(KF6TextAddonsWidgets)
+BuildRequires:  cmake(KF6TextAddonsWidgets)
 
-BuildRequires: cmake(Qt6Keychain)
-BuildRequires: cmake(Qt6Network)
-BuildRequires: cmake(Qt6Test)
-BuildRequires: cmake(Qt6Widgets)
-
-%if 0%{?tests}
-BuildRequires: dbus-x11
-BuildRequires: xorg-x11-server-Xvfb
-%endif
+BuildRequires:  cmake(Qt6Keychain)
+BuildRequires:  cmake(Qt6Network)
+BuildRequires:  cmake(Qt6Test)
+BuildRequires:  cmake(Qt6Widgets)
 
 %description
 Sieve Editor is an editor for Sieve scripts used for email filtering
@@ -55,25 +43,17 @@ on a mail server.
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
 
-
 %build
-%cmake_kf6 \
-  -DBUILD_TESTING:BOOL=%{?tests:ON}%{!?tests:OFF}
+%cmake_kf6
 %cmake_build
-
 
 %install
 %cmake_install
 
 %find_lang %{name} --all-name --with-html
 
-
 %check
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/*.desktop
-%if 0%{?tests}
-xvfb-run -a bash -c "%ctest"
-%endif
-
 
 %files -f %{name}.lang
 %license LICENSES/*
@@ -84,7 +64,6 @@ xvfb-run -a bash -c "%ctest"
 %{_kf6_datadir}/qlogging-categories6/*sieveeditor.*
 %{_kf6_libdir}/libsieveeditor.so.6{,.*}
 %{_kf6_metainfodir}/org.kde.sieveeditor.metainfo.xml
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}
