@@ -1,6 +1,6 @@
-%global commit0 b1e1796c0b538aa765562c2461fcea86487beebf
+%global commit0 0f42ee41c14ee3b66f69c9fd5730bc0094e75968
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:    kdf
 Summary: View disk usage

@@ -1,6 +1,6 @@
-%global commit0 311c76735df641c35d68d5f0275ec376ad6b1634
+%global commit0 0c4fc8eaeef8bf1354d5f6194c0ac9e58f719acf
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:           plasma-vault
 Summary:        Plasma Vault offers strong encryption features in a user-friendly way

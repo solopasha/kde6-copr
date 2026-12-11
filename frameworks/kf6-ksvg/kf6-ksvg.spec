@@ -1,6 +1,6 @@
-%global commit0 24c2e2ac851f18bae95ebb7938cc03cda2e154db
+%global commit0 b4521b5205e5083fc7f3a55061dae16440220cfe
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global framework ksvg
 

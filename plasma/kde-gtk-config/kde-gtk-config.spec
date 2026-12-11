@@ -1,6 +1,6 @@
-%global commit0 e0b58fa64524461033623c6422e34fcc8e64a39c
+%global commit0 fab4d1e285557b721c1f4fe391cdfb947bdfd132
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 12
+%global bumpver 13
 
 Name:           kde-gtk-config
 Summary:        Configure the appearance of GTK apps in KDE
@@ -56,7 +56,7 @@ appearance of GTK apps in KDE.
 %{_kf6_datadir}/kconf_update/remove_window_decorations_from_gtk_css.sh
 %{_kf6_datadir}/qlogging-categories6/kde-gtk-config.categories
 %{_kf6_datadir}/themes/Breeze/adwaita_colors.css
-%{_kf6_datadir}/themes/Breeze/window_decorations.css
+%{_kf6_datadir}/themes/Breeze/window_decorations{3,4}.css
 %{_kf6_libdir}/gtk-3.0/modules/libcolorreload-gtk-module.so
 %{_kf6_libdir}/gtk-3.0/modules/libmenubar-hover-gtk-module.so
 %{_kf6_libdir}/gtk-3.0/modules/libwindow-decorations-gtk-module.so

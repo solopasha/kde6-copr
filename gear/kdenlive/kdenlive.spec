@@ -1,6 +1,6 @@
-%global commit0 0b3cacaabdfd01a6a19d381b27c981e14e313ae6
+%global commit0 e04053a389110f5254848237d56d9ff6fbb8d433
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 26
+%global bumpver 27
 
 %global _lto_cflags %{nil}
 

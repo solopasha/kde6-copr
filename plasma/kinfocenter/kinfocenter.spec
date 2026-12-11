@@ -1,6 +1,6 @@
-%global commit0 7961e9749373f297bc003b8d825103c19a642510
+%global commit0 00f85a30274416923c883b11d72d0f75e5830dc0
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 13
+%global bumpver 14
 
 Name:           kinfocenter
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}
