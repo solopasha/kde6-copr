@@ -1,6 +1,6 @@
-%global commit0 f051775f89771edc64826e2c313c28b620aba8ef
+%global commit0 88e60af096f24507e0941b41eeb99e578656d902
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 11
+%global bumpver 12
 
 Name:    eventviews
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -24,7 +24,6 @@ BuildRequires:  cmake(KF6Holidays)
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6IconThemes)
 BuildRequires:  cmake(KF6ItemModels)
-BuildRequires:  cmake(KF6Service)
 
 BuildRequires:  cmake(KPim6Akonadi)
 BuildRequires:  cmake(KPim6AkonadiCalendar)
@@ -45,10 +44,11 @@ Obsoletes:      kf5-%{name} < 24.01.75
 Summary:        Development files for %{name}
 Obsoletes:      kf5-%{name}-devel < 24.01.75
 Requires:       %{name}%{?_isa} = %{version}-%{release}
-Requires:       cmake(KPim6Akonadi)
-Requires:       cmake(KPim6CalendarSupport)
 Requires:       cmake(KF6CalendarCore)
+Requires:       cmake(KF6Holidays)
+Requires:       cmake(KPim6Akonadi)
 Requires:       cmake(KPim6AkonadiCalendar)
+Requires:       cmake(KPim6CalendarSupport)
 %description    devel
 The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.

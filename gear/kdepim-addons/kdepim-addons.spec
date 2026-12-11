@@ -1,6 +1,6 @@
-%global commit0 df41bd792c0c37f0e2964f521202c479ae10a15b
+%global commit0 99b9963eac23a44504597c162d5de134174f4886
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 22
+%global bumpver 23
 
 Name:    kdepim-addons
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -29,13 +29,11 @@ BuildRequires:  cmake(KF6Crash)
 BuildRequires:  cmake(KF6DBusAddons)
 BuildRequires:  cmake(KF6Declarative)
 BuildRequires:  cmake(KF6GuiAddons)
-BuildRequires:  cmake(KF6Holidays)
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6IconThemes)
 BuildRequires:  cmake(KF6KCMUtils)
 BuildRequires:  cmake(KF6KIO)
 BuildRequires:  cmake(KF6Notifications)
-BuildRequires:  cmake(KF6Parts)
 BuildRequires:  cmake(KF6Prison)
 BuildRequires:  cmake(KF6SyntaxHighlighting)
 BuildRequires:  cmake(KF6TextAddonsWidgets)
@@ -68,7 +66,6 @@ BuildRequires:  cmake(KPim6MailImporterAkonadi)
 BuildRequires:  cmake(KPim6MailTransport)
 BuildRequires:  cmake(KPim6MessageComposer)
 BuildRequires:  cmake(KPim6MessageCore)
-BuildRequires:  cmake(KPim6MessageList)
 BuildRequires:  cmake(KPim6MessageViewer)
 BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KPim6PimCommonActivities)

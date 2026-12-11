@@ -1,51 +1,41 @@
-%global commit0 4eaefab1f490eec61160d6e871a195579650bf45
+%global commit0 1945fecddad8a89939da80972c495e75fe152d96
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
-#global tests 1
+Name:           kontact
+Summary:        Personal Information Manager
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
 
-Name:    kontact
-Summary: Personal Information Manager
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
-
-# code (generally) GPLv2, docs GFDL
-License: GPLv2 and GFDL
-URL:     https://invent.kde.org/pim/%{name}
+License:        GPLv2 and GFDL
+URL:            https://invent.kde.org/pim/kontact
 %apps_source
 
-BuildRequires: desktop-file-utils
-BuildRequires: libappstream-glib
-BuildRequires: extra-cmake-modules
-BuildRequires: kf6-rpm-macros
+BuildRequires:  desktop-file-utils
+BuildRequires:  libappstream-glib
 
-BuildRequires: cmake(KF6Crash)
-BuildRequires: cmake(KF6DBusAddons)
-BuildRequires: cmake(KF6DocTools)
-BuildRequires: cmake(KF6GuiAddons)
-BuildRequires: cmake(KF6I18n)
-BuildRequires: cmake(KF6IconThemes)
-BuildRequires: cmake(KF6KCMUtils)
-BuildRequires: cmake(KF6TextAddonsWidgets)
-BuildRequires: cmake(KPim6GrantleeTheme)
-BuildRequires: cmake(KPim6KontactInterface)
-BuildRequires: cmake(KPim6Libkdepim)
-BuildRequires: cmake(KPim6PimCommon)
+BuildRequires:  cmake(KF6Crash)
+BuildRequires:  cmake(KF6DocTools)
+BuildRequires:  cmake(KF6I18n)
+BuildRequires:  cmake(KF6IconThemes)
+BuildRequires:  cmake(KF6KCMUtils)
 
-BuildRequires: cmake(Qt6DBus)
-BuildRequires: cmake(Qt6WebEngineWidgets)
-BuildRequires: cmake(Qt6Widgets)
+BuildRequires:  cmake(KPim6GrantleeTheme)
+BuildRequires:  cmake(KPim6KontactInterface)
+BuildRequires:  cmake(KPim6Libkdepim)
+BuildRequires:  cmake(KPim6PimCommon)
 
-%if 0%{?tests}
-BuildRequires: dbus-x11
-BuildRequires: xorg-x11-server-Xvfb
-%endif
+BuildRequires:  cmake(Qt6DBus)
+BuildRequires:  cmake(Qt6WebEngineWidgets)
+BuildRequires:  cmake(Qt6Widgets)
 
-Requires: %{name}-libs%{?_isa} = %{version}-%{release}
+BuildRequires:  cmake(KF6TextAddonsWidgets)
 
-Recommends: kaddressbook >= %{majmin_ver_kf6}
-Recommends: kmail >= %{majmin_ver_kf6}
-Recommends: korganizer >= %{majmin_ver_kf6}
+Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
+
+Recommends:     kaddressbook >= %{majmin_ver_kf6}
+Recommends:     kmail >= %{majmin_ver_kf6}
+Recommends:     korganizer >= %{majmin_ver_kf6}
 
 %description
 Kontact is the integrated solution to your personal information management
@@ -53,36 +43,28 @@ Kontact is the integrated solution to your personal information management
 and KAddressBook into a single interface to provide easy access to mail,
 scheduling, address book and other PIM functionality.
 
-%package libs
-Summary: Runtime libraries for %{name}
-Requires: %{name} = %{version}-%{release}
-%description libs
+%package        libs
+Summary:        Runtime libraries for %{name}
+Requires:       %{name} = %{version}-%{release}
+%description    libs
 %{summary}.
-
 
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
 
-
 %build
-%cmake_kf6 \
-  -DBUILD_TESTING:BOOL=%{?tests:ON}%{!?tests:OFF}
+%cmake_kf6
 %cmake_build
-
 
 %install
 %cmake_install
 
 %find_lang %{name} --all-name --with-html
 
-
 %check
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/*.desktop
 appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/*.xml
-%if 0%{?tests}
-xvfb-run -a bash -c "%ctest" || :
-%endif
 
 %files -f %{name}.lang
 %license LICENSES/*

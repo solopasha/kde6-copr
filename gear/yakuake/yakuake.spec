@@ -1,6 +1,6 @@
 %global commit0 fcc3c971d8ade28ca147cc04189ab6c424f2d835
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:           yakuake
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

@@ -1,6 +1,6 @@
 %global commit0 a89f3faf2b62056d6f5cd91da2732aeee8896451
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 # build Python plugins (disabled by default due to #2048781)
 %bcond_with python

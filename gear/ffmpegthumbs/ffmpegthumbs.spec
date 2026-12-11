@@ -1,6 +1,6 @@
-%global commit0 63243dc21feb5788e60675a9a518d7e98ad20b19
+%global commit0 1fd478d01b85051b484f09ed07979ee2356aaf72
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:    ffmpegthumbs
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

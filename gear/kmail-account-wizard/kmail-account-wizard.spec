@@ -1,92 +1,77 @@
-%global commit0 a1d28f5246cfd583e393592364d299124c05a112
+%global commit0 af1e3fa204bfe52c4f0e52dba9d07873f1681aa0
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 7
 
-#global tests 1
-
-Name:    kmail-account-wizard
-Summary: KMail Account Wizard
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
+Name:           kmail-account-wizard
+Summary:        KMail Account Wizard
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
 
 License: GPLv2+
 URL:     https://invent.kde.org/pim/%{name}
 %apps_source
 
-BuildRequires: desktop-file-utils
-BuildRequires: extra-cmake-modules
-BuildRequires: kf6-rpm-macros
+BuildRequires:  desktop-file-utils
+BuildRequires:  extra-cmake-modules
+BuildRequires:  kf6-rpm-macros
 
-BuildRequires: cmake(KF6Codecs)
-BuildRequires: cmake(KF6Crash)
-BuildRequires: cmake(KF6DBusAddons)
-BuildRequires: cmake(KF6DocTools)
-BuildRequires: cmake(KF6I18n)
-BuildRequires: cmake(KF6IconThemes)
-BuildRequires: cmake(KF6KIO)
-BuildRequires: cmake(KF6Package)
+BuildRequires:  cmake(KF6Codecs)
+BuildRequires:  cmake(KF6ConfigWidgets)
+BuildRequires:  cmake(KF6Crash)
+BuildRequires:  cmake(KF6DBusAddons)
+BuildRequires:  cmake(KF6DocTools)
+BuildRequires:  cmake(KF6I18n)
+BuildRequires:  cmake(KF6Mime)
+BuildRequires:  cmake(KF6Package)
 
-BuildRequires: cmake(KPim6Akonadi)
-BuildRequires: cmake(KPim6AkonadiMime)
-BuildRequires: cmake(KPim6IdentityManagementCore)
-BuildRequires: cmake(KPim6IMAP)
-BuildRequires: cmake(KPim6LdapCore)
-BuildRequires: cmake(KPim6LdapWidgets)
-BuildRequires: cmake(KPim6Libkleo)
-BuildRequires: cmake(KPim6MailTransport)
-BuildRequires: cmake(KF6Mime)
+BuildRequires:  cmake(KPim6Akonadi)
+BuildRequires:  cmake(KPim6AkonadiMime)
+BuildRequires:  cmake(KPim6IdentityManagementCore)
+BuildRequires:  cmake(KPim6IMAP)
+BuildRequires:  cmake(KPim6LdapCore)
+BuildRequires:  cmake(KPim6LdapWidgets)
+BuildRequires:  cmake(KPim6Libkleo)
+BuildRequires:  cmake(KPim6MailTransport)
 
-BuildRequires: cmake(Qt6DBus)
-BuildRequires: cmake(Qt6Keychain)
-BuildRequires: cmake(Qt6Quick)
-BuildRequires: cmake(Qt6QuickControls2)
-BuildRequires: cmake(Qt6Test)
-BuildRequires: cmake(Qt6Widgets)
+BuildRequires:  cmake(Qt6DBus)
+BuildRequires:  cmake(Qt6Keychain)
+BuildRequires:  cmake(Qt6Network)
+BuildRequires:  cmake(Qt6Quick)
+BuildRequires:  cmake(Qt6QuickControls2)
+BuildRequires:  cmake(Qt6Test)
+BuildRequires:  cmake(Qt6Widgets)
+BuildRequires:  cmake(Qt6Xml)
 
-BuildRequires: cmake(KF6KirigamiAddons)
+BuildRequires:  cmake(KF6KirigamiAddons)
 
-Requires:      kf6-kirigami%{?_isa}
-Requires:      kf6-kirigami-addons%{?_isa}
-Requires:      kf6-qqc2-desktop-style%{?_isa}
-
-%if 0%{?tests}
-BuildRequires: dbus-x11
-BuildRequires: xorg-x11-server-Xvfb
-%endif
+Requires:       kf6-kirigami%{?_isa}
+Requires:       kf6-kirigami-addons%{?_isa}
+Requires:       kf6-qqc2-desktop-style%{?_isa}
 
 %description
 %{summary}.
-
 
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
 
-
 %build
-%cmake_kf6 \
-  -DBUILD_TESTING:BOOL=%{?tests:ON}%{!?tests:OFF}
+%cmake_kf6
 %cmake_build
-
 
 %install
 %cmake_install
 
 %find_lang %{name} --all-name --with-html
 
-
 %check
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/*.desktop
-%if 0%{?tests}
-xvfb-run -a bash -c "%ctest"
-%endif
 
 %files -f %{name}.lang
 %license LICENSES/*
 %{_kf6_bindir}/accountwizard
 %{_kf6_datadir}/applications/org.kde.accountwizard.desktop
 %{_kf6_datadir}/metainfo/org.kde.accountwizard.metainfo.xml
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}

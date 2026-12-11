@@ -1,6 +1,6 @@
 %global commit0 98f0ec0a934554944a69725ec9afe6263bd30607
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           kalm
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

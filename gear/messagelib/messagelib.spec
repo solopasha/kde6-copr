@@ -1,6 +1,6 @@
-%global commit0 c9ac9bdd6d5be9a479b07b8bc44a28e51359bb43
+%global commit0 f741f186b465e2492b6a0256ee832c01b8c1e20d
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 13
+%global bumpver 14
 
 Name:           messagelib
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -10,9 +10,6 @@ Summary:        KDE Message libraries
 License:        BSD-3-Clause AND BSL-1.0 AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-only AND LicenseRef-KDE-Accepted-GPL AND LicenseRef-KDE-Accepted-LGPL
 URL:            https://invent.kde.org/pim/messagelib
 %apps_source
-
-BuildRequires:  kf6-rpm-macros
-BuildRequires:  extra-cmake-modules
 
 BuildRequires:  cmake(KF6Archive)
 BuildRequires:  cmake(KF6CalendarCore)
@@ -28,8 +25,8 @@ BuildRequires:  cmake(KF6IconThemes)
 BuildRequires:  cmake(KF6ItemViews)
 BuildRequires:  cmake(KF6JobWidgets)
 BuildRequires:  cmake(KF6KIO)
+BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KF6NewStuff)
-BuildRequires:  cmake(KF6Notifications)
 BuildRequires:  cmake(KF6Service)
 BuildRequires:  cmake(KF6Sonnet)
 BuildRequires:  cmake(KF6SyntaxHighlighting)
@@ -49,7 +46,6 @@ BuildRequires:  cmake(KPim6Libkdepim)
 BuildRequires:  cmake(KPim6Libkleo)
 BuildRequires:  cmake(KPim6MailTransport)
 BuildRequires:  cmake(KPim6Mbox)
-BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KPim6PimCommonAkonadi)
 BuildRequires:  cmake(KPim6TextEdit)
 
@@ -97,22 +93,18 @@ Requires:       cmake(Qt6WebEngineWidgets)
 %description    devel
 %{summary}.
 
-
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
-
 
 %build
 %cmake_kf6
 %cmake_build
 
-
 %install
 %cmake_install
 
 %find_lang %{name} --all-name --with-html
-
 
 %files -f %{name}.lang
 %license LICENSES/*
@@ -133,39 +125,31 @@ Requires:       cmake(Qt6WebEngineWidgets)
 %{_kf6_libdir}/libKPim6WebEngineViewer.so.*
 %{_kf6_qtplugindir}/pim6/messageviewer/headerstyle/messageviewer_defaultgrantleeheaderstyleplugin.so
 %{_kf6_qtplugindir}/pim6/messageviewer/kf6/ktexttemplate/messageviewer_ktexttemplate_extension.so
-## check this -- rex
 %dir %{_kf6_datadir}/org.kde.syntax-highlighting/
 %{_kf6_datadir}/org.kde.syntax-highlighting/syntax/kmail-template.xml
 
 %files devel
 %{_includedir}/KPim6/MessageComposer/
-%{_kf6_libdir}/cmake/KPim6MessageComposer/
-%{_kf6_libdir}/libKPim6MessageComposer.so
-
 %{_includedir}/KPim6/MessageCore/
-%{_kf6_libdir}/cmake/KPim6MessageCore/
-%{_kf6_libdir}/libKPim6MessageCore.so
-
 %{_includedir}/KPim6/MessageList/
-%{_kf6_libdir}/cmake/KPim6MessageList/
-%{_kf6_libdir}/libKPim6MessageList.so
-
 %{_includedir}/KPim6/MessageViewer/
-%{_kf6_libdir}/cmake/KPim6MessageViewer/
-%{_kf6_libdir}/libKPim6MessageViewer.so
-
 %{_includedir}/KPim6/MimeTreeParser/
-%{_kf6_libdir}/cmake/KPim6MimeTreeParser/
-%{_kf6_libdir}/libKPim6MimeTreeParser.so
-
 %{_includedir}/KPim6/TemplateParser/
-%{_kf6_libdir}/cmake/KPim6TemplateParser/
-%{_kf6_libdir}/libKPim6TemplateParser.so
-
 %{_includedir}/KPim6/WebEngineViewer/
+%{_kf6_libdir}/cmake/KPim6MessageComposer/
+%{_kf6_libdir}/cmake/KPim6MessageCore/
+%{_kf6_libdir}/cmake/KPim6MessageList/
+%{_kf6_libdir}/cmake/KPim6MessageViewer/
+%{_kf6_libdir}/cmake/KPim6MimeTreeParser/
+%{_kf6_libdir}/cmake/KPim6TemplateParser/
 %{_kf6_libdir}/cmake/KPim6WebEngineViewer/
+%{_kf6_libdir}/libKPim6MessageComposer.so
+%{_kf6_libdir}/libKPim6MessageCore.so
+%{_kf6_libdir}/libKPim6MessageList.so
+%{_kf6_libdir}/libKPim6MessageViewer.so
+%{_kf6_libdir}/libKPim6MimeTreeParser.so
+%{_kf6_libdir}/libKPim6TemplateParser.so
 %{_kf6_libdir}/libKPim6WebEngineViewer.so
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}

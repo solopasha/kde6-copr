@@ -1,6 +1,6 @@
 %global commit0 026c3e034d450a5224da79043b39155b4027a18b
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:           aurorae
 Summary:        Aurorae decoration engine

@@ -1,6 +1,6 @@
-%global commit0 101a31bf628fb3e1d24144be6461279e4a6f58e7
+%global commit0 3a8a938855ab940eefbe7b0988349f32a43061e3
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 8
+%global bumpver 9
 
 Name:    akonadi-mime
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -15,7 +15,6 @@ BuildRequires:  extra-cmake-modules
 BuildRequires:  kf6-rpm-macros
 
 BuildRequires:  cmake(KF6I18n)
-BuildRequires:  cmake(KF6ItemModels)
 BuildRequires:  cmake(KF6KIO)
 BuildRequires:  cmake(KF6XmlGui)
 

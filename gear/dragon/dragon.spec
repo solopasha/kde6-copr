@@ -1,6 +1,6 @@
 %global commit0 a59f82be2ea4bbe709c9817fed9ef55c4a3e7aaa
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           dragon
 Summary:        Media player

@@ -1,6 +1,6 @@
 %global commit0 953b072278492d6d92ee848116099363b695d72a
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework bluez-qt
 

@@ -1,6 +1,6 @@
-%global commit0 58450abd7f9160fade52bbc322dd44efd11527b1
+%global commit0 a2a9f49fd87b7e6a644642b605603e4522a0813b
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:           alligator
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

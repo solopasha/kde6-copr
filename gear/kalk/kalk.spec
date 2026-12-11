@@ -1,6 +1,6 @@
 %global commit0 82cc1503d7d6b00c6abb0f49391d22cddfeeea89
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           kalk
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
