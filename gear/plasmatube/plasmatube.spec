@@ -1,6 +1,6 @@
-%global commit0 bcc80bb05f3bad2b5aba39b903eaf590d586fba2
+%global commit0 41b84110fd07a685da286aa7400d98d31aad5247
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:           plasmatube
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

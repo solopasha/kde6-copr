@@ -1,6 +1,6 @@
-%global commit0 7e3a08807b3089822b2a2c618a5a07b35bbef154
+%global commit0 d8e8b502a798575a44c5ca5ea3884876d7ecbad8
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:    libkexiv2
 Summary: A wrapper around Exiv2 library

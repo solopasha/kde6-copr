@@ -1,6 +1,6 @@
-%global commit0 b0dc69e33dd555130e4eb694f94cb5547a8c5ad5
+%global commit0 7d652a3e11f9b08686f0a8d154a2308521ef45a0
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 5
+%global bumpver 6
 
 Name:           audex
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -54,12 +54,13 @@ Audex is an audio grabber tool for CD-ROM drives built with KDE Frameworks.
 %cmake_install
 
 %find_lang %{name}
+%find_lang_kf6 %{name}_qt
 
 %check
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.audex.desktop
 appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.audex.metainfo.xml
 
-%files -f %{name}.lang
+%files -f %{name}.lang -f %{name}_qt.lang
 %doc README.md
 %license LICENSES/*.txt
 %{_kf6_bindir}/audex

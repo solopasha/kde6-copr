@@ -1,6 +1,6 @@
-%global commit0 2fd0492b9ebb9d1287c512148d4c8addce15042c
+%global commit0 b9a26bbc88c4b0da7538f53c30a0ab5934541c3d
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
 Name:    akonadi-search
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
