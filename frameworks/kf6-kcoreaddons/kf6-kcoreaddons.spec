@@ -1,6 +1,6 @@
 %global commit0 206a82ab130f8447843bf90341fbee5e8dbe6eb7
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global framework kcoreaddons
 

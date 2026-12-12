@@ -1,6 +1,6 @@
 %global commit0 e39c8586676234de809821277aa7998a23e34ebe
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global framework kwidgetsaddons
 

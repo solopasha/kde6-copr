@@ -1,6 +1,6 @@
 %global commit0 bf3fb2bd930f0105b7639671a6213ac6da2c78df
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework kunitconversion
 
