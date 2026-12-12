@@ -187,7 +187,7 @@ jobs:
 
             .github/scripts/publish-repo.py batch
             [[ -e batch-noop ]] && continue
-            for stage in snapshot download assign metadata prune repoclosure repofile validate upload seal summary; do
+            for stage in snapshot download assign metadata prune repofile validate upload seal summary; do
               .github/scripts/publish-repo.py "${stage}"
             done
           done < /tmp/groups.tsv
