@@ -1,6 +1,6 @@
-%global commit0 2818cad879dcf737ba374cdb9125ed63f937600a
+%global commit0 3758c5fcaffd4174754da49ad7d45c9693530f0f
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 7
 
 #global tests 1
 
@@ -34,11 +34,9 @@ BuildRequires: cmake(KF6Holidays)
 BuildRequires: cmake(KF6I18n)
 BuildRequires: cmake(KF6IconThemes)
 BuildRequires: cmake(KF6ItemModels)
-BuildRequires: cmake(KF6JobWidgets)
 BuildRequires: cmake(KF6KIO)
 BuildRequires: cmake(KF6Notifications)
 BuildRequires: cmake(KF6NotifyConfig)
-BuildRequires: cmake(KF6Service)
 BuildRequires: cmake(KF6StatusNotifierItem)
 BuildRequires: cmake(KF6TextEditTextToSpeech)
 BuildRequires: cmake(KF6TextWidgets)

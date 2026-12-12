@@ -1,6 +1,6 @@
-%global commit0 4ba43d76684247be89b613c8ba7098c9f5a0eaed
+%global commit0 88bd7cb7f7f9a79c8b2295da11491b7f6be4c86a
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 8
+%global bumpver 9
 
 #global tests 1
 
@@ -21,7 +21,6 @@ BuildRequires:  libappstream-glib
 BuildRequires:  cmake(KF6ColorScheme)
 BuildRequires:  cmake(KF6CoreAddons)
 BuildRequires:  cmake(KF6Crash)
-BuildRequires:  cmake(KF6DBusAddons)
 BuildRequires:  cmake(KF6DocTools)
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6IconThemes)

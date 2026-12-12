@@ -1,6 +1,6 @@
-%global commit0 764f3c9a448fe723d6af2029e8189784364beed4
+%global commit0 ecef09edfccd21dbf076a12f3506311117753840
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:           kactivitymanagerd
 Summary:        Plasma service to manage user's activities
@@ -17,7 +17,6 @@ BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6DBus)
 BuildRequires:  cmake(Qt6Gui)
 BuildRequires:  cmake(Qt6Sql)
-BuildRequires:  cmake(Qt6Widgets)
 
 BuildRequires:  cmake(KF6Config)
 BuildRequires:  cmake(KF6CoreAddons)

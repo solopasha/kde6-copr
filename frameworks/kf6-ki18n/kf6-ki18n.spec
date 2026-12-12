@@ -1,6 +1,6 @@
-%global commit0 57bcd171a5546d00f2d39a29363483a1731ed59f
+%global commit0 0fce21ce6ce4d447536c70554c3cae2608ad9f15
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global framework ki18n
 

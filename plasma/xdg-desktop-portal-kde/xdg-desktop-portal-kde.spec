@@ -1,15 +1,16 @@
 %global commit0 3783ed76bd276036e791cc25e01cca93da1f06f1
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 16
+%global bumpver 17
 
 Name:           xdg-desktop-portal-kde
-Summary:        Backend implementation for xdg-desktop-portal using Qt/KF5
+Summary:        Backend implementation for xdg-desktop-portal using Qt/KF6
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 
 License:        BSD-2-Clause AND CC0-1.0 AND GPL-2.0-or-later AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-3.0-only AND (LGPL-2.1-only OR LGPL-3.0-only)
 URL:            https://invent.kde.org/plasma/%{name}
 %plasma_source
+Patch:          do-not-search-taskmanager.patch
 
 BuildRequires:  systemd-rpm-macros
 
@@ -55,8 +56,6 @@ BuildRequires:  qt6qml(org.kde.pipewire)
 BuildRequires:  qt6qml(org.kde.kirigamiaddons.components)
 BuildRequires:  qt6qml(org.kde.kquickcontrols)
 BuildRequires:  qt6qml(org.kde.kitemmodels)
-# <resolverskip>
-BuildRequires:  qt6qml(org.kde.taskmanager)
 
 Requires:       qt6qml(org.kde.iconthemes)
 Requires:       qt6qml(org.kde.ki18n)
@@ -66,7 +65,6 @@ Requires:       qt6qml(org.kde.kirigamiaddons.components)
 Requires:       qt6qml(org.kde.kquickcontrols)
 Requires:       qt6qml(org.kde.kitemmodels)
 Requires:       qt6qml(org.kde.taskmanager)
-
 
 Requires:       xdg-desktop-portal
 # See https://bugzilla.redhat.com/show_bug.cgi?id=2240211

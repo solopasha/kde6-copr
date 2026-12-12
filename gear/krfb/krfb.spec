@@ -1,6 +1,6 @@
 %global commit0 897b81d432e8b39dffb044e86a65b461609e4cb4
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:    krfb
 Summary: Desktop sharing

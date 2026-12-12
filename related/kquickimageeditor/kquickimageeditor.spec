@@ -1,6 +1,6 @@
 Name:    kquickimageeditor
 Version: 0.7.0.1
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: QtQuick components providing basic image editing capabilities
 License: BSD-2-Clause AND CC0-1.0 AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-2.1-or-later AND LGPL-3.0-only
 URL:     https://invent.kde.org/libraries/%{name}
@@ -46,6 +46,9 @@ applications that use %{name}-qt6.
 %{_kf6_archdatadir}/mkspecs/modules/qt_KQuickImageEditor.pri
 
 %changelog
+* Sat Dec 12 2026 Pavel Solovev <daron439@gmail.com> - 0.7.0.1-3
+- rebuilt
+
 * Sat Oct 03 2026 Zakir Zamirov <268826384+solopashachas@users.noreply.github.com> - 0.7.0.1-1
 - new version
 

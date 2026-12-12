@@ -1,6 +1,6 @@
 %global commit0 3fda587ed4aed0f57d5237947be22b8137244cd2
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           rocs
 Summary:        Graph Theory IDE

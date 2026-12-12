@@ -1,6 +1,6 @@
 %global commit0 32fb8e66fdfc5b09e1630d665cd92f975c8dd52c
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:          kjournald
 Version:       27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

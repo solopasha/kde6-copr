@@ -1,6 +1,6 @@
 %global commit0 388e20bc5551e3a0995cefd6d08bf9a0d9b914e3
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:    kruler
 Summary: A screen ruler and color measurement tool

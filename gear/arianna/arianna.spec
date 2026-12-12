@@ -1,6 +1,6 @@
-%global commit0 7b20a8ba13ed7f487a9303a6ec5fae33328497de
+%global commit0 61ad9a130e23b2ea835b03b901f86460794d44e1
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:          arianna
 Version:       27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -42,7 +42,6 @@ BuildRequires: cmake(Qt6Sql)
 BuildRequires: cmake(Qt6Svg)
 BuildRequires: cmake(Qt6Test)
 BuildRequires: cmake(Qt6WebChannel)
-BuildRequires: cmake(Qt6WebSockets)
 BuildRequires: cmake(Qt6Widgets)
 BuildRequires: cmake(Qt6Xml)
 BuildRequires: cmake(Qt6WebEngineQuick)

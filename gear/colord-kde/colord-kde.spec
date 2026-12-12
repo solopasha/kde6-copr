@@ -1,6 +1,6 @@
-%global commit0 b4f04bce5fd022a69b1731ac2f77d9c5c1c32413
+%global commit0 397270e39bb51a094fc3f6de459c506e8677ea84
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 
 Name:           colord-kde

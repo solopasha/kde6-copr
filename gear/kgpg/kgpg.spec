@@ -1,6 +1,6 @@
-%global commit0 5182293e5de0b53fdc0d1d6314698be89820d71f
+%global commit0 91f006ff4f6a78e7b8928b8af895b31e29e3fece
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 Name:    kgpg
 Summary: Manage GPG encryption keys
@@ -33,9 +33,7 @@ BuildRequires: cmake(KF6CoreAddons)
 BuildRequires: cmake(KF6Crash)
 BuildRequires: cmake(KF6DBusAddons)
 BuildRequires: cmake(KF6I18n)
-BuildRequires: cmake(KF6JobWidgets)
 BuildRequires: cmake(KF6KIO)
-BuildRequires: cmake(KF6Notifications)
 BuildRequires: cmake(KF6Service)
 BuildRequires: cmake(KF6TextWidgets)
 BuildRequires: cmake(KF6XmlGui)

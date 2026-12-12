@@ -1,6 +1,6 @@
-%global commit0 d07ece27b07d00f13279541fc05d4d878d758cea
+%global commit0 72a675358409c2f18d6124071c1c78bed13c229e
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 13
+%global bumpver 14
 
 %global orgname org.kde.plasmasetup
 

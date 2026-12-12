@@ -1,6 +1,6 @@
-%global commit0 4726fdd682144efa39be19284c9235b43419698a
+%global commit0 1e09add4948d701fc9dac6f94dec1afe6a192c43
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 7
 
 Name:           kde-cli-tools
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}

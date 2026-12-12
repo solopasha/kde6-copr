@@ -1,0 +1,12 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 59ddd27b..be45dac7 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -74,7 +74,6 @@ ecm_find_qmlmodule(org.kde.pipewire REQUIRED)
+ ecm_find_qmlmodule(org.kde.kirigamiaddons.components REQUIRED)
+ ecm_find_qmlmodule(org.kde.kquickcontrols REQUIRED)
+ ecm_find_qmlmodule(org.kde.kitemmodels REQUIRED)
+-ecm_find_qmlmodule(org.kde.taskmanager REQUIRED)
+ 
+ find_package(Wayland 1.15 REQUIRED COMPONENTS Client)
+ find_package(PlasmaWaylandProtocols 1.7.0 REQUIRED)

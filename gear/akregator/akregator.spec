@@ -1,6 +1,6 @@
-%global commit0 4082a344b5f484eaeff2cb7c6f4c9bc1fc0cb31c
+%global commit0 852e5a71e88125da6b2f1ac894de445956e3f0c6
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
 #global tests 1
 
@@ -44,9 +44,7 @@ BuildRequires: cmake(KPim6PimCommon)
 BuildRequires: cmake(KPim6PimCommonActivities)
 BuildRequires: cmake(KPim6WebEngineViewer)
 
-BuildRequires: cmake(Qt6PrintSupport)
 BuildRequires: cmake(Qt6Test)
-BuildRequires: cmake(Qt6WebEngineWidgets)
 BuildRequires: cmake(Qt6Widgets)
 BuildRequires: cmake(Qt6Keychain)
 

@@ -1,6 +1,6 @@
-%global commit0 e83b7fe5fa544050cba9f9766aad4b16ad0cd7af
+%global commit0 009c96e93937fcca4fe649a2a1b5a8bf6a23706e
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 12
+%global bumpver 13
 
 Name:           plasma-browser-integration
 Summary:        %{name} provides components necessary to integrate browsers into the Plasma Desktop
@@ -29,7 +29,6 @@ BuildRequires:  cmake(KF6FileMetaData)
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6JobWidgets)
 BuildRequires:  cmake(KF6KIO)
-BuildRequires:  cmake(KF6Notifications)
 BuildRequires:  cmake(KF6Purpose)
 BuildRequires:  cmake(KF6Runner)
 BuildRequires:  cmake(KF6Service)

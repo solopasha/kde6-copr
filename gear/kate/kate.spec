@@ -1,113 +1,90 @@
-%global commit0 1d97ff5a2e1f6c64e30c0ff82db42f6194dcad46
+%global commit0 9fc1d1f890e4982e1e7552f7e328a64b01b7b7b2
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 21
+%global bumpver 22
 
-#global tests 1
+Name:           kate
+Summary:        Advanced Text Editor
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
 
-Name:    kate
-Summary: Advanced Text Editor
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
-
-# kwrite LGPLv2+
-# kate: app LGPLv2, plugins, LGPLv2 and LGPLv2+ and GPLv2+
-# ktexteditor: LGPLv2
-License: LGPLv2 and LGPLv2+ and GPLv2+
-URL:     https://apps.kde.org/kate/
+License:        LGPLv2 and LGPLv2+ and GPLv2+
+URL:            https://apps.kde.org/kate/
 %apps_source
 
-BuildRequires: desktop-file-utils
-BuildRequires: gettext
-BuildRequires: libappstream-glib
-BuildRequires: pkgconfig(x11)
-BuildRequires: cmake(Gpgmepp)
+BuildRequires:  desktop-file-utils
+BuildRequires:  libappstream-glib
 
-BuildRequires: extra-cmake-modules
-BuildRequires: kf6-rpm-macros
-BuildRequires: cmake(KF6Archive)
-BuildRequires: cmake(KF6Config)
-BuildRequires: cmake(KF6CoreAddons)
-BuildRequires: cmake(KF6Crash)
-BuildRequires: cmake(KF6DBusAddons)
-BuildRequires: cmake(KF6GuiAddons)
-BuildRequires: cmake(KF6I18n)
-BuildRequires: cmake(KF6JobWidgets)
-BuildRequires: cmake(KF6KIO)
-BuildRequires: cmake(KF6Parts)
-BuildRequires: cmake(KF6SyntaxHighlighting)
-BuildRequires: cmake(KF6TextEditor)
-BuildRequires: cmake(KF6WidgetsAddons)
-BuildRequires: cmake(KF6WindowSystem)
-BuildRequires: cmake(KF6XmlGui)
+BuildRequires:  cmake(KF6Archive)
+BuildRequires:  cmake(KF6Config)
+BuildRequires:  cmake(KF6CoreAddons)
+BuildRequires:  cmake(KF6Crash)
+BuildRequires:  cmake(KF6DBusAddons)
+BuildRequires:  cmake(KF6DocTools)
+BuildRequires:  cmake(KF6GuiAddons)
+BuildRequires:  cmake(KF6I18n)
+BuildRequires:  cmake(KF6IconThemes)
+BuildRequires:  cmake(KF6JobWidgets)
+BuildRequires:  cmake(KF6KIO)
+BuildRequires:  cmake(KF6NewStuff)
+BuildRequires:  cmake(KF6Parts)
+BuildRequires:  cmake(KF6Service)
+BuildRequires:  cmake(KF6SyntaxHighlighting)
+BuildRequires:  cmake(KF6TextEditor)
+BuildRequires:  cmake(KF6ThreadWeaver)
+BuildRequires:  cmake(KF6UserFeedback)
+BuildRequires:  cmake(KF6Wallet)
+BuildRequires:  cmake(KF6WidgetsAddons)
+BuildRequires:  cmake(KF6WindowSystem)
+BuildRequires:  cmake(KF6XmlGui)
 
-BuildRequires: cmake(Qt6Widgets)
-BuildRequires: cmake(Qt6Sql)
-BuildRequires: cmake(Qt6Test)
-BuildRequires: cmake(Qt6Concurrent)
-BuildRequires: cmake(Qt6Keychain)
-BuildRequires: qt6-qtbase-private-devel
+BuildRequires:  cmake(Qt6Concurrent)
+BuildRequires:  cmake(Qt6Keychain)
+BuildRequires:  cmake(Qt6Sql)
+BuildRequires:  cmake(Qt6Test)
+BuildRequires:  cmake(Qt6Widgets)
+BuildRequires:  qt6-qtbase-private-devel
 
-BuildRequires: cmake(PlasmaActivities)
-BuildRequires: cmake(KF6DocTools)
-BuildRequires: cmake(KF6Wallet)
-BuildRequires: cmake(Plasma)
-BuildRequires: cmake(KF6Service)
-BuildRequires: cmake(KF6ThreadWeaver)
-BuildRequires: cmake(KF6NewStuff)
-BuildRequires: cmake(KF6IconThemes)
-BuildRequires: cmake(KF6UserFeedback)
+BuildRequires:  cmake(PlasmaActivities)
+BuildRequires:  cmake(Plasma)
 
-%if 0%{?tests}
-BuildRequires: xorg-x11-server-Xvfb
-%endif
+BuildRequires:  cmake(Gpgmepp)
 
-Requires: %{name}-libs = %{version}-%{release}
-# not sure if we want -plugins by default, let's play it safe'ish
-# and make it optional
-Recommends: %{name}-plugins%{?_isa} = %{version}-%{release}
-
+Requires:       %{name}-libs = %{version}-%{release}
+Recommends:     %{name}-plugins%{?_isa} = %{version}-%{release}
+Recommends:     konsole-part
 
 %description
 %{summary}.
 
-%package libs
-Summary: Private runtime libraries for %{name}
-%description libs
+%package        libs
+Summary:        Private runtime libraries for %{name}
+%description    libs
 %{summary}.
 
-%package plugins
-Summary: Kate plugins
-License: LGPLv2
-Requires: %{name} = %{version}-%{release}
-# Kate integrated terminal plugin doesnt work without Konsole
-Recommends: konsole-part
-%description plugins
+%package        plugins
+Summary:        Kate plugins
+License:        LGPLv2
+Requires:       %{name} = %{version}-%{release}
+%description    plugins
 %{summary}.
 
-%package -n kwrite
-Summary: Text Editor
-License: LGPLv2+
-Requires: %{name}-libs = %{version}-%{release}
+%package -n     kwrite
+Summary:        Text Editor
+License:        LGPLv2+
+Requires:       %{name}-libs = %{version}-%{release}
 %description -n kwrite
 %{summary}.
-
 
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
 
-
 %build
-%cmake_kf6 \
-  -Wno-dev \
-  -DBUILD_TESTING:BOOL=%{?tests:ON}%{!?tests:OFF}
-
+%cmake_kf6
 %cmake_build
-
 
 %install
 %cmake_install
-
 
 %find_lang all --all-name --with-html --with-man
 
@@ -115,79 +92,71 @@ grep plugin all.lang > plugins.lang
 grep kwrite all.lang > kwrite.lang
 cat all.lang plugins.lang kwrite.lang | sort | uniq -u > kate.lang
 
-
 %check
 appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.kate.appdata.xml ||:
-desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.kate.desktop
-desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.kwrite.desktop
-%if 0%{?tests}
-xvfb-run -a bash -c "%ctest" || :
-%endif
-
+desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/*.desktop
 
 %files -f kate.lang
 %doc README.md
 %license LICENSES/*
+%{_kf6_bindir}/exec_inspect.sh
 %{_kf6_bindir}/kate
 %{_kf6_datadir}/applications/org.kde.kate.desktop
 %{_kf6_datadir}/icons/hicolor/*/apps/kate.*
+%{_kf6_datadir}/kateproject/
 %{_kf6_metainfodir}/org.kde.kate.appdata.xml
-%dir %{_kf6_plugindir}/ktexteditor
+%{_kf6_plugindir}/kio/kio_kateexec.so
+%{_kf6_plugindir}/ktexteditor/bookmarksplugin.so
+%{_kf6_plugindir}/ktexteditor/externaltoolsplugin.so
+%{_kf6_plugindir}/ktexteditor/formatplugin.so
+%{_kf6_plugindir}/ktexteditor/gitdecorationsplugin.so
+%{_kf6_plugindir}/ktexteditor/katecloseexceptplugin.so
+%{_kf6_plugindir}/ktexteditor/katecolorpickerplugin.so
+%{_kf6_plugindir}/ktexteditor/katefilebrowserplugin.so
+%{_kf6_plugindir}/ktexteditor/katefiletreeplugin.so
+%{_kf6_plugindir}/ktexteditor/kategitblameplugin.so
+%{_kf6_plugindir}/ktexteditor/katekonsoleplugin.so
+%{_kf6_plugindir}/ktexteditor/kateprojectplugin.so
+%{_kf6_plugindir}/ktexteditor/katesearchplugin.so
+%{_kf6_plugindir}/ktexteditor/kateshownonprintableplugin.so
+%{_kf6_plugindir}/ktexteditor/katesnippetsplugin.so
+%{_kf6_plugindir}/ktexteditor/katesymbolviewerplugin.so
+%{_kf6_plugindir}/ktexteditor/keyboardmacrosplugin.so
+%{_kf6_plugindir}/ktexteditor/ktexteditorpreviewplugin.so
+%{_kf6_plugindir}/ktexteditor/lspclientplugin.so
+%{_kf6_plugindir}/ktexteditor/openlinkplugin.so
+%{_kf6_plugindir}/ktexteditor/rainbowparens.so
+%{_kf6_plugindir}/ktexteditor/tabswitcherplugin.so
+%{_kf6_plugindir}/ktexteditor/templateplugin.so
+%{_kf6_plugindir}/ktexteditor/textfilterplugin.so
 %{_mandir}/man1/kate.1*
-
+%dir %{_kf6_plugindir}/ktexteditor
 
 %files libs
 %{_kf6_libdir}/libkateprivate.so.%{version_no_git}
 
 %files plugins -f plugins.lang
-%{_kf6_bindir}/exec_inspect.sh
-%{_kf6_datadir}/kateproject/
 %{_kf6_datadir}/katexmltools/
-%{_kf6_plugindir}/kio/kio_kateexec.so
-%{_kf6_plugindir}/ktexteditor/bookmarksplugin.so
 %{_kf6_plugindir}/ktexteditor/cmaketoolsplugin.so
 %{_kf6_plugindir}/ktexteditor/compilerexplorer.so
 %{_kf6_plugindir}/ktexteditor/eslintplugin.so
-%{_kf6_plugindir}/ktexteditor/externaltoolsplugin.so
-%{_kf6_plugindir}/ktexteditor/formatplugin.so
-%{_kf6_plugindir}/ktexteditor/gitdecorationsplugin.so
 %{_kf6_plugindir}/ktexteditor/katebuildplugin.so
-%{_kf6_plugindir}/ktexteditor/katecloseexceptplugin.so
-%{_kf6_plugindir}/ktexteditor/katecolorpickerplugin.so
 %{_kf6_plugindir}/ktexteditor/katectagsplugin.so
 %{_kf6_plugindir}/ktexteditor/katedeploymentplugin.so
-%{_kf6_plugindir}/ktexteditor/katefilebrowserplugin.so
-%{_kf6_plugindir}/ktexteditor/katefiletreeplugin.so
 %{_kf6_plugindir}/ktexteditor/kategdbplugin.so
-%{_kf6_plugindir}/ktexteditor/kategitblameplugin.so
 %{_kf6_plugindir}/ktexteditor/kategpgplugin.so
-%{_kf6_plugindir}/ktexteditor/katekonsoleplugin.so
-%{_kf6_plugindir}/ktexteditor/kateprojectplugin.so
 %{_kf6_plugindir}/ktexteditor/katereplicodeplugin.so
-%{_kf6_plugindir}/ktexteditor/katesearchplugin.so
-%{_kf6_plugindir}/ktexteditor/kateshownonprintableplugin.so
-%{_kf6_plugindir}/ktexteditor/katesnippetsplugin.so
 %{_kf6_plugindir}/ktexteditor/katesqlplugin.so
-%{_kf6_plugindir}/ktexteditor/katesymbolviewerplugin.so
 %{_kf6_plugindir}/ktexteditor/katexmlcheckplugin.so
 %{_kf6_plugindir}/ktexteditor/katexmltoolsplugin.so
-%{_kf6_plugindir}/ktexteditor/keyboardmacrosplugin.so
-%{_kf6_plugindir}/ktexteditor/ktexteditorpreviewplugin.so
 %{_kf6_plugindir}/ktexteditor/latexcompletionplugin.so
-%{_kf6_plugindir}/ktexteditor/lspclientplugin.so
-%{_kf6_plugindir}/ktexteditor/openlinkplugin.so
-%{_kf6_plugindir}/ktexteditor/rainbowparens.so
 %{_kf6_plugindir}/ktexteditor/rbqlplugin.so
-%{_kf6_plugindir}/ktexteditor/tabswitcherplugin.so
-%{_kf6_plugindir}/ktexteditor/templateplugin.so
-%{_kf6_plugindir}/ktexteditor/textfilterplugin.so
 
 %files -n kwrite -f kwrite.lang
 %{_kf6_bindir}/kwrite
 %{_kf6_datadir}/applications/org.kde.kwrite.desktop
 %{_kf6_datadir}/icons/hicolor/*/apps/kwrite.*
 %{_kf6_metainfodir}/org.kde.kwrite.appdata.xml
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}

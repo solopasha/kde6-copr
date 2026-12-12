@@ -1,6 +1,6 @@
 %global commit0 3ce29180e31b7bfbb4a13ebe01f51c540c73c65f
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework kjobwidgets
 

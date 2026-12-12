@@ -1,6 +1,6 @@
-%global commit0 51734bd557b2d652a162376c3d4f48b336d9677c
+%global commit0 b3f1ecfdeeefbbd20b93a8f7920bf2d1e51cbd8d
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 #global tests 1
 
@@ -27,16 +27,12 @@ BuildRequires: cmake(KF6Crash)
 BuildRequires: cmake(KF6DBusAddons)
 BuildRequires: cmake(KF6DocTools)
 BuildRequires: cmake(KF6I18n)
-BuildRequires: cmake(KF6ItemModels)
-BuildRequires: cmake(KF6ItemViews)
-BuildRequires: cmake(KF6KIO)
 BuildRequires: cmake(KF6TextWidgets)
 BuildRequires: cmake(KF6WidgetsAddons)
 BuildRequires: cmake(KF6XmlGui)
 
 BuildRequires: cmake(KPim6Akonadi)
 BuildRequires: cmake(KPim6AkonadiContactWidgets)
-BuildRequires: cmake(KPim6AkonadiMime)
 BuildRequires: cmake(KPim6AkonadiSearch)
 BuildRequires: cmake(KPim6CalendarSupport)
 BuildRequires: cmake(KPim6Libkdepim)
