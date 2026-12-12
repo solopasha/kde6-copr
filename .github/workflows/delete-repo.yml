@@ -119,7 +119,7 @@ jobs:
             "state/${logical_repository}/applied-batches.tsv" \
             "state/${logical_repository}/applied-deletions.tsv"
           : > incoming/assignments.tsv
-          for stage in snapshot delete repoclosure repofile validate upload seal-delete summary site; do
+          for stage in snapshot delete repofile validate upload seal-delete summary site; do
             .github/scripts/publish-repo.py "${stage}"
           done
 
