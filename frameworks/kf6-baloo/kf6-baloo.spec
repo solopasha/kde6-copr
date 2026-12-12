@@ -1,6 +1,6 @@
-%global commit0 d24d059a5d23a552fb1eda3a8bbce84fedbedf66
+%global commit0 a9449ad6437d289ed3bb1cee7f9ca072d05eafde
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework baloo
 
@@ -27,9 +27,7 @@ BuildRequires:  cmake(KF6Solid)
 BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6DBus)
 BuildRequires:  cmake(Qt6Qml)
-BuildRequires:  cmake(Qt6Quick)
 BuildRequires:  cmake(Qt6Test)
-BuildRequires:  cmake(Qt6Widgets)
 
 BuildRequires:  lmdb-devel
 
