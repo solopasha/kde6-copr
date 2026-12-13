@@ -1,6 +1,6 @@
 %global commit0 409a4efeef146046ea388e3b7e1930886ad5122e
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 36
+%global bumpver 37
 
 %global base_name discover
 # enable snap support (or not)
@@ -86,6 +86,7 @@ Requires:       kf6-kirigami-addons%{?_isa}
 Requires:       kf6-kirigami%{?_isa}
 Requires:       kf6-qqc2-desktop-style%{?_isa}
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
+Requires:       (bigscreen-ui%{?_isa} if plasma-bigscreen)
 
 # Enable -packagekit and -flatpak by default
 # Fedora Kinoite will explicitely exclude -packagekit and -offline-updates
