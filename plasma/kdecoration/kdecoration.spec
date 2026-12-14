@@ -1,6 +1,6 @@
-%global commit0 694d746eff7a70cac0a55c83360364135ef14c64
+%global commit0 04901a9d58513958cea6ac65a99d07a525a11d89
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:           kdecoration
 Summary:        A plugin-based library to create window decorations
@@ -44,7 +44,6 @@ mkdir -p %{buildroot}%{_kf6_qtplugindir}/org.kde.kdecoration3/
 
 %files devel
 %{_includedir}/KDecoration3/
-%{_kf6_includedir}/kdecoration3_version.h
 %{_kf6_libdir}/cmake/KDecoration3/
 %{_kf6_libdir}/libkdecorations3.so
 %{_kf6_libdir}/libkdecorations3private.so

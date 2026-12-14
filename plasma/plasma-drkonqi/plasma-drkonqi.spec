@@ -1,6 +1,6 @@
-%global commit0 86cbe4e4baa6e50f6899d8838db61d018b7d890f
+%global commit0 94ef34dcfbac389353850d5daf3b609c0e3b714e
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
 %global base_name drkonqi
 
@@ -28,7 +28,6 @@ BuildRequires:  cmake(KF6DBusAddons)
 BuildRequires:  cmake(KF6GuiAddons)
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6IdleTime)
-BuildRequires:  cmake(KF6JobWidgets)
 BuildRequires:  cmake(KF6KIO)
 BuildRequires:  cmake(KF6Notifications)
 BuildRequires:  cmake(KF6Service)

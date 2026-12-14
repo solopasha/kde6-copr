@@ -1,6 +1,6 @@
-%global commit0 5d87ac07bb81b87cdb6ce1322f293c54d4121375
+%global commit0 db3de483829455547e2252ecf712b31325a6fc5c
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 Name:    ktnef
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

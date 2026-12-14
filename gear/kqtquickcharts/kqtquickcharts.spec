@@ -1,6 +1,6 @@
-%global commit0 0fd541c37d208cbc93aaf7768a908fc95b136a2b
+%global commit0 5b681f78549a0af33395fa04e68119a82e026072
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           kqtquickcharts
 Summary:        A QtQuick plugin to render beautiful and interactive charts
@@ -45,7 +45,6 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 %{_kf6_qmldir}/org/kde/charts/
 
 %files devel
-%{_kf6_includedir}/kqtquickcharts_version.h
 %{_kf6_libdir}/cmake/KQtQuickCharts/
 
 %changelog

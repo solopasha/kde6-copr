@@ -1,6 +1,6 @@
-%global commit0 16c5d12de710e4f948e99531dac1b6ae811520db
+%global commit0 e46575a161edbdd275d8ffc991189a3e7ef0bfe2
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 %global base_name kirigami-addons
 

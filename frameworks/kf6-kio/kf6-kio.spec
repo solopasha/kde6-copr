@@ -1,6 +1,6 @@
-%global commit0 265c1c57ce543be6fdb4f4852405001a05bd0991
+%global commit0 fa4e5aec757e400006fcd07533c36af7f651c807
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 %global framework kio
 

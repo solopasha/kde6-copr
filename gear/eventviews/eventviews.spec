@@ -1,6 +1,6 @@
-%global commit0 88e60af096f24507e0941b41eeb99e578656d902
+%global commit0 adadd1f3f800820591d549d5c3926d4f5ef61691
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 12
+%global bumpver 13
 
 Name:    eventviews
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
