@@ -1,6 +1,6 @@
-%global commit0 fab4d1e285557b721c1f4fe391cdfb947bdfd132
+%global commit0 bbb82af917d199c33626ee003fb1f5b29f5efaee
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 13
+%global bumpver 14
 
 Name:           kde-gtk-config
 Summary:        Configure the appearance of GTK apps in KDE

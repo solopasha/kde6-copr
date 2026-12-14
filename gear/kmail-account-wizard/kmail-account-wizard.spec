@@ -1,19 +1,17 @@
-%global commit0 af1e3fa204bfe52c4f0e52dba9d07873f1681aa0
+%global commit0 dac6775be7ff384260d33b0beba2795be0a7cb50
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
 Name:           kmail-account-wizard
 Summary:        KMail Account Wizard
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 
-License: GPLv2+
-URL:     https://invent.kde.org/pim/%{name}
+License:        GPLv2+
+URL:            https://invent.kde.org/pim/kmail-account-wizard
 %apps_source
 
 BuildRequires:  desktop-file-utils
-BuildRequires:  extra-cmake-modules
-BuildRequires:  kf6-rpm-macros
 
 BuildRequires:  cmake(KF6Codecs)
 BuildRequires:  cmake(KF6ConfigWidgets)
@@ -72,6 +70,7 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/*.desktop
 %{_kf6_bindir}/accountwizard
 %{_kf6_datadir}/applications/org.kde.accountwizard.desktop
 %{_kf6_datadir}/metainfo/org.kde.accountwizard.metainfo.xml
+%{_kf6_qmldir}/org/kde/pim/accountwizard/
 
 %changelog
 %{?kde_snapshot_changelog_entry}

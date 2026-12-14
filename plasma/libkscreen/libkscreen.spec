@@ -1,6 +1,6 @@
-%global commit0 e2665b4677b9855709ea8ce7d00fc6a3b47f64cc
+%global commit0 312291e15cddeed99817f500f8011a691682e7de
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 8
+%global bumpver 9
 
 Name:           libkscreen
 Summary:        KDE display configuration library
@@ -38,10 +38,7 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
 
-%install -a
-%find_lang_kf6 libkscreen6_qt
-
-%files -f libkscreen6_qt.lang
+%files
 %license LICENSES/*
 %{_kf6_bindir}/kscreen-doctor
 %{_kf6_datadir}/qlogging-categories6/libkscreen.categories
@@ -52,7 +49,6 @@ developing applications that use %{name}.
 %{_kf6_libdir}/libKF6ScreenDpms.so.8
 
 %files devel
-%{_kf6_includedir}/kscreen_version.h
 %{_kf6_includedir}/KScreen/
 %{_kf6_libdir}/cmake/KF6Screen/
 %{_kf6_libdir}/libKF6Screen.so

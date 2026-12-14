@@ -1,6 +1,6 @@
-%global commit0 b28eb6ac3dc1a14791a0b9ec37d16025c7e211fb
+%global commit0 55cc5d5dd995af5d81017fc51d26b5c257b6de9e
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global framework kwindowsystem
 

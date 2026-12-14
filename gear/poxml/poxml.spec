@@ -1,6 +1,6 @@
-%global commit0 90ad3db30d8b4bdc483c2c43503b4e8e1ea5ba44
+%global commit0 7c2c1991c7134a5b4eecdd94a63d6ab6a9a0fde8
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           poxml
 Summary:        Text utilities from kdesdk

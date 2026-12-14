@@ -1,6 +1,6 @@
-%global commit0 f4c7ca98a95da6a954dfd9d4c0671f961134132e
+%global commit0 5dc5bb982c8ef7662f2b5ea3edd5b868e4d12f57
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework kauth
 

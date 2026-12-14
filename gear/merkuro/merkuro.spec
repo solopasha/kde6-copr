@@ -1,6 +1,6 @@
-%global commit0 75082d459112d3492c03a1a2e7ea2cb7ce9dff44
+%global commit0 0a7600fefe2473b4623e63cd328019ffff2da0a8
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 12
+%global bumpver 13
 
 Name:           merkuro
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -68,6 +68,8 @@ BuildRequires:  qt6-qtbase-private-devel
 
 BuildRequires:  cmake(QGpgmeQt6)
 
+BuildRequires:  kmail-account-wizard
+
 # QML module dependencies
 Requires:       kf6-kirigami-addons%{?_isa}
 Requires:       kf6-kirigami%{?_isa}
@@ -77,6 +79,7 @@ Requires:       qt6-qt5compat%{?_isa}
 Requires:       qt6-qtlocation%{?_isa}
 Requires:       qt6-qtpositioning%{?_isa}
 Requires:       kf6-qqc2-desktop-style%{?_isa}
+Requires:       kmail-account-wizard%{?_isa}
 
 Recommends:     (%{name}-plasma-applet%{?_isa} = %{version}-%{release} if plasma-workspace)
 
@@ -135,6 +138,7 @@ appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/*.xml ||:
 %{_kf6_datadir}/applications/org.kde.merkuro.desktop
 %{_kf6_datadir}/applications/org.kde.merkuro.mail.desktop
 %{_kf6_datadir}/config.kcfg/merkuro-*.kcfg
+%{_kf6_datadir}/dbus-1/services/org.kde.merkuro.calendar.Editor.service
 %{_kf6_datadir}/icons/hicolor/*/apps/org.kde.merkuro*.png
 %{_kf6_datadir}/knotifications6/merkuro.mail.notifyrc
 %{_kf6_datadir}/qlogging-categories6/merkuro.categories

@@ -1,6 +1,6 @@
-%global commit0 c34205708aab367f253e4a0a7f02ddd9e1576865
+%global commit0 d73c33009ee3dd29573e9eb3d56f15c4bf4b20db
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 Name:    kget
 Summary: Download manager

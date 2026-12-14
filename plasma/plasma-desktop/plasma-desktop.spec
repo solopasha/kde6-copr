@@ -1,6 +1,6 @@
-%global commit0 65a4913d018d805199e78816f2a7f1c9cb49c92f
+%global commit0 bea79bceb56b00664fdfa4877fd13410f0e82d37
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 62
+%global bumpver 63
 
 Name:           plasma-desktop
 Summary:        Plasma Desktop shell
@@ -24,7 +24,6 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  systemd-rpm-macros
 
 BuildRequires:  cmake(KF6Attica)
-BuildRequires:  cmake(KF6Auth)
 BuildRequires:  cmake(KF6Baloo)
 BuildRequires:  cmake(KF6Codecs)
 BuildRequires:  cmake(KF6Config)

@@ -1,6 +1,6 @@
-%global commit0 ed9198eac67b03217b57b8838bbd192b97b7a09a
+%global commit0 9d2ac66cb67b008dc861c3280965c060e9abb0e0
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
 Name:           plasma-sdk
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -38,7 +38,6 @@ BuildRequires:  cmake(Qt6Qml)
 BuildRequires:  cmake(Qt6Quick)
 BuildRequires:  cmake(Qt6Svg)
 BuildRequires:  cmake(Qt6Widgets)
-BuildRequires:  cmake(Qt6Xml)
 
 BuildRequires:  cmake(Plasma)
 BuildRequires:  cmake(PlasmaQuick)

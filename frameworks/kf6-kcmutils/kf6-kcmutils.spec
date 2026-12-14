@@ -1,6 +1,6 @@
-%global commit0 ae572cd2e10e6492a4162ad47c0d578441fad782
+%global commit0 d569e263a94529b2efc51290a3a0ff1bb66025b3
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 %global framework kcmutils
 

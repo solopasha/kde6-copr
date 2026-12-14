@@ -1,6 +1,6 @@
-%global commit0 e9febeef5a496b1d766884d00729810b8fc71bb3
+%global commit0 52609608494e08d6936380f033ceb6fec41e16d2
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 12
+%global bumpver 13
 
 Name:    incidenceeditor
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

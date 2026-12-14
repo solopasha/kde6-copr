@@ -1,6 +1,6 @@
-%global commit0 b3a1ed29107aa1faf075a3cf3e8d3ecd738a58a1
+%global commit0 41c50d3974d8957d416349a8f58f7cbf46b2c4b5
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           bigscreen-ui
 Version:        0.1.0%{?bumpver:^%{bumpver}.git%{shortcommit0}}
