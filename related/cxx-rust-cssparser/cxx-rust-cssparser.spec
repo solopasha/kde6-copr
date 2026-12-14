@@ -1,6 +1,6 @@
 Name:           cxx-rust-cssparser
 Version:        1.1.0
-Release:        1%{?dist}
+Release:        1%{?dist}.1
 Summary:        Library for parsing CSS using the Rust cssparser crate
 
 # Rust Crates Licensing:
@@ -64,6 +64,9 @@ export CARGO_HOME=.cargo
 %{_kf6_libdir}/lib%{name}.so
 
 %changelog
+* Mon Dec 14 2026 Pavel Solovev <daron439@gmail.com> - 1.1.0-1.1
+- rebuilt
+
 * Thu Sep 10 2026 Zakir Zamirov <268826384+solopashachas@users.noreply.github.com> - 1.1.0-1
 - new version
 
