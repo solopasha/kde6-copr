@@ -1,6 +1,6 @@
-%global commit0 dd68999ec64bb4b50164cc4483fa7be337f25a17
+%global commit0 0fc9f5ba482b5f27c54b58921b49d3c032b40202
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 11
+%global bumpver 12
 
 Name:           koko
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

@@ -1,6 +1,6 @@
-%global commit0 0a994829b46ef18c9a420a61830217ccb510804e
+%global commit0 3ae8d40e6144dd092943b84ee42d7de48a8697b1
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 7
 
 %global framework kirigami
 
