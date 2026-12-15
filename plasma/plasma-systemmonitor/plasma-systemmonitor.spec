@@ -1,6 +1,6 @@
-%global commit0 189941c1448ebcca19bb80cfdf00c3c42a12d061
+%global commit0 ff746ccdfb732871d52b95d219aa30ea9215361b
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 16
+%global bumpver 17
 
 Name:           plasma-systemmonitor
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -52,6 +52,7 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/*.desktop
 %{_kf6_bindir}/plasma-systemmonitor
 %{_kf6_datadir}/applications/org.kde.plasma-systemmonitor.desktop
 %{_kf6_datadir}/config.kcfg/systemmonitor.kcfg
+%{_kf6_datadir}/kconf_update/plasma-systemmonitor-applications-symbolic-icon.py
 %{_kf6_datadir}/kconf_update/plasma-systemmonitor-replace-vmpss.py
 %{_kf6_datadir}/kconf_update/plasma-systemmonitor.upd
 %{_kf6_datadir}/kglobalaccel/org.kde.plasma-systemmonitor.desktop

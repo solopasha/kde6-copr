@@ -1,6 +1,6 @@
-%global commit0 c277db81e11e1952cd4d4860e97fc51642197558
+%global commit0 8d2e3cb9772e0aae9f5bb312926e205c1071c3c8
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 16
+%global bumpver 17
 
 Name:           krdc
 Summary:        Remote desktop client
@@ -19,6 +19,7 @@ BuildRequires:  libappstream-glib
 BuildRequires:  cmake(KF6Bookmarks)
 BuildRequires:  cmake(KF6Completion)
 BuildRequires:  cmake(KF6Config)
+BuildRequires:  cmake(KF6CoreAddons)
 BuildRequires:  cmake(KF6Crash)
 BuildRequires:  cmake(KF6DNSSD)
 BuildRequires:  cmake(KF6DocTools)

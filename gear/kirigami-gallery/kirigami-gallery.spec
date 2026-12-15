@@ -1,6 +1,6 @@
-%global commit0 df9b5fc5ac64cb27a9bb1cbd409dbf9a37066699
+%global commit0 78fc6893eee97e5bfc0d93a7d718c1700cbb1a0f
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:    kirigami-gallery
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
