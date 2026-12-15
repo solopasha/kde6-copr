@@ -1,6 +1,6 @@
 %global commit0 b3dd7926b86db233cd818b07abfcfde71d9b5fb6
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework kmime
 
@@ -16,11 +16,14 @@ BuildRequires:  cmake(KF6Codecs)
 
 BuildRequires:  cmake(Qt6Core)
 
+Obsoletes:      kmime < 26.08.0-1
+
 %description
 %{summary.}
 
 %package        devel
 Summary:        Development files for %{name}
+Obsoletes:      kmime-devel < 26.08.0-1
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       cmake(Qt6Core)
 Requires:       cmake(KF6Codecs)
