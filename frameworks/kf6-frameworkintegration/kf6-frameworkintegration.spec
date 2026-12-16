@@ -1,6 +1,6 @@
-%global commit0 59c82fd5454a9679cc9cfc153fc541b9df6f0f1e
+%global commit0 6a7db2fc70793f85d16ede8b2c07ba83e05570c6
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global framework frameworkintegration
 
@@ -18,7 +18,6 @@ BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6IconThemes)
 BuildRequires:  cmake(KF6NewStuffCore)
 BuildRequires:  cmake(KF6Notifications)
-BuildRequires:  cmake(KF6Package)
 BuildRequires:  cmake(KF6WidgetsAddons)
 
 BuildRequires:  cmake(Qt6Gui)

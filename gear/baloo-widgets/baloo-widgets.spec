@@ -1,6 +1,6 @@
-%global commit0 e3f9fea9fbbf7bc2fc85b62b5d729370f0a78898
+%global commit0 29ea96993920d57b040a5921778dec745471765e
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:    baloo-widgets
 Summary: Widgets for Baloo

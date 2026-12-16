@@ -1,6 +1,6 @@
-%global commit0 559552b8444e73b1cb03584f95f0fb257db6ec30
+%global commit0 f762baea6a2245729db3d5d13e1e55e5a82693fd
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global base_name kdev-python
 

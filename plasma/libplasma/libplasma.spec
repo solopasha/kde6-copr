@@ -1,6 +1,6 @@
-%global commit0 a9aee6593feb8eeefc3f017a2a3393e10022ff62
+%global commit0 763b0355b851fc3f5e1eb7ae7a3cccf3d75ee287
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 31
+%global bumpver 32
 
 Name:           libplasma
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}

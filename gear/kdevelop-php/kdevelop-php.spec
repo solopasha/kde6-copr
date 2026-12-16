@@ -1,6 +1,6 @@
-%global commit0 b26500fc75875ea69cdfe9853dd0cc0a63685fb7
+%global commit0 0de51740fe73dd77a1f3db757df9e20a3d0bbfc8
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global base_name kdev-php
 

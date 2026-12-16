@@ -1,6 +1,6 @@
-%global commit0 0795bcc7b5df580ecd07e77efe56104841d93080
+%global commit0 160974736fc009a7290c4f422da83f8088a2de30
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework networkmanager-qt
 
