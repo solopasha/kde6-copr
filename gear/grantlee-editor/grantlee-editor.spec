@@ -1,81 +1,63 @@
-%global commit0 5f965e727e376886938c140cdc165801cdc34892
+%global commit0 fb8372ef507463cccb99e50a4ff7227fcc92610f
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
-#global tests 1
-
-Name:    grantlee-editor
-Summary: KMail Theme Editor
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
+Name:           grantlee-editor
+Summary:        KMail Theme Editor
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
 
 # code (generally) GPLv2, docs GFDL
-License: GPLv2 and GFDL
-URL:     https://invent.kde.org/pim/%{name}
+License:        GPLv2 and GFDL
+URL:            https://invent.kde.org/pim/grantlee-editor
 %apps_source
 
-BuildRequires: desktop-file-utils
-BuildRequires: extra-cmake-modules
-BuildRequires: kf6-rpm-macros
+BuildRequires:  desktop-file-utils
 
-BuildRequires: cmake(KF6Archive)
-BuildRequires: cmake(KF6Crash)
-BuildRequires: cmake(KF6DBusAddons)
-BuildRequires: cmake(KF6DocTools)
-BuildRequires: cmake(KF6I18n)
-BuildRequires: cmake(KF6SyntaxHighlighting)
-BuildRequires: cmake(KF6TextCustomEditor)
-BuildRequires: cmake(KF6XmlGui)
+BuildRequires:  cmake(KF6Archive)
+BuildRequires:  cmake(KF6Crash)
+BuildRequires:  cmake(KF6DBusAddons)
+BuildRequires:  cmake(KF6DocTools)
+BuildRequires:  cmake(KF6I18n)
+BuildRequires:  cmake(KF6KIO)
+BuildRequires:  cmake(KF6Mime)
+BuildRequires:  cmake(KF6SyntaxHighlighting)
+BuildRequires:  cmake(KF6TextCustomEditor)
+BuildRequires:  cmake(KF6XmlGui)
 
-BuildRequires: cmake(KPim6AkonadiContactWidgets)
-BuildRequires: cmake(KPim6GrantleeTheme)
-BuildRequires: cmake(KPim6MessageViewer)
-BuildRequires: cmake(KF6Mime)
-BuildRequires: cmake(KPim6PimCommon)
+BuildRequires:  cmake(KPim6AkonadiContactWidgets)
+BuildRequires:  cmake(KPim6GrantleeTheme)
+BuildRequires:  cmake(KPim6MessageViewer)
+BuildRequires:  cmake(KPim6PimCommon)
 
-BuildRequires: cmake(Qt6WebEngineWidgets)
-BuildRequires: cmake(Qt6Widgets)
+BuildRequires:  cmake(Qt6WebEngineWidgets)
+BuildRequires:  cmake(Qt6Widgets)
 
-%if 0%{?tests}
-BuildRequires: dbus-x11
-BuildRequires: xorg-x11-server-Xvfb
-%endif
-
-Requires: %{name}-libs%{?_isa} = %{version}-%{release}
+Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 
 %description
 %{summary}.
 
-%package libs
-Summary: Runtime libraries for %{name}
-Requires: %{name} = %{version}-%{release}
-%description libs
+%package        libs
+Summary:        Runtime libraries for %{name}
+%description    libs
 %{summary}.
-
 
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
 
-
 %build
-%cmake_kf6 \
-  -DBUILD_TESTING:BOOL=%{?tests:ON}%{!?tests:OFF}
+%cmake_kf6
 %cmake_build
-
 
 %install
 %cmake_install
 
 %find_lang %{name} --all-name --with-html
 
-
 %check
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/*.desktop
-%if 0%{?tests}
-xvfb-run -a bash -c "%ctest" || :
-%endif
-
 
 %files -f %{name}.lang
 %license LICENSES/*
@@ -88,7 +70,6 @@ xvfb-run -a bash -c "%ctest" || :
 
 %files libs
 %{_kf6_libdir}/libgrantleethemeeditor.so.*
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}

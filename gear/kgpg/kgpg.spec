@@ -1,6 +1,6 @@
-%global commit0 91f006ff4f6a78e7b8928b8af895b31e29e3fece
+%global commit0 c3c62a856dd28fdf007779ec256e4cbda4e4945c
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 5
+%global bumpver 6
 
 Name:    kgpg
 Summary: Manage GPG encryption keys

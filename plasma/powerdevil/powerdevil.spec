@@ -1,6 +1,6 @@
-%global commit0 3527dd37f05310c45d492d64370e8dca3efe6edc
+%global commit0 9737f241d334135650b785b894302a640182f122
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 33
+%global bumpver 34
 
 Name:           powerdevil
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}

@@ -1,6 +1,6 @@
-%global commit0 d4dbdf99ba9986614bf931c096ed2eb46872a643
+%global commit0 2b89e7b2371d773874e112fd7cc4d2b73f067ca0
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 12
+%global bumpver 13
 
 Name:           pimcommon
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

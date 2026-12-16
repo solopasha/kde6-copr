@@ -1,6 +1,6 @@
-%global commit0 ac5e630e88af1e678ff10160fe6136de39a4c995
+%global commit0 cde016834df62adc5629056d1d5985d8d7c7396b
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 5
+%global bumpver 6
 
 ## FIXME: many tests require GLX, which doesn't appear to work as-is under koji
 #global tests 1
@@ -178,11 +178,11 @@ xvfb-run -a bash -c "%ctest" || :
 %{_kf6_qtplugindir}/webenginepart/kpartplugins/*
 
 %files devel
-%{_kf6_includedir}/konq*.h
-%{_kf6_includedir}/libkonq_export.h
-%{_kf6_includedir}/libkonqsettings_export.h
-%{_kf6_includedir}/selectorinterface.h
+%{_includedir}/konqsidebar/
+%{_kf6_includedir}/Konq/
+%{_kf6_includedir}/KonqSettings/
 %{_kf6_libdir}/cmake/KF6Konq/
+%{_kf6_libdir}/cmake/KF6KonqSettings/
 %{_kf6_libdir}/libKF6Konq.so
 %{_kf6_libdir}/libKF6KonqSettings.so
 %{_kf6_libdir}/libkonqsidebarplugin.so

@@ -1,6 +1,6 @@
-%global commit0 5e154c553bab6345252df3dafe64a9596fb630ec
+%global commit0 422ee854ba697f15d1558fd6ad3dd735a8a6a24e
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 35
+%global bumpver 36
 
 Name:           plasma-nm
 Summary:        Plasma for managing network connections

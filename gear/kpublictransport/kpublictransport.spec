@@ -1,6 +1,6 @@
-%global commit0 d15ef458ae6aa32d80540d0120b0bb229101d030
+%global commit0 a4e2d12930b08f7873a82ac2e79bd6fe9dc670be
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 8
+%global bumpver 9
 
 Name:           kpublictransport
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
