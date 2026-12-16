@@ -499,7 +499,7 @@ jobs:
           useradd -m -d /home/builduser -u 1001 builduser
           mkdir /out && chown builduser:builduser /out
           mkdir /build && chown builduser:builduser /build
-          rm -f /etc/yum.repos.d/fedora-cisco-openh264.repo
+          rm -f /usr/share/dnf5/repos.d/fedora-cisco-openh264.repo
           dnf -y install nosync
           if [[ "${deps}" =~ "kf6" ]]; then
             dnf -y --disablerepo=updates --disablerepo=fedora install kf6-srpm-macros
