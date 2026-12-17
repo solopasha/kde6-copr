@@ -1,6 +1,6 @@
-%global commit0 b6048ecdb12108b7c9ffc4eb448a3123aafb570a
+%global commit0 c6900af5db0490c52812cfe9153ae1f4b60eacaa
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 65
+%global bumpver 66
 
 Name:           plasma-desktop
 Summary:        Plasma Desktop shell
@@ -79,6 +79,7 @@ BuildRequires:  cmake(ScreenSaverDBusInterface)
 
 BuildRequires:  cmake(AccountsQt6)
 BuildRequires:  cmake(KAccounts6)
+BuildRequires:  cmake(KF6PulseAudioQt)
 BuildRequires:  cmake(packagekitqt6)
 BuildRequires:  cmake(PolkitQt6-1)
 BuildRequires:  cmake(SDL2)

@@ -1,6 +1,6 @@
-%global commit0 67a7648f85c8179e77435a658dd67980dfca5b2a
+%global commit0 72d820a7194f7d23f0918af60a3805ed0bb16f43
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:    libkleo
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

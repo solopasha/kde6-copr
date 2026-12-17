@@ -1,6 +1,6 @@
-%global commit0 ca47203cc845c9311d449df02ea5721dd70e7d7b
+%global commit0 d7d3b6a117cf0d486abbcb667a7228dba8eb9493
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 19
+%global bumpver 20
 
 %global base_name oxygen
 
@@ -43,7 +43,6 @@ BuildRequires:  cmake(KF6FrameworkIntegration)
 BuildRequires:  cmake(KF6GuiAddons)
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6KCMUtils)
-BuildRequires:  cmake(KF6Service)
 BuildRequires:  cmake(KF6WindowSystem)
 BuildRequires:  cmake(Plasma)
 

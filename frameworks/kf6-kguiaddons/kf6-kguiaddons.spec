@@ -1,6 +1,6 @@
-%global commit0 37f6bf100db6a791a7eba05cf4486a02c129a9c3
+%global commit0 ff1f1175151b61813cc839268b52a165d28e9c83
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 %global framework kguiaddons
 

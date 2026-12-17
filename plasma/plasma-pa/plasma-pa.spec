@@ -1,6 +1,6 @@
-%global commit0 4ac06be99aa81d72a3bf865ea332a9e643758bfd
+%global commit0 b80e6df7fb49353568cf4ffedb2b7960328625f1
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 18
+%global bumpver 19
 
 Name:           plasma-pa
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}

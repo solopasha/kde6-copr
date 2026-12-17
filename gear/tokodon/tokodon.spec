@@ -1,6 +1,6 @@
-%global commit0 5b2c239bdd336bdfbd7afd1d4533e8e23b23e80f
+%global commit0 28c15258640b835d31741476c7d4d8d05a3ba811
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 8
+%global bumpver 9
 
 Name:           tokodon
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

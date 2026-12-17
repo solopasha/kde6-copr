@@ -1,6 +1,6 @@
-%global commit0 8d2e3cb9772e0aae9f5bb312926e205c1071c3c8
+%global commit0 984b6af4e8a481504a4f96376342e78f017105ad
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 17
+%global bumpver 18
 
 Name:           krdc
 Summary:        Remote desktop client
@@ -73,16 +73,14 @@ Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 %description    devel
 %{summary}.
 
-
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
-
+rm -rf po/pt_BR/docs/krdc/index.docbook
 
 %build
 %cmake_kf6
 %cmake_build
-
 
 %install
 %cmake_install
@@ -95,11 +93,9 @@ cp -v -n /usr/share/icons/breeze/apps/48/krdc.svg \
          /usr/share/icons/breeze/apps/48/org.kde.krdc.svg \
          %{buildroot}%{_datadir}/icons/hicolor/scalable/apps
 
-
 %check
 appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.%{name}.appdata.xml
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.desktop
-
 
 %files -f %{name}.lang
 %license LICENSES/*
@@ -121,7 +117,6 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.d
 %{_includedir}/krdc/
 %{_includedir}/krdccore_export.h
 %{_kf6_libdir}/libkrdccore.so
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}

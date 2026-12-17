@@ -1,30 +1,28 @@
-%global commit0 3d2df6f5f2e17cb708c1f354d912910537d59b8b
+%global commit0 d1c7c6c83ecf99cc1ec110ef54f2cfbf435c4a51
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 7
 
-Name:    kontactinterface
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
-Summary: The Kontact Interface Library
+Name:           kontactinterface
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
+Summary:        The Kontact Interface Library
 
-License: BSD-3-Clause AND CC0-1.0 AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-only AND LicenseRef-KDE-Accepted-LGPL
-URL:     https://invent.kde.org/pim/kontactinterface
+License:        BSD-3-Clause AND CC0-1.0 AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-only AND LicenseRef-KDE-Accepted-LGPL
+URL:            https://invent.kde.org/pim/kontactinterface
 %apps_source
-
-BuildRequires:  extra-cmake-modules
-BuildRequires:  kf6-rpm-macros
-
-BuildRequires:  qt6-qtbase-private-devel
 
 BuildRequires:  cmake(KF6CoreAddons)
 BuildRequires:  cmake(KF6I18n)
+BuildRequires:  cmake(KF6KIO)
 BuildRequires:  cmake(KF6Parts)
 BuildRequires:  cmake(KF6WindowSystem)
 BuildRequires:  cmake(KF6XmlGui)
 
-BuildRequires:  pkgconfig(x11)
 BuildRequires:  cmake(Qt6DBus)
 BuildRequires:  cmake(Qt6Gui)
+BuildRequires:  qt6-qtbase-private-devel
+
+BuildRequires:  pkgconfig(x11)
 
 Conflicts:      kf5-%{name} < 23.08.3-2
 
@@ -41,22 +39,18 @@ Requires:       cmake(KF6Parts)
 The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
 
-
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
-
 
 %build
 %cmake_kf6
 %cmake_build
 
-
 %install
 %cmake_install
 
 %find_lang %{name} --all-name --with-html
-
 
 %files -f %{name}.lang
 %license LICENSES/*
@@ -67,7 +61,6 @@ developing applications that use %{name}.
 %{_includedir}/KPim6/KontactInterface/
 %{_kf6_libdir}/cmake/KPim6KontactInterface/
 %{_kf6_libdir}/libKPim6KontactInterface.so
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}

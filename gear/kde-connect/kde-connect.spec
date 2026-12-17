@@ -1,6 +1,6 @@
-%global commit0 3f0271e71d97b8f5ef9a963f01642d5848174a09
+%global commit0 ff3ae19146b8a930325edb24a718b7ae23269a51
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 18
+%global bumpver 19
 
 %global base_name kdeconnect-kde
 

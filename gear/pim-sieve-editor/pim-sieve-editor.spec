@@ -1,6 +1,6 @@
-%global commit0 df8f4213207e32d20af226aafadfb0d580f5bfcd
+%global commit0 c902f59da4e210b9280bc50aba83f79b5b155df1
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 9
+%global bumpver 10
 
 Name:           pim-sieve-editor
 Summary:        Sieve Editor

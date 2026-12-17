@@ -1,6 +1,6 @@
-%global commit0 dac6775be7ff384260d33b0beba2795be0a7cb50
+%global commit0 9a0205af6f73102f037ab744b5df175e94de3fa0
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 8
+%global bumpver 9
 
 Name:           kmail-account-wizard
 Summary:        KMail Account Wizard

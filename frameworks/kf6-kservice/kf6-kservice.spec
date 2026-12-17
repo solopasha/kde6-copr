@@ -1,6 +1,6 @@
-%global commit0 1eea89e424466a3844f908f2a204d3902f7fb92a
+%global commit0 6ad437bc87d2c78f0fd0523253174d19d97b1933
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global framework kservice
 

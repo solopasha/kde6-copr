@@ -1,6 +1,6 @@
-%global commit0 ae0ed5c391a7e4649a4c78869b9da7b341e4747a
+%global commit0 bf78991ddcfa157cba5f5c2645f3df86299f5632
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 14
+%global bumpver 15
 
 Name:    calendarsupport
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -26,6 +26,7 @@ BuildRequires:  cmake(KF6TextTemplate)
 
 BuildRequires:  cmake(KPim6Akonadi)
 BuildRequires:  cmake(KPim6AkonadiCalendar)
+BuildRequires:  cmake(KPim6AkonadiCalendarCore)
 BuildRequires:  cmake(KPim6GrantleeTheme)
 BuildRequires:  cmake(KPim6IdentityManagementCore)
 

@@ -1,6 +1,6 @@
-%global commit0 e689a8a12180fe2c167bc39a11b5e726d59f66a1
+%global commit0 b3edad055cb3afbd8ba323b6048d23efa7441c80
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 Name:           kwayland
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}

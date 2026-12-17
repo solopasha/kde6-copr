@@ -1,6 +1,6 @@
-%global commit0 5b4a0563adcf1dfd6c2b174b2058d8d9740a15dc
+%global commit0 62757040c2953949569b4c7512fc56bac91f1a10
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           isoimagewriter
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -8,19 +8,16 @@ Release:        1%{?dist}
 Summary:        KDE ISO Image Writer, a tool to write a .iso file to a USB disk
 
 License:        GPL-3.0-or-later
-URL:            https://community.kde.org/ISOImageWriter
+URL:            https://invent.kde.org/utilities/isoimagewriter
 %apps_source
 
-BuildRequires:  cmake
 BuildRequires:  desktop-file-utils
-BuildRequires:  extra-cmake-modules
-BuildRequires:  gcc-c++
-BuildRequires:  kf6-rpm-macros
 BuildRequires:  libappstream-glib
 
 BuildRequires:  cmake(KF6Archive)
 BuildRequires:  cmake(KF6CoreAddons)
 BuildRequires:  cmake(KF6Crash)
+BuildRequires:  cmake(KF6GuiAddons)
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6IconThemes)
 BuildRequires:  cmake(KF6Solid)
@@ -37,29 +34,23 @@ BuildRequires:  cmake(QGpgmeQt6)
 %description
 The KDE ISO Image Writer is a tool to write a .iso file to a USB disk.
 
-
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
 
-
 %build
 %cmake_kf6
 %cmake_build
-
 
 %install
 %cmake_install
 
 %find_lang %{name} --all-name --with-html
 
-
 %check
 appstream-util validate-relax --nonet \
     %{buildroot}%{_kf6_metainfodir}/org.kde.%{name}.appdata.xml
-
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.desktop
-
 
 %files -f %{name}.lang
 %license LICENSES/*
@@ -68,7 +59,6 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.d
 %{_kf6_datadir}/applications/org.kde.%{name}.desktop
 %{_kf6_datadir}/icons/hicolor/scalable/apps/org.kde.isoimagewriter.svg
 %{_kf6_metainfodir}/org.kde.%{name}.appdata.xml
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}

@@ -1,87 +1,79 @@
-%global commit0 e60f1c92569bbcdb60470de74ec362506a1f9b46
+%global commit0 588207603ff7bf703a56843f1a3a77843454d83f
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 8
+%global bumpver 9
 
-Name:    ktorrent
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
-Summary: A BitTorrent program
+Name:           ktorrent
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
+Summary:        A BitTorrent program
 
-License: GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND (GPL-2.0-only OR GPL-3.0-only)
-URL:     https://www.kde.org/applications/internet/ktorrent/
+License:        GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-only AND (GPL-2.0-only OR GPL-3.0-only)
+URL:            https://invent.kde.org/network/ktorrent
 %apps_source
 
-BuildRequires: cmake(KTorrent6)
-BuildRequires: desktop-file-utils
-BuildRequires: extra-cmake-modules
-BuildRequires: gettext
-BuildRequires: kf6-rpm-macros
-BuildRequires: libappstream-glib
-BuildRequires: pkgconfig(libmaxminddb)
-BuildRequires: pkgconfig(taglib)
+BuildRequires:  desktop-file-utils
+BuildRequires:  libappstream-glib
 
-BuildRequires: cmake(Qt6Core)
-BuildRequires: cmake(Qt6Core5Compat)
-BuildRequires: cmake(Qt6DBus)
-BuildRequires: cmake(Qt6Multimedia)
-BuildRequires: cmake(Qt6Network)
-BuildRequires: cmake(Qt6Widgets)
+BuildRequires:  cmake(Qt6Core)
+BuildRequires:  cmake(Qt6Core5Compat)
+BuildRequires:  cmake(Qt6DBus)
+BuildRequires:  cmake(Qt6Multimedia)
+BuildRequires:  cmake(Qt6Network)
+BuildRequires:  cmake(Qt6WebEngineWidgets)
+BuildRequires:  cmake(Qt6Widgets)
 
-BuildRequires: cmake(KF6Archive)
-BuildRequires: cmake(KF6Completion)
-BuildRequires: cmake(KF6Config)
-BuildRequires: cmake(KF6ConfigWidgets)
-BuildRequires: cmake(KF6CoreAddons)
-BuildRequires: cmake(KF6Crash)
-BuildRequires: cmake(KF6DBusAddons)
-BuildRequires: cmake(KF6DNSSD)
-BuildRequires: cmake(KF6DocTools)
-BuildRequires: cmake(KF6GlobalAccel)
-BuildRequires: cmake(KF6GuiAddons)
-BuildRequires: cmake(KF6I18n)
-BuildRequires: cmake(KF6IconThemes)
-BuildRequires: cmake(KF6ItemViews)
-BuildRequires: cmake(KF6KCMUtils)
-BuildRequires: cmake(KF6KIO)
-BuildRequires: cmake(KF6Notifications)
-BuildRequires: cmake(KF6NotifyConfig)
-BuildRequires: cmake(KF6Parts)
-BuildRequires: cmake(KF6Plotting)
-BuildRequires: cmake(KF6Solid)
-BuildRequires: cmake(KF6StatusNotifierItem)
-BuildRequires: cmake(KF6Syndication)
-BuildRequires: cmake(KF6TextWidgets)
-BuildRequires: cmake(KF6WidgetsAddons)
-BuildRequires: cmake(KF6WindowSystem)
-BuildRequires: cmake(KF6XmlGui)
+BuildRequires:  cmake(KF6Archive)
+BuildRequires:  cmake(KF6Completion)
+BuildRequires:  cmake(KF6Config)
+BuildRequires:  cmake(KF6ConfigWidgets)
+BuildRequires:  cmake(KF6CoreAddons)
+BuildRequires:  cmake(KF6Crash)
+BuildRequires:  cmake(KF6DBusAddons)
+BuildRequires:  cmake(KF6DNSSD)
+BuildRequires:  cmake(KF6DocTools)
+BuildRequires:  cmake(KF6GlobalAccel)
+BuildRequires:  cmake(KF6GuiAddons)
+BuildRequires:  cmake(KF6I18n)
+BuildRequires:  cmake(KF6IconThemes)
+BuildRequires:  cmake(KF6ItemViews)
+BuildRequires:  cmake(KF6KCMUtils)
+BuildRequires:  cmake(KF6KIO)
+BuildRequires:  cmake(KF6Notifications)
+BuildRequires:  cmake(KF6NotifyConfig)
+BuildRequires:  cmake(KF6Parts)
+BuildRequires:  cmake(KF6Plotting)
+BuildRequires:  cmake(KF6Solid)
+BuildRequires:  cmake(KF6StatusNotifierItem)
+BuildRequires:  cmake(KF6Syndication)
+BuildRequires:  cmake(KF6TextWidgets)
+BuildRequires:  cmake(KF6WidgetsAddons)
+BuildRequires:  cmake(KF6WindowSystem)
+BuildRequires:  cmake(KF6XmlGui)
 
-%ifarch %{qt6_qtwebengine_arches}
-BuildRequires: cmake(Qt6WebEngineWidgets)
-%endif
+BuildRequires:  cmake(KTorrent6)
 
-Requires: %{name}-libs%{?_isa} = %{version}-%{release}
+BuildRequires:  pkgconfig(libmaxminddb)
+BuildRequires:  pkgconfig(taglib)
+
+Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 
 %description
 KTorrent is a BitTorrent program for KDE. Its main features are native KDE
 integration, download of torrent files, upload speed capping, internet
 searching using various search engines, UDP Trackers and UPnP support.
 
-%package libs
-Summary: Runtime libraries for %{name}
-Requires: %{name}%{?_isa} = %{version}-%{release}
-%description libs
+%package        libs
+Summary:        Runtime libraries for %{name}
+%description    libs
 %{summary}.
-
 
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
 
-
 %build
 %cmake_kf6
 %cmake_build
-
 
 %install
 %cmake_install
@@ -91,11 +83,9 @@ mkdir -p %{buildroot}%{_kf6_datadir}/ktorrent
 
 %find_lang %{name} --with-html
 
-
 %check
 appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.ktorrent.appdata.xml
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.ktorrent.desktop
-
 
 %files -f %{name}.lang
 %doc ChangeLog
@@ -104,6 +94,7 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.ktorrent.
 %{_kf6_bindir}/ktorrent
 %{_kf6_bindir}/ktupnptest
 %{_kf6_datadir}/applications/org.kde.ktorrent.desktop
+%{_kf6_datadir}/config.kcfg/kt*.kcfg
 %{_kf6_datadir}/config.kcfg/ktorrent.kcfg
 %{_kf6_datadir}/icons/hicolor/*/*/*
 %{_kf6_datadir}/knotifications6/ktorrent.notifyrc
@@ -114,7 +105,6 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.ktorrent.
 
 %files libs
 %{_kf6_libdir}/libktcore.so.*
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}
