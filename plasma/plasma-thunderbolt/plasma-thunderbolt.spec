@@ -1,6 +1,6 @@
-%global commit0 0a04b87592b585882274910d5eb36f977c613d74
+%global commit0 388ab2e8a194d9a4233d973dab62b6b5844b2935
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           plasma-thunderbolt
 Summary:        Plasma integration for controlling Thunderbolt devices

@@ -1,6 +1,6 @@
-%global commit0 f4fda1d31725005b89545c4d890707e1a352c69e
+%global commit0 f8e0e8cffe8cc05871fc3c32c85c77533646848b
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 Name:           keysmith
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

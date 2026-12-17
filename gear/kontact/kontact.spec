@@ -1,6 +1,6 @@
-%global commit0 2ffbd5724896abff39d38d03153c71763e12ac1f
+%global commit0 173c0200a240dbdbd2da093243907bca8dc649f4
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 9
+%global bumpver 10
 
 Name:           kontact
 Summary:        Personal Information Manager

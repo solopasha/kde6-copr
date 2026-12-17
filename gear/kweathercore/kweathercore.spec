@@ -1,6 +1,6 @@
-%global commit0 1d70ef1f6730bd4217a9ceeb44d74af85def9a54
+%global commit0 4c860ed63da50af30f0284e85d1804a4baeb2803
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           kweathercore
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

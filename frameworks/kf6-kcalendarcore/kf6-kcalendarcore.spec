@@ -1,6 +1,6 @@
-%global commit0 fb3bb6c9c98c06ab269433f4693f358eaec056cf
+%global commit0 fe921485783612f88924a8f546a6df9c7cc8e843
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 5
+%global bumpver 6
 
 %global framework kcalendarcore
 

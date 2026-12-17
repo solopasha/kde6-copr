@@ -1,6 +1,6 @@
-%global commit0 1a4e3f128feae10ee711f2b5c94a732c13bd6d2c
+%global commit0 ac7aa9fa7a9e429712d2a41a7adbc53c49159c37
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global base_name plymouth-kcm
 

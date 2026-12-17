@@ -1,6 +1,6 @@
-%global commit0 29db722ecf679ddec5424de1fedd3d0022e70d72
+%global commit0 836a12459a2b58d656d7ba102976d74e97f76797
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 25
+%global bumpver 26
 
 Name:    kdepim-addons
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

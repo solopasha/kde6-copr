@@ -1,67 +1,62 @@
-%global commit0 61ad9a130e23b2ea835b03b901f86460794d44e1
+%global commit0 eafcb6797eeb5a461c1892b4e8fcf069a30668a5
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
-Name:          arianna
-Version:       27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release:       1%{?dist}
-Summary:       EPub Reader for mobile devices
-# Complete license breakdown can be found in the "LICENSE-BREAKDOWN" file.
-License:       GPLv3
-URL:           https://invent.kde.org/graphics/%{name}
+Name:           arianna
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
+Summary:        EPub Reader for mobile devices
+
+License:        GPLv3
+URL:            https://invent.kde.org/graphics/arianna
 %apps_source
 
-BuildRequires: cmake
-BuildRequires: desktop-file-utils
-BuildRequires: extra-cmake-modules
-BuildRequires: gcc-c++
-BuildRequires: kf6-rpm-macros
-BuildRequires: libappstream-glib
+BuildRequires:  desktop-file-utils
+BuildRequires:  libappstream-glib
 
-BuildRequires: cmake(KF6Archive)
-BuildRequires: cmake(KF6Baloo)
-BuildRequires: cmake(KF6Config)
-BuildRequires: cmake(KF6CoreAddons)
-BuildRequires: cmake(KF6Crash)
-BuildRequires: cmake(KF6DBusAddons)
-BuildRequires: cmake(KF6FileMetaData)
-BuildRequires: cmake(KF6I18n)
-BuildRequires: cmake(KF6Kirigami)
-BuildRequires: cmake(KF6KirigamiAddons)
-BuildRequires: cmake(KF6QQC2DesktopStyle)
-BuildRequires: cmake(KF6QuickCharts)
-BuildRequires: cmake(KF6WindowSystem)
-BuildRequires: cmake(KF6ColorScheme)
+BuildRequires:  cmake(KF6Archive)
+BuildRequires:  cmake(KF6Baloo)
+BuildRequires:  cmake(KF6Config)
+BuildRequires:  cmake(KF6CoreAddons)
+BuildRequires:  cmake(KF6Crash)
+BuildRequires:  cmake(KF6DBusAddons)
+BuildRequires:  cmake(KF6FileMetaData)
+BuildRequires:  cmake(KF6I18n)
+BuildRequires:  cmake(KF6Kirigami)
+BuildRequires:  cmake(KF6KirigamiAddons)
+BuildRequires:  cmake(KF6QQC2DesktopStyle)
+BuildRequires:  cmake(KF6QuickCharts)
+BuildRequires:  cmake(KF6WindowSystem)
+BuildRequires:  cmake(KF6ColorScheme)
 
-BuildRequires: cmake(Qt6Core)
-BuildRequires: cmake(Qt6Gui)
-BuildRequires: cmake(Qt6HttpServer)
-BuildRequires: cmake(Qt6Quick)
-BuildRequires: cmake(Qt6QuickControls2)
-BuildRequires: cmake(Qt6Sql)
-BuildRequires: cmake(Qt6Svg)
-BuildRequires: cmake(Qt6Test)
-BuildRequires: cmake(Qt6WebChannel)
-BuildRequires: cmake(Qt6Widgets)
-BuildRequires: cmake(Qt6Xml)
-BuildRequires: cmake(Qt6WebEngineQuick)
+BuildRequires:  cmake(Qt6Core)
+BuildRequires:  cmake(Qt6Gui)
+BuildRequires:  cmake(Qt6HttpServer)
+BuildRequires:  cmake(Qt6Multimedia)
+BuildRequires:  cmake(Qt6Quick)
+BuildRequires:  cmake(Qt6QuickControls2)
+BuildRequires:  cmake(Qt6Sql)
+BuildRequires:  cmake(Qt6Svg)
+BuildRequires:  cmake(Qt6Test)
+BuildRequires:  cmake(Qt6WebChannel)
+BuildRequires:  cmake(Qt6WebEngineQuick)
+BuildRequires:  cmake(Qt6Widgets)
+BuildRequires:  cmake(Qt6Xml)
+
+BuildRequires:  pkgconfig(libavformat)
+BuildRequires:  pkgconfig(libavutil)
 
 # QML module dependencies
-Requires: kf6-kirigami%{?_isa}
-Requires: kf6-kirigami-addons%{?_isa}
-Requires: kf6-kitemmodels%{?_isa}
-Requires: kf6-kquickcharts%{?_isa}
-Requires: kf6-qqc2-desktop-style%{?_isa}
-Requires: qt6-qtwebchannel%{?_isa}
-Requires: qt6-qtwebengine%{?_isa}
-
-# handled by qt6-srpm-macros, which defines %%qt6_qtwebengine_arches
-# Package doesn't build on arches that qtwebengine is not built on.
-ExclusiveArch: %{qt6_qtwebengine_arches}
+Requires:       kf6-kirigami-addons%{?_isa}
+Requires:       kf6-kirigami%{?_isa}
+Requires:       kf6-kitemmodels%{?_isa}
+Requires:       kf6-kquickcharts%{?_isa}
+Requires:       kf6-qqc2-desktop-style%{?_isa}
+Requires:       qt6-qtwebchannel%{?_isa}
+Requires:       qt6-qtwebengine%{?_isa}
 
 %description
 An ebook reader and library management app
-
 
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}

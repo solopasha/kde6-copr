@@ -1,6 +1,6 @@
-%global commit0 7a9d5ba6e5d9ce33da1e5afefcd99f602bef6638
+%global commit0 6f726ca0d832ee5052305b237ee86bd3fedf64e3
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework threadweaver
 
