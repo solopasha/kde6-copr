@@ -1,6 +1,6 @@
-%global commit0 141330dd22f7a73d8f647e65f16f3f398f6314b3
+%global commit0 78041dc77987f5f1f8bda8c7980e6732c639ea88
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework modemmanager-qt
 

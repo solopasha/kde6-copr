@@ -1,6 +1,6 @@
-%global commit0 910ec0e4d15eb1e7f65de4a6e29d80bb132546b8
+%global commit0 842836b716a11c9a678991f0e89e97ddee14ce18
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 33
+%global bumpver 34
 
 Name:           plasma-bigscreen
 Summary:        Plasma shell for TVs

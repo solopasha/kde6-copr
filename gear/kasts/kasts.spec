@@ -1,6 +1,6 @@
-%global commit0 aaf28e0f5cb7dbb3c7172e77174e8fa083905d42
+%global commit0 6e692250cff57bedbe612a74d5d5a3cb7e2b9b72
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 14
+%global bumpver 15
 
 Name:           kasts
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
