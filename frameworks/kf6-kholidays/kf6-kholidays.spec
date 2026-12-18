@@ -1,6 +1,6 @@
-%global commit0 aff2d2083991cbb730f7882b2a4bd9e3c65a9907
+%global commit0 900fee8dde122d697a9e2a5918e78a314b170bc7
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 %global framework kholidays
 

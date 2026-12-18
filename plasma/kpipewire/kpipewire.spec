@@ -1,6 +1,6 @@
-%global commit0 c1ae0bddfb2ae677e04d59eb6b8948133a85bea6
+%global commit0 0241fb3b2e48af3d4be4e1d71766673e7a4eeb8b
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 11
+%global bumpver 12
 
 Name:           kpipewire
 Summary:        Set of convenient classes to use PipeWire in Qt projects

@@ -1,6 +1,6 @@
-%global commit0 376e4e01044a0dea41f3a4e955dd86a2e519fe4e
+%global commit0 681f82817a3b4036f90b41eacab9dfe6946c7d91
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework kpeople
 

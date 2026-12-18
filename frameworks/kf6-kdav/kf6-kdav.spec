@@ -1,6 +1,6 @@
-%global commit0 fe55c647730b7bc96323a7269d77f0d8afebf86c
+%global commit0 d11a993777c7a9383ae3be9adac398d0e0046d6b
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global framework kdav
 

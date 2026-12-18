@@ -1,6 +1,6 @@
-%global commit0 9737f241d334135650b785b894302a640182f122
+%global commit0 b7a9c6cc9bfc3d0ace0f65502906acfafa33c82a
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 34
+%global bumpver 35
 
 Name:           powerdevil
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -100,7 +100,6 @@ rm -fv %{buildroot}/%{_libdir}/libpowerdevilcore.so
 %{_kf6_libexecdir}/kauth/discretegpuhelper
 %{_kf6_libexecdir}/kauth/wakeupsourcehelper
 %{_kf6_plugindir}/krunner/krunner_powerdevil.so
-%{_kf6_qmldir}/org/kde/plasma/private/batterymonitor/
 %{_kf6_qmldir}/org/kde/plasma/private/brightnesscontrolplugin/
 %{_kf6_qtplugindir}/plasma/applets/org.kde.plasma.battery.so
 %{_kf6_qtplugindir}/plasma/applets/org.kde.plasma.brightness.so

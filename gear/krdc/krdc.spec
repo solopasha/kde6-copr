@@ -1,6 +1,6 @@
-%global commit0 984b6af4e8a481504a4f96376342e78f017105ad
+%global commit0 7bb69bbebfe05936a145afc18f0aabafa3f97681
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 18
+%global bumpver 19
 
 Name:           krdc
 Summary:        Remote desktop client
@@ -110,7 +110,7 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.d
 
 %files libs
 %{_kf6_libdir}/libkrdccore.so.%{version_no_git}
-%{_kf6_libdir}/libkrdccore.so.6
+%{_kf6_libdir}/libkrdccore.so.7
 %{_kf6_qtplugindir}/krdc/
 
 %files devel

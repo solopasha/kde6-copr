@@ -1,6 +1,6 @@
-%global commit0 312291e15cddeed99817f500f8011a691682e7de
+%global commit0 eafdb00dac29d0821097dff4d0e5b75c3f4d1e43
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 9
+%global bumpver 10
 
 Name:           libkscreen
 Summary:        KDE display configuration library

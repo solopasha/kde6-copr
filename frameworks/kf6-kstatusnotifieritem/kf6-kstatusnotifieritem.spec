@@ -1,6 +1,6 @@
-%global commit0 6affa001e7aacc1cafe88ed483ec723bd6f03dad
+%global commit0 3a50d4dc9a05d228e8e6b2ec8671c682f8cfb332
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global framework kstatusnotifieritem
 

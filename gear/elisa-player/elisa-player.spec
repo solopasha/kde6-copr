@@ -1,6 +1,6 @@
-%global commit0 2a9bebef15f8bec01fc547f4c31cc2c398f0cb72
+%global commit0 f7d28d944b6bd21f3f361302159f6db1c77ff81a
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 16
+%global bumpver 17
 
 %global base_name elisa
 
