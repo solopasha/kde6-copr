@@ -1,6 +1,6 @@
-%global commit0 7bb69bbebfe05936a145afc18f0aabafa3f97681
+%global commit0 a95c65fbd3353537194f49c56bc67e05c6023131
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 19
+%global bumpver 20
 
 Name:           krdc
 Summary:        Remote desktop client

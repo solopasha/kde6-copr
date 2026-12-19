@@ -1,6 +1,6 @@
-%global commit0 544397526e51028ccff290bf2e6ed5fafbcd4454
+%global commit0 841bd67c01899f5047a89d95d320e264e0dad2bc
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:           kemoji
 Version:        0.2.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -34,13 +34,12 @@ Requires:       cmake(Qt6Gui)
 Headers and CMake configuration files for developing applications that use
 KEmoji.
 
-%files
+%files -f %{name}.lang
 %license LICENSES/*.txt
 %doc README.md
 %{_kf6_datadir}/kemoji/
 %{_kf6_datadir}/qlogging-categories6/kemoji.categories
-%{_kf6_libdir}/libKEmoji.so.0
-%{_kf6_libdir}/libKEmoji.so.0.*
+%{_kf6_libdir}/libKEmoji.so.0{,.*}
 %{_kf6_qmldir}/org/kde/kemoji/
 
 %files devel

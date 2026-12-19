@@ -1,6 +1,6 @@
-%global commit0 a10d5150c11ab4812daa15316a251d95f1506463
+%global commit0 fe9c66c45230b9567408ecb8e0fe38e530ee813a
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:           flatpak-kcm
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}
