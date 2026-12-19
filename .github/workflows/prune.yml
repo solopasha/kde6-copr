@@ -35,6 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     container: ghcr.io/solopasha/kde6-copr/buildroot:latest
     permissions:
+      actions: read
       contents: write
       packages: write
     env:
@@ -68,21 +69,12 @@ jobs:
         run: oras login ghcr.io --password "${GH_TOKEN}" -u "${{ github.actor }}"
 
       - name: Restore committed repository state
-        run: |
-          set -euo pipefail
-          state_repository="ghcr.io/${GITHUB_REPOSITORY}/repodata:latest"
-          for attempt in 1 2 3 4 5; do
-            if oras pull "${state_repository}" -o .; then
-              exit 0
-            fi
-            [[ "${attempt}" == 5 ]] || sleep $((2 ** (attempt - 1)))
-          done
-          exit 1
+        run: .github/scripts/publish-repo.py restore-prune
 
       - name: Plan retired asset pruning
         run: |
           set -euo pipefail
-          .github/scripts/prune-repository.py plan \
+          .github/scripts/publish-repo.py prune-plan \
             --retention-days "${RETIRED_ASSET_DAYS}"
           count="$(wc -l < prune-assets.tsv)"
           {
@@ -132,21 +124,11 @@ jobs:
           export GH_TOKEN GITHUB_REPOSITORY
           parallel --halt soon,fail=1 --jobs 8 --colsep '\t' \
             retry_delete {1} {2} :::: prune-assets.tsv
-          .github/scripts/prune-repository.py compact
+          .github/scripts/publish-repo.py prune-compact
 
       - name: Save compacted repository state
         if: env.DRY_RUN != 'true'
-        run: |
-          set -euo pipefail
-          image="ghcr.io/${GITHUB_REPOSITORY}/repodata"
-          for attempt in 1 2 3 4 5; do
-            if oras push "${image}:candidate-${PRUNE_GENERATION}" repo state && \
-                oras tag "${image}:candidate-${PRUNE_GENERATION}" latest; then
-              exit 0
-            fi
-            [[ "${attempt}" == 5 ]] || sleep $((2 ** (attempt - 1)))
-          done
-          exit 1
+        run: .github/scripts/publish-repo.py save-prune
 
       - name: Prune superseded GHCR versions
         run: .github/scripts/prune-registry.sh

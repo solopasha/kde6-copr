@@ -1,60 +1,15 @@
-#!/usr/bin/env python3
+"""Create and retain dated copies of published repositories and inventories."""
 
-import argparse
-import csv
 import hashlib
 import html
 import json
-import re
 import shutil
 import tempfile
-from collections.abc import Iterable, Sequence
 from datetime import date, timedelta
 from pathlib import Path
 
-Row = tuple[str, ...]
-REPOSITORY_NAME = re.compile(r"^(beta|unstable|gear)-(\d+)$")
-
-
-class SnapshotError(RuntimeError):
-    pass
-
-
-def read_tsv(path: Path, columns: int) -> list[Row]:
-    if not path.is_file():
-        raise SnapshotError(f"Missing repository inventory: {path}")
-    rows: list[Row] = []
-    with path.open(encoding="utf-8", newline="") as stream:
-        for line_number, row in enumerate(csv.reader(stream, dialect="excel-tab"), 1):
-            if not row or row == [""]:
-                continue
-            if len(row) != columns:
-                raise SnapshotError(
-                    f"{path}:{line_number}: expected {columns} fields, found {len(row)}"
-                )
-            rows.append(tuple(row))
-    return rows
-
-
-def write_text(path: Path, content: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(
-        mode="w", encoding="utf-8", dir=path.parent, delete=False
-    ) as stream:
-        temporary = Path(stream.name)
-        stream.write(content)
-    temporary.replace(path)
-
-
-def write_tsv(path: Path, rows: Iterable[Sequence[str]]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(
-        mode="w", encoding="utf-8", newline="", dir=path.parent, delete=False
-    ) as stream:
-        temporary = Path(stream.name)
-        writer = csv.writer(stream, dialect="excel-tab", lineterminator="\n")
-        writer.writerows(sorted({tuple(row) for row in rows}))
-    temporary.replace(path)
+from .config import GPG_KEY, PROFILES, REPOSITORY_NAME, PublishError
+from .io import load_mapping, read_tsv, write_text, write_tsv
 
 
 def file_digest(path: Path) -> str:
@@ -65,7 +20,7 @@ def repository_sources(repo_root: Path, state_root: Path) -> list[tuple[str, str
     sources: list[tuple[str, str, str]] = []
     for directory in sorted(repo_root.iterdir()):
         match = REPOSITORY_NAME.fullmatch(directory.name)
-        if match is None:
+        if match is None or (PROFILES and match[1] not in PROFILES):
             continue
         debug = repo_root / f"{directory.name}-debuginfo"
         inventory = state_root / directory.name / "inventory.tsv"
@@ -77,10 +32,10 @@ def repository_sources(repo_root: Path, state_root: Path) -> list[tuple[str, str
         )
         missing = [str(path) for path in required if not path.is_file()]
         if missing:
-            raise SnapshotError("Incomplete repository state: " + ", ".join(missing))
+            raise PublishError("Incomplete repository state: " + ", ".join(missing))
         sources.append((directory.name, match.group(1), match.group(2)))
     if not sources:
-        raise SnapshotError("No published repositories are available to snapshot")
+        raise PublishError("No published repositories are available to snapshot")
     return sources
 
 
@@ -111,7 +66,7 @@ baseurl={root}/{profile}-$releasever/
 type=rpm-md
 skip_if_unavailable=True
 gpgcheck=1
-gpgkey=https://raw.githubusercontent.com/solopasha/kde6-copr/refs/heads/unstable/RPM-GPG-KEY-solopasha
+gpgkey={GPG_KEY}
 repo_gpgcheck=0
 enabled=1
 enabled_metadata=1
@@ -123,7 +78,7 @@ baseurl={root}/{profile}-$releasever-debuginfo/
 type=rpm-md
 skip_if_unavailable=True
 gpgcheck=1
-gpgkey=https://raw.githubusercontent.com/solopasha/kde6-copr/refs/heads/unstable/RPM-GPG-KEY-solopasha
+gpgkey={GPG_KEY}
 repo_gpgcheck=0
 enabled=0
 enabled_metadata=0
@@ -204,9 +159,9 @@ def dated_directories(root: Path) -> dict[date, Path]:
         try:
             parsed = date.fromisoformat(directory.name)
         except ValueError as error:
-            raise SnapshotError(f"Invalid snapshot directory: {directory}") from error
+            raise PublishError(f"Invalid snapshot directory: {directory}") from error
         if parsed.isoformat() != directory.name:
-            raise SnapshotError(f"Invalid snapshot directory: {directory}")
+            raise PublishError(f"Invalid snapshot directory: {directory}")
         directories[parsed] = directory
     return directories
 
@@ -218,11 +173,11 @@ def apply_retention(
     retention_days: int,
 ) -> list[str]:
     if retention_days < 1:
-        raise SnapshotError("Snapshot retention days must be positive")
+        raise PublishError("Snapshot retention days must be positive")
     repo_snapshots = dated_directories(repo_root / "snapshots")
     state_snapshots = dated_directories(state_root / "snapshots")
     if repo_snapshots.keys() != state_snapshots.keys():
-        raise SnapshotError("Repository and state snapshot dates do not match")
+        raise PublishError("Repository and state snapshot dates do not match")
     cutoff = current_date - timedelta(days=retention_days - 1)
     expired = sorted(snapshot for snapshot in repo_snapshots if snapshot < cutoff)
     for snapshot in expired:
@@ -234,24 +189,23 @@ def apply_retention(
 def create_snapshot(
     repo_root: Path,
     state_root: Path,
-    snapshot_date: str,
+    current_date: date,
     owner: str,
     project: str,
     retention_days: int = 7,
 ) -> None:
-    try:
-        parsed_date = date.fromisoformat(snapshot_date)
-    except ValueError as error:
-        raise SnapshotError("Snapshot date must use YYYY-MM-DD format") from error
+    snapshot_date = current_date.isoformat()
     destination = repo_root / "snapshots" / snapshot_date
     snapshot_state = state_root / "snapshots" / snapshot_date
     descriptor_path = snapshot_state / "snapshot.json"
     manifest = source_manifest(repo_root, state_root)
     descriptor = {"date": snapshot_date, "repositories": manifest, "schema": 1}
     if descriptor_path.is_file():
-        existing = json.loads(descriptor_path.read_text(encoding="utf-8"))
+        existing = load_mapping(
+            descriptor_path.read_text(encoding="utf-8"), str(descriptor_path)
+        )
         if existing == descriptor and destination.is_dir():
-            apply_retention(repo_root, state_root, parsed_date, retention_days)
+            apply_retention(repo_root, state_root, current_date, retention_days)
             render_index(repo_root, owner, project)
             return
 
@@ -280,7 +234,9 @@ def create_snapshot(
                 repository_config(owner, project, profile, snapshot_date),
             )
             inventory = read_tsv(state_root / repository / "inventory.tsv", 5)
-            write_tsv(staged_state / repository / "inventory.tsv", inventory)
+            write_tsv(
+                staged_state / repository / "inventory.tsv", inventory, unique=True
+            )
             write_tsv(staged_state / repository / "retired.tsv", ())
 
         write_text(
@@ -293,32 +249,5 @@ def create_snapshot(
             shutil.rmtree(snapshot_state)
         staged_destination.rename(destination)
         staged_state.rename(snapshot_state)
-    apply_retention(repo_root, state_root, parsed_date, retention_days)
+    apply_retention(repo_root, state_root, current_date, retention_days)
     render_index(repo_root, owner, project)
-
-
-def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--date", required=True)
-    parser.add_argument("--owner", required=True)
-    parser.add_argument("--project", required=True)
-    parser.add_argument("--retention-days", type=int, default=7)
-    parser.add_argument("--repo", type=Path, default=Path("repo"))
-    parser.add_argument("--state", type=Path, default=Path("state"))
-    arguments = parser.parse_args(argv)
-    create_snapshot(
-        arguments.repo,
-        arguments.state,
-        arguments.date,
-        arguments.owner,
-        arguments.project,
-        arguments.retention_days,
-    )
-    return 0
-
-
-if __name__ == "__main__":
-    try:
-        raise SystemExit(main())
-    except (OSError, SnapshotError, json.JSONDecodeError) as error:
-        raise SystemExit(f"error: {error}") from error

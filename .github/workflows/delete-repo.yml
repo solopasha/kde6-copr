@@ -27,24 +27,21 @@ concurrency:
 
 jobs:
   repository:
+    outputs:
+      digest: ${{ steps.candidate.outputs.digest }}
     runs-on: ubuntu-latest
     container: ghcr.io/solopasha/kde6-copr/buildroot:latest
     permissions:
+      actions: read
       contents: write
       packages: write
     env:
       branch: ${{ inputs.profile }}
       releasever: ${{ inputs.releasever }}
-      testing: false
-      normal_repository: ${{ inputs.profile }}-${{ inputs.releasever }}
-      logical_repository: ${{ inputs.profile }}-${{ inputs.releasever }}
-      debug_repository: ${{ inputs.profile }}-${{ inputs.releasever }}-debuginfo
       BATCH_ID: ${{ github.run_id }}
       COMMIT_SHA: ${{ github.sha }}
       DELETE_ID: ${{ github.run_id }}
       DELETE_PACKAGES: ${{ inputs.packages }}
-      MAX_ASSETS_PER_RELEASE: '900'
-      MAX_PARALLEL_TRANSFERS: '8'
       PUBLISH_GENERATION: delete-${{ github.run_id }}-${{ github.run_attempt }}
       GH_TOKEN: ${{ github.token }}
       REPOSITORY: ${{ github.event.repository.name }}
@@ -69,69 +66,14 @@ jobs:
         run: oras login ghcr.io --password "${{ secrets.GITHUB_TOKEN }}" -u "${{ github.actor }}"
 
       - name: Restore committed repository state
-        run: |
-          set -euo pipefail
-          state_repository="ghcr.io/${GITHUB_REPOSITORY}/repodata"
-          mkdir -p repo state
-
-          fetch_manifest() {
-            local reference="$1"
-            local attempt
-            for attempt in 1 2 3; do
-              if oras manifest fetch "${reference}" > /dev/null 2>/tmp/oras-error; then
-                return 0
-              fi
-              [[ "${attempt}" == 3 ]] || sleep $((2 ** (attempt - 1)))
-            done
-            return 1
-          }
-
-          if fetch_manifest "${state_repository}:latest"; then
-            oras pull "${state_repository}:latest" -o .
-            exit 0
-          fi
-          if ! grep -Eqi 'not found|manifest_unknown|name_unknown|404' /tmp/oras-error; then
-            cat /tmp/oras-error >&2
-            echo 'Unable to determine committed repository state' >&2
-            exit 1
-          fi
-
-          if oras repo tags --format json "${state_repository}" \
-              > /tmp/state-tags.json 2>/tmp/oras-error; then
-            jq -r '.tags[]? | select(startswith("latest-"))' \
-              /tmp/state-tags.json | sort -u > /tmp/legacy-state-tags
-            while IFS= read -r tag; do
-              oras pull "${state_repository}:${tag}" -o .
-            done < /tmp/legacy-state-tags
-          elif ! grep -Eqi 'not found|name_unknown|404' /tmp/oras-error; then
-            cat /tmp/oras-error >&2
-            echo 'Unable to inspect legacy repository state' >&2
-            exit 1
-          fi
+        run: .github/scripts/publish-repo.py restore
 
       - name: Delete packages and validate repository
-        run: |
-          set -euo pipefail
-          mkdir -p "repo/${logical_repository}" "repo/${debug_repository}" \
-            "state/${logical_repository}" incoming/rpms
-          touch "state/${logical_repository}/inventory.tsv" \
-            "state/${logical_repository}/retired.tsv" \
-            "state/${logical_repository}/applied-batches.tsv" \
-            "state/${logical_repository}/applied-deletions.tsv"
-          : > incoming/assignments.tsv
-          for stage in snapshot delete repoclosure repofile validate upload seal-delete summary site; do
-            .github/scripts/publish-repo.py "${stage}"
-          done
+        run: .github/scripts/publish-repo.py delete
 
       - name: Save complete candidate state
-        run: |
-          set -euo pipefail
-          oras push \
-            "ghcr.io/${GITHUB_REPOSITORY}/repodata:candidate-${PUBLISH_GENERATION}" \
-            repo state
-
-      - name: Prepare Pages artifact
-        run: rm -rf incoming state
+        id: candidate
+        run: .github/scripts/publish-repo.py save
 
       - name: Upload repository metadata to Pages
         uses: actions/upload-pages-artifact@v5.0.1
@@ -155,16 +97,16 @@ jobs:
   finalize:
     needs: [repository, pages]
     permissions:
+      contents: read
       packages: write
     runs-on: ubuntu-latest
     env:
-      PUBLISH_GENERATION: delete-${{ github.run_id }}-${{ github.run_attempt }}
+      CANDIDATE_DIGEST: ${{ needs.repository.outputs.digest }}
     steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - uses: oras-project/setup-oras@v2.0.5
       - run: oras login ghcr.io --password "${{ secrets.GITHUB_TOKEN }}" -u "${{ github.actor }}"
-      - name: Promote repository state after Pages succeeds
-        run: |
-          set -euo pipefail
-          oras tag \
-            "ghcr.io/${GITHUB_REPOSITORY}/repodata:candidate-${PUBLISH_GENERATION}" \
-            latest
+      - name: Promote deployed candidate by digest
+        run: .github/scripts/publish-repo.py promote

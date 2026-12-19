@@ -1,0 +1,36 @@
+[repository]
+max_assets_per_release = 990
+max_parallel_transfers = 8
+snapshot_retention_days = 15
+gpg_key = "https://raw.githubusercontent.com/solopasha/kde6-copr/refs/heads/unstable/RPM-GPG-KEY-solopasha"
+
+[site]
+title = "KDE nightly builds for Fedora"
+heading = "Stay up to date with the latest KDE development builds."
+notice = "These repositories contain development and pre-release software. Review changes before updating production systems."
+
+[retention]
+max_age_days = 7
+default_versions = 3
+
+[retention.overrides]
+kwin = 5
+plasma-desktop = 5
+plasma-workspace = 5
+plasma-workspace-wallpapers = 1
+
+# Profiles are published and displayed in declaration order.
+[profiles.unstable]
+site_name = "KDE Plasma"
+description = "KDE Plasma packages built from the master branch."
+exclude_sources = ["python-ytmusicapi", "ktextaddons", "kirigami-app-components"]
+
+[profiles.gear]
+display_name = "KDE Gear"
+description = "KDE Gear packages built from the master branch."
+source_branch = "unstable"
+dependencies = ["unstable"]
+
+[profiles.beta]
+description = "Packages from the Beta package stream."
+exclude_sources = ["python-ytmusicapi", "ktextaddons", "kirigami-app-components"]

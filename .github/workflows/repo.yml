@@ -23,18 +23,18 @@ concurrency:
 
 jobs:
   repository:
+    outputs:
+      digest: ${{ steps.candidate.outputs.digest }}
     runs-on: ubuntu-latest
     container: ghcr.io/solopasha/kde6-copr/buildroot:latest
     permissions:
+      actions: read
       contents: write
       packages: write
     env:
       BATCH_ID: ${{ inputs.batch_id }}
       COMMIT_SHA: ${{ inputs.commit_sha }}
       SOURCE_BRANCH: ${{ inputs.branch }}
-      MAX_ASSETS_PER_RELEASE: '990'
-      MAX_PARALLEL_TRANSFERS: '8'
-      SNAPSHOT_RETENTION_DAYS: '15'
       PUBLISH_GENERATION: ${{ github.run_id }}-${{ github.run_attempt }}
       GH_TOKEN: ${{ github.token }}
       REPOSITORY: ${{ github.event.repository.name }}
@@ -46,7 +46,6 @@ jobs:
           [[ "${BATCH_ID}" =~ ^[1-9][0-9]*$ ]]
           [[ "${COMMIT_SHA}" =~ ^[0-9a-fA-F]{7,64}$ ]]
           [[ "${SOURCE_BRANCH}" =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ ]]
-          [[ "${SNAPSHOT_RETENTION_DAYS}" =~ ^[1-9][0-9]*$ ]]
 
       - name: Checkout publisher
         uses: actions/checkout@v7.0.1
@@ -59,160 +58,15 @@ jobs:
       - name: Authenticate to GHCR
         run: oras login ghcr.io --password "${{ secrets.GITHUB_TOKEN }}" -u "${{ github.actor }}"
 
-      - name: Pull exact batch descriptors
-        run: |
-          set -euo pipefail
-          batch_repository="ghcr.io/${GITHUB_REPOSITORY}/repository-batches"
-          batch_subject="${batch_repository}:batch-${BATCH_ID}-${COMMIT_SHA,,}"
-          mkdir -p batch-descriptors
-          oras manifest fetch "${batch_subject}" > /tmp/batch-subject.json
-          [[ "$(jq -r '.annotations."rpm-orchestrator.batch" // empty' /tmp/batch-subject.json)" == "${BATCH_ID}" ]]
-          [[ "$(jq -r '.annotations."org.opencontainers.image.revision" // empty | ascii_downcase' /tmp/batch-subject.json)" == "${COMMIT_SHA,,}" ]]
-          expected_builds="$(jq -r '.annotations."rpm-orchestrator.build-count" // empty' /tmp/batch-subject.json)"
-          [[ "${expected_builds}" =~ ^[1-9][0-9]*$ ]]
-          [[ "$(jq -r '.annotations."rpm-orchestrator.descriptor-mode" // empty' /tmp/batch-subject.json)" == indexed-tags ]]
-          actual_builds=0
-          complete_builds=0
-          for attempt in 1 2 3 4 5 6 7; do
-            for sequence in $(seq 1 "${expected_builds}"); do
-              descriptor_tag="descriptor-${BATCH_ID}-${COMMIT_SHA,,}-${sequence}"
-              descriptor_dir="batch-descriptors/${sequence}"
-              if [[ ! -e "${descriptor_dir}/.complete" ]]; then
-                rm -rf "${descriptor_dir}"
-                mkdir -p "${descriptor_dir}"
-                if oras pull "${batch_repository}:${descriptor_tag}" -o "${descriptor_dir}"; then
-                  mapfile -d '' -t descriptor_files < <(
-                    find "${descriptor_dir}" -type f -name '*.json' -print0
-                  )
-                  if [[ "${#descriptor_files[@]}" == 1 ]] && jq -e \
-                      --arg batch "${BATCH_ID}" \
-                      --arg sha "${COMMIT_SHA,,}" \
-                      --argjson index "${sequence}" \
-                      '(.batch_id|tostring) == $batch and
-                       (.commit_sha|ascii_downcase) == $sha and
-                       .batch_index == $index' "${descriptor_files[0]}" > /dev/null; then
-                    touch "${descriptor_dir}/.complete"
-                  fi
-                fi
-              fi
-            done
-            complete_builds="$(find batch-descriptors -type f -name '.complete' -print | wc -l)"
-            [[ "${complete_builds}" == "${expected_builds}" ]] && break
-            echo "Batch ${BATCH_ID} has ${complete_builds}/${expected_builds} indexed descriptors after attempt ${attempt}" >&2
-            [[ "${attempt}" == 7 ]] || sleep $((2 ** (attempt - 1)))
-          done
-          find batch-descriptors -type f -name '*.json' -print0 |
-            sort -z | xargs -0 -r jq -r '.build_id' |
-            sort -n -u > /tmp/descriptor-build-ids
-          actual_builds="$(wc -l < /tmp/descriptor-build-ids)"
-          if [[ "${actual_builds}" != "${expected_builds}" || \
-                "${complete_builds}" != "${expected_builds}" ]]; then
-            echo "Batch ${BATCH_ID} has ${actual_builds}/${expected_builds} build descriptors" >&2
-            exit 1
-          fi
-
       - name: Restore committed repository state
-        run: |
-          set -euo pipefail
-          state_repository="ghcr.io/${GITHUB_REPOSITORY}/repodata"
-          mkdir -p repo state
-
-          fetch_manifest() {
-            local reference="$1"
-            local attempt
-            for attempt in 1 2 3; do
-              if oras manifest fetch "${reference}" > /dev/null 2>/tmp/oras-error; then
-                return 0
-              fi
-              [[ "${attempt}" == 3 ]] || sleep $((2 ** (attempt - 1)))
-            done
-            return 1
-          }
-
-          if fetch_manifest "${state_repository}:latest"; then
-            oras pull "${state_repository}:latest" -o .
-            exit 0
-          fi
-          if ! grep -Eqi 'not found|manifest_unknown|name_unknown|404' /tmp/oras-error; then
-            cat /tmp/oras-error >&2
-            echo 'Unable to determine committed repository state' >&2
-            exit 1
-          fi
-
-          if oras repo tags --format json "${state_repository}" \
-              > /tmp/state-tags.json 2>/tmp/oras-error; then
-            jq -r '.tags[]? | select(startswith("latest-"))' \
-              /tmp/state-tags.json | sort -u > /tmp/legacy-state-tags
-            while IFS= read -r tag; do
-              oras pull "${state_repository}:${tag}" -o .
-            done < /tmp/legacy-state-tags
-          elif ! grep -Eqi 'not found|name_unknown|404' /tmp/oras-error; then
-            cat /tmp/oras-error >&2
-            echo 'Unable to inspect legacy repository state' >&2
-            exit 1
-          fi
+        run: .github/scripts/publish-repo.py restore
 
       - name: Apply all profile and release groups in the batch
-        run: |
-          set -euo pipefail
-          find batch-descriptors -type f -name '*.json' -print0 |
-            sort -z |
-            xargs -0 jq -r --arg batch "${BATCH_ID}" --arg sha "${COMMIT_SHA,,}" \
-              'select((.batch_id|tostring) == $batch and (.commit_sha|ascii_downcase) == $sha) |
-               [.profile, (.releasever|tostring)] | @tsv' |
-            sort -u |
-            awk -F '\t' '$1 == "unstable" { print "0\t" $0; next }
-                           $1 == "gear" { print "1\t" $0; next }
-                           $1 == "beta" { print "2\t" $0; next }
-                           { print "9\t" $0 }' |
-            sort -t $'\t' -k1,1n -k3,3n |
-            cut -f2- > /tmp/groups.tsv
-          [[ -s /tmp/groups.tsv ]] || { echo 'Batch has no valid groups' >&2; exit 1; }
-
-          while IFS=$'\t' read -r profile releasever; do
-            [[ "${profile}" =~ ^(beta|unstable|gear)$ ]]
-            [[ "${releasever}" =~ ^[0-9]+$ ]]
-            export branch="${profile}" testing=false
-            export releasever
-            export normal_repository="${profile}-${releasever}"
-            export logical_repository="${normal_repository}"
-            export debug_repository="${logical_repository}-debuginfo"
-            mkdir -p "repo/${logical_repository}" "repo/${debug_repository}" \
-              "state/${logical_repository}"
-            touch "state/${logical_repository}/inventory.tsv" \
-              "state/${logical_repository}/retired.tsv" \
-              "state/${logical_repository}/applied-batches.tsv"
-            rm -rf incoming metadata-fragments merged-packages merged-debuginfo
-            rm -f batch-noop new-manifests.tsv packages-before.tsv
-
-            .github/scripts/publish-repo.py batch
-            [[ -e batch-noop ]] && continue
-            for stage in snapshot download assign metadata prune repoclosure repofile validate upload seal summary; do
-              .github/scripts/publish-repo.py "${stage}"
-            done
-          done < /tmp/groups.tsv
-
-          export branch="$(head -n1 /tmp/groups.tsv | cut -f1)"
-          export releasever="$(head -n1 /tmp/groups.tsv | cut -f2)"
-          export testing=false normal_repository="${branch}-${releasever}"
-          export logical_repository="${normal_repository}"
-          export debug_repository="${logical_repository}-debuginfo"
-          .github/scripts/snapshot-repositories.py \
-            --date "$(date -u +%F)" \
-            --owner "${REPOSITORY_OWNER}" \
-            --project "${REPOSITORY}" \
-            --retention-days "${SNAPSHOT_RETENTION_DAYS}"
-          .github/scripts/publish-repo.py site
+        run: .github/scripts/publish-repo.py publish
 
       - name: Save complete candidate state
-        run: |
-          set -euo pipefail
-          oras push \
-            "ghcr.io/${GITHUB_REPOSITORY}/repodata:candidate-${PUBLISH_GENERATION}" \
-            repo state
-
-      - name: Prepare Pages artifact
-        run: rm -rf incoming metadata-fragments merged-packages merged-debuginfo state batch-descriptors
+        id: candidate
+        run: .github/scripts/publish-repo.py save
 
       - name: Upload repository metadata to Pages
         uses: actions/upload-pages-artifact@v5.0.1
@@ -236,16 +90,16 @@ jobs:
   finalize:
     needs: [repository, pages]
     permissions:
+      contents: read
       packages: write
     runs-on: ubuntu-latest
     env:
-      PUBLISH_GENERATION: ${{ github.run_id }}-${{ github.run_attempt }}
+      CANDIDATE_DIGEST: ${{ needs.repository.outputs.digest }}
     steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - uses: oras-project/setup-oras@v2.0.5
       - run: oras login ghcr.io --password "${{ secrets.GITHUB_TOKEN }}" -u "${{ github.actor }}"
-      - name: Promote repository state after Pages succeeds
-        run: |
-          set -euo pipefail
-          oras tag \
-            "ghcr.io/${GITHUB_REPOSITORY}/repodata:candidate-${PUBLISH_GENERATION}" \
-            latest
+      - name: Promote deployed candidate by digest
+        run: .github/scripts/publish-repo.py promote
