@@ -23,7 +23,6 @@ plasma-workspace-wallpapers = 1
 [profiles.unstable]
 site_name = "KDE Plasma"
 description = "KDE Plasma packages built from the master branch."
-exclude_sources = ["python-ytmusicapi", "ktextaddons", "kirigami-app-components"]
 
 [profiles.gear]
 display_name = "KDE Gear"
@@ -33,4 +32,3 @@ dependencies = ["unstable"]
 
 [profiles.beta]
 description = "Packages from the Beta package stream."
-exclude_sources = ["python-ytmusicapi", "ktextaddons", "kirigami-app-components"]
