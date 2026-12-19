@@ -1,6 +1,6 @@
-%global commit0 48a0387f2837b5b5a93f743b362c9a2a923c7d15
+%global commit0 ce4e5cf6588fe1df5ac478643c9e897ba9df81e6
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 19
+%global bumpver 20
 
 Name:           bluedevil
 Summary:        Bluetooth stack for KDE

@@ -1,6 +1,6 @@
-%global commit0 1ffe96960cd9ad2b6fd48e55e5e0a5a25409b70f
+%global commit0 12311f2d35508e009f5ed5f940e8dfa25be66bf5
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global framework kcodecs
 
