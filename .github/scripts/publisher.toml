@@ -6,8 +6,8 @@ gpg_key = "https://raw.githubusercontent.com/solopasha/kde6-copr/refs/heads/unst
 
 [site]
 title = "KDE nightly builds for Fedora"
-heading = "Stay up to date with the latest KDE development builds."
-notice = "These repositories contain development and pre-release software. Review changes before updating production systems."
+heading = "KDE nightly builds for Fedora."
+notice = "These repositories contain development and pre-release software."
 
 [retention]
 max_age_days = 7
