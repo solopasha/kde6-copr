@@ -1,6 +1,6 @@
 ARG VERSION=45
 
-FROM ghcr.io/oras-project/oras:v1.3.6 AS oras
+FROM ghcr.io/oras-project/oras:v1.5 AS oras
 
 ARG VERSION
 RUN mkdir /out && \
@@ -52,7 +52,6 @@ RUN rm /usr/share/dnf5/repos.d/fedora-cisco-openh264.repo && \
     tar \
     yq \
     zstd && \
-    dnf -y upgrade --enablerepo=updates-testing --refresh --advisory=FEDORA-2026-330ee4f4a4 && \
     dnf clean all && \
     useradd -M -u 1001 builduser
 
