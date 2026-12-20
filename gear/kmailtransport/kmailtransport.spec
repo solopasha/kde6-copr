@@ -1,6 +1,6 @@
 %global commit0 6d7b0970fbff01914cb963a1ff0cdd4789b8aac4
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 10
+%global bumpver 11
 
 Name:           kmailtransport
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -39,6 +39,7 @@ developing applications that use %{name}.
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
+sed -i '/^add_subdirectory(qml)$/i qt_extract_metatypes(KPim6MailTransport)' src/CMakeLists.txt
 
 %build
 %cmake_kf6
