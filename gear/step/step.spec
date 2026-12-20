@@ -1,6 +1,6 @@
-%global commit0 92dc8102a9f93b0f76f0d8d7460f78efd5694be2
+%global commit0 636b8cfabc21479a0cc52206ddbc7c30878546ee
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           step
 Summary:        Interactive Physics Simulator
@@ -14,6 +14,7 @@ URL:            https://invent.kde.org/education/step
 BuildRequires:  desktop-file-utils
 BuildRequires:  libappstream-glib
 
+BuildRequires:  cmake(KF6Completion)
 BuildRequires:  cmake(KF6Config)
 BuildRequires:  cmake(KF6Crash)
 BuildRequires:  cmake(KF6DocTools)
@@ -26,7 +27,6 @@ BuildRequires:  cmake(KF6TextWidgets)
 BuildRequires:  cmake(KF6XmlGui)
 
 BuildRequires:  cmake(Qt6OpenGLWidgets)
-BuildRequires:  cmake(Qt6Svg)
 BuildRequires:  cmake(Qt6Xml)
 
 BuildRequires:  cmake(Eigen3)

@@ -1,6 +1,6 @@
-%global commit0 2c478bf8a974c2469f34411a75baee8506aff5a9
+%global commit0 d5984cd82f4729f5af8a12f9395251194ba3e656
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 
 Name:           kmplot
@@ -30,7 +30,6 @@ BuildRequires:  cmake(KF6Config)
 BuildRequires:  cmake(KF6Crash)
 BuildRequires:  cmake(KF6DBusAddons)
 BuildRequires:  cmake(KF6DocTools)
-BuildRequires:  cmake(KF6GuiAddons)
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6JobWidgets)
 BuildRequires:  cmake(KF6KIO)

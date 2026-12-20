@@ -1,6 +1,6 @@
-%global commit0 7853dd834339a15299919c1bc72d8d0cc01374b3
+%global commit0 2a0d59704c69bd107f5ca54a30558a9f186455db
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 # kanjistrokeorders-fonts was retired since F34
 %global bundle_font 1
