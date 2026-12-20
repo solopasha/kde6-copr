@@ -1,18 +1,15 @@
-%global commit0 91508ec1b8c475e50fec2e47bb25a5f4a6fe919f
+%global commit0 6d7b0970fbff01914cb963a1ff0cdd4789b8aac4
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 9
+%global bumpver 10
 
-Name:    kmailtransport
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
-Summary: The KMailTransport Library
+Name:           kmailtransport
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
+Summary:        The KMailTransport Library
 
-License: BSD-3-Clause AND CC0-1.0 AND LGPL-2.0-or-later AND LGPL-2.1-or-later
-URL:     https://invent.kde.org/pim/kmailtransport
+License:        BSD-3-Clause AND CC0-1.0 AND LGPL-2.0-or-later AND LGPL-2.1-or-later
+URL:            https://invent.kde.org/pim/kmailtransport
 %apps_source
-
-BuildRequires:  extra-cmake-modules
-BuildRequires:  kf6-rpm-macros
 
 BuildRequires:  cmake(KF6ConfigWidgets)
 BuildRequires:  cmake(KF6I18n)
@@ -39,37 +36,31 @@ Requires:       cmake(KF6Config)
 The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
 
-
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
 
-
 %build
 %cmake_kf6
 %cmake_build
-
 
 %install
 %cmake_install
 
 %find_lang %{name} --all-name --with-html
 
-
 %files -f %{name}.lang
 %license LICENSES/*
 %{_kf6_datadir}/config.kcfg/mailtransport.kcfg
 %{_kf6_datadir}/qlogging-categories6/*%{name}.*
 %{_kf6_libdir}/libKPim6MailTransport.so.*
-%dir %{_kf6_qtplugindir}/pim6
-%{_kf6_qtplugindir}/pim6/mailtransport/mailtransport_smtpplugin.so
-
+%{_kf6_qmldir}/org/kde/mailtransport/
+%{_kf6_qtplugindir}/pim6/mailtransport/
 
 %files devel
 %{_includedir}/KPim6/MailTransport/
 %{_kf6_libdir}/cmake/KPim6MailTransport/
 %{_kf6_libdir}/libKPim6MailTransport.so
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}

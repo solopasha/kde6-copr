@@ -1,6 +1,6 @@
-%global commit0 a36eea95c0779262af10414101ab0e07ee3e0f98
+%global commit0 5ed8ab75fe88b7ade7d9d0d0ace721a28b7c3cd1
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 5
+%global bumpver 6
 
 %global orig_name org.kde.plasma.nano
 

@@ -1,9 +1,9 @@
-%global commit0 729712d8bd1b197a9e287b9e685def43834a34bd
+%global commit0 3a2cad42ba851debb5353a47cfe36669bbc26c4a
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 12
+%global bumpver 1
 
 Name:           dragon-media-backend
-Version:        0.90.0%{?bumpver:^%{bumpver}.git%{shortcommit0}}
+Version:        0.91.0%{?bumpver:^%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        Qt audio playback library for desktop music players
 License:        (LGPL-2.1-only OR LGPL-3.0-only) AND MIT
