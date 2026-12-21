@@ -1,6 +1,6 @@
-%global commit0 271872648fd14d79a02b68bfa58695cb87aa0fef
+%global commit0 10bb2bbd2265e9ede65ecec4ebf76bbb6332e28c
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 7
 
 Name:    kpkpass
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

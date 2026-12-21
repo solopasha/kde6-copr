@@ -1,6 +1,6 @@
-%global commit0 51157b508ccf69857dffd7eb7a5592dddedf6e7d
+%global commit0 7db7fdb54128226c32254e794e64454ae152e92d
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 %global framework purpose
 

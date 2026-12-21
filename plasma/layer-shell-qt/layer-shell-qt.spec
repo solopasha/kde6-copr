@@ -1,6 +1,6 @@
-%global commit0 7b9644ac346d818f20eca6c0d49bc3997da5a38f
+%global commit0 fb6380a1e167096fc69f33aa296177c393940ad7
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 5
+%global bumpver 6
 
 Name:           layer-shell-qt
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}
