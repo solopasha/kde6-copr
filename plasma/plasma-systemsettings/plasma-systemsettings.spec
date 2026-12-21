@@ -1,6 +1,6 @@
-%global commit0 741c5207345a30a35ed1e423c05cbc37e8d87204
+%global commit0 991009ab1d784eaaae462a166f6421dfc17b7879
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 9
+%global bumpver 10
 
 %global base_name systemsettings
 

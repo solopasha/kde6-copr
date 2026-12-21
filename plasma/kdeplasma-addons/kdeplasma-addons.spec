@@ -1,6 +1,6 @@
-%global commit0 89c7c15656fce45831172773b0f05227232cac8f
+%global commit0 0136d2e907f5b38661223caf63d181050f05dfc0
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 53
+%global bumpver 54
 
 Name:           kdeplasma-addons
 Summary:        Additional Plasmoids for Plasma 6

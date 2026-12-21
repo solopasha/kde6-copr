@@ -1,6 +1,6 @@
-%global commit0 2cc57bb0019f79c49da2e7cfd35e1f8f53129dc9
+%global commit0 3e594c96b2d1e45e991aed6fcb800de6f1dce89f
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 13
+%global bumpver 14
 
 Name:           libksieve
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

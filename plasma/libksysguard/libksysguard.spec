@@ -1,6 +1,6 @@
-%global commit0 72155d600b8c6575954d02765214706b960722bc
+%global commit0 d52c4e45cc7689ca8f6c77cb95b136823c6293bb
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 15
+%global bumpver 16
 
 Name:           libksysguard
 Summary:        Library for managing processes running on the system
