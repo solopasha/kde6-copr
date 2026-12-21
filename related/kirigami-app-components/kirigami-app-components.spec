@@ -1,6 +1,6 @@
-%global commit0 d0056ad0911474c754f44c48c0c6be073247365f
+%global commit0 1ae28dc2c1a5c8f3ed2849d0ad69a618a56bb9c1
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 9
+%global bumpver 10
 
 Name:           kirigami-app-components
 Version:        1.1.1%{?bumpver:^%{bumpver}.git%{shortcommit0}}
@@ -43,6 +43,7 @@ Requires:       cmake(Qt6Core)
 %{_kf6_libdir}/libKirigamiActionCollection.so.1*
 %{_kf6_libdir}/libKirigamiActionCollection.so.6
 %{_kf6_qmldir}/org/kde/kirigami/actioncollection/
+%{_kf6_qmldir}/org/kde/kirigami/settings/
 
 %files devel
 %{_kf6_includedir}/Kirigami/ActionCollection/

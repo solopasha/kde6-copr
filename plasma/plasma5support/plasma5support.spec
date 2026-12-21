@@ -1,6 +1,6 @@
-%global commit0 deb89ad14de8bb98c44e0ee862806c672ac1c31d
+%global commit0 fc5158502414f819aebb697348c1c2cf6ecc4038
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 Name:           plasma5support
 Summary:        Support components for porting from KF5/Qt5 to KF6/Qt6
