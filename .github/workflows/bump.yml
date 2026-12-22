@@ -29,7 +29,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          bash bumpall.sh -g
+          bash bumpall.sh
 
       - name: Commit and push
         env:
