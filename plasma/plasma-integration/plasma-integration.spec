@@ -1,6 +1,6 @@
-%global commit0 50842073188881c779ab4c1cba842635534c0196
+%global commit0 a5184d33355f9248962ddfc6d71f5b046d19c735
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 10
+%global bumpver 11
 
 Name:           plasma-integration
 Summary:        Qt Platform Theme integration plugin for Plasma

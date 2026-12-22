@@ -1,6 +1,6 @@
-%global commit0 e482cc1384cf68052a825aa0e4b1b64596f24e7a
+%global commit0 6e2bdf0654afb6fdfd58f609b59e0e4d33aceca6
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 10
+%global bumpver 11
 
 Name:    kleopatra
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
