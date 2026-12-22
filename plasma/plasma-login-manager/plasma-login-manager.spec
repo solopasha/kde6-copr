@@ -1,6 +1,6 @@
-%global commit0 69c48501abf37f016b2ecf5d66bd2cea0bbaf59a
+%global commit0 8ab5be42d4e84c47ca537add12e44cb53623b904
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 27
+%global bumpver 28
 
 # Disable X11 for RHEL
 %bcond x11 %[%{undefined rhel}]
@@ -14,7 +14,8 @@ Summary:        QML based login manager from KDE
 URL:            https://invent.kde.org/plasma/plasma-login-manager
 %plasma_source
 Patch:          relax-gettext-rs.patch
-Patch:          selinux.fix
+Patch:          4c738454618b2eec4b470236b6b1c6e7a3dc92a1.patch
+Patch:          dca8d2accec6cfdbf2180cec33b0811e40947601.patch
 
 # README.scripts
 Source10:       README.scripts

@@ -1,0 +1,34 @@
+From dca8d2accec6cfdbf2180cec33b0811e40947601 Mon Sep 17 00:00:00 2001
+From: Oliver Beard <olib141@outlook.com>
+Date: Wed, 2 Dec 2026 12:05:28 +0000
+Subject: [PATCH] kcm: Remove stale config files on sync
+
+When a config file was not passed to the sync action, the helper meant to
+delete the copy left from a previous sync, but called remove() on the
+.config directory instead of the file. The old file stayed and kept
+affecting the greeter.
+
+
+(cherry picked from commit 120e8743e63028f7fa76ac74e6d170b9d2b11343)
+
+Co-authored-by: Alexander Berg <wehrwolfmann@gmail.com>
+---
+ src/frontend/kcm/auth/plasmaloginauthhelper.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/frontend/kcm/auth/plasmaloginauthhelper.cpp b/src/frontend/kcm/auth/plasmaloginauthhelper.cpp
+index 3aaaa032..753e840e 100644
+--- a/src/frontend/kcm/auth/plasmaloginauthhelper.cpp
++++ b/src/frontend/kcm/auth/plasmaloginauthhelper.cpp
+@@ -214,7 +214,7 @@ ActionReply PlasmaLoginAuthHelper::sync(const QVariantMap &args)
+             // Don't create config for any file we weren't given - and remove any
+             // existing config as it does not exist in the user's config folder
+             if (!args.keys().contains(name)) {
+-                QFile(homeDir + QStringLiteral("/.config/")).remove();
++                QFile::remove(homeDir + QStringLiteral("/.config/") + name);
+                 return;
+             }
+ 
+-- 
+GitLab
+

@@ -1,0 +1,37 @@
+From 4c738454618b2eec4b470236b6b1c6e7a3dc92a1 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Niccol=C3=B2=20Venerandi?= <niccolo@venerandi.com>
+Date: Tue, 1 Dec 2026 19:40:52 +0100
+Subject: [PATCH] greeter: Hide a revealed password as soon as it is submitted
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A password revealed with the eye button stayed readable while the login was
+being checked, and a wrong one stayed visible until the failure came back.
+Mask it again as soon as it is submitted, like the lock screen does.
+
+CCBUG: 491550
+
+
+(cherry picked from commit 228907ef4a80310c1e2e8cffa455985642efd7b1)
+
+Co-authored-by: Niccolò Venerandi <niccolo@venerandi.com>
+---
+ src/frontend/greeter/qml/Login.qml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/frontend/greeter/qml/Login.qml b/src/frontend/greeter/qml/Login.qml
+index e222c884..edeb5ce2 100644
+--- a/src/frontend/greeter/qml/Login.qml
++++ b/src/frontend/greeter/qml/Login.qml
+@@ -74,6 +74,7 @@ SessionManagementScreen {
+         //
+         // See https://bugreports.qt.io/browse/QTBUG-55460
+         loginButton.forceActiveFocus();
++        passwordBox.showPassword = false;
+         loginRequest(username, password);
+     }
+ 
+-- 
+GitLab
+
