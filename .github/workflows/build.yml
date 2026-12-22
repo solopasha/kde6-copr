@@ -427,7 +427,7 @@ jobs:
               fi
 
               for ((attempt=1; attempt<=max_retries; attempt++)); do
-                spectool -g "${pkgname}.spec" -C /sources
+                spectool -g -d '_kde_git_source github' "${pkgname}.spec" -C /sources
                 if missing_sources; then
                   exit 0
                 fi
