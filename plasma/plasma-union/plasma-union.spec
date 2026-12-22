@@ -1,6 +1,6 @@
-%global commit0 787b157a313bd67addfc2d1bcd97cb6d433fd33f
+%global commit0 a09bc3fce1523dc505fff309df57dad53d9f6797
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 48
+%global bumpver 49
 
 %global base_name union
 

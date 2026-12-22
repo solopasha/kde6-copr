@@ -1,6 +1,6 @@
-%global commit0 263980dcaa0d65ab4ea89497bc7dce8686908078
+%global commit0 79e47a1aad30aaa9324d32676b3743725cce2c0f
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 8
+%global bumpver 9
 
 Name:    gwenview
 Summary: An image viewer

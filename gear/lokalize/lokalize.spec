@@ -1,6 +1,6 @@
-%global commit0 0878c200d8579fb10a1a0ca06949dff8eb2556b5
+%global commit0 693f836b3292bdb85b0da3381940f1f7ba734b1d
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 Name:           lokalize
 Summary:        Computer-aided translation system
