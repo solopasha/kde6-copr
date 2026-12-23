@@ -1,6 +1,6 @@
-%global commit0 6efe46e6739b67811edd386094e3e328123edcb6
+%global commit0 0df024cc0bf1b4cd1f191525c5f196b56167d6fe
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 7
 
 Name:           angelfish
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

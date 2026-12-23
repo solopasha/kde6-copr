@@ -1,6 +1,6 @@
-%global commit0 31f8650531efbec7a73a85c9e5cc509bfc99e381
+%global commit0 b1b74e131da66a715dca0c5c63792cf8d21db91d
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 23
+%global bumpver 24
 
 Name:           krdc
 Summary:        Remote desktop client
@@ -12,8 +12,6 @@ URL:            https://invent.kde.org/network/krdc
 %apps_source
 
 BuildRequires:  desktop-file-utils
-BuildRequires:  extra-cmake-modules
-BuildRequires:  kf6-rpm-macros
 BuildRequires:  libappstream-glib
 
 BuildRequires:  cmake(KF6Bookmarks)
@@ -76,7 +74,6 @@ Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
-rm -rf po/pt_BR/docs/krdc/index.docbook
 
 %build
 %cmake_kf6
@@ -103,6 +100,7 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.%{name}.d
 %{_kf6_datadir}/applications/org.kde.krdc.desktop
 %{_kf6_datadir}/config.kcfg/krdc.kcfg
 %{_kf6_datadir}/icons/hicolor/*/apps/*krdc.*
+%{_kf6_datadir}/knotifications6/krdc.notifyrc
 %{_kf6_datadir}/mime/packages/org.kde.krdc-mime.xml
 %{_kf6_datadir}/mime/packages/org.kde.krdc-spice-mime.xml
 %{_kf6_datadir}/qlogging-categories6/krdc.categories

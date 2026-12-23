@@ -1,6 +1,6 @@
-%global commit0 d18b8da40a70fc55b738dbf2add11522f0694c3a
+%global commit0 1602b9967761b57b435b246fd73dd72b159761b1
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:           ghostwriter
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -11,42 +11,38 @@ Summary:        Cross-platform, aesthetic, distraction-free Markdown editor
 URL:            https://invent.kde.org/office/%{name}
 %apps_source
 
-BuildRequires: desktop-file-utils
-BuildRequires: extra-cmake-modules
-BuildRequires: gcc-c++
-BuildRequires: libappstream-glib
+BuildRequires:  desktop-file-utils
+BuildRequires:  libappstream-glib
 
-BuildRequires: cmake(KF6ConfigWidgets)
-BuildRequires: cmake(KF6CoreAddons)
-BuildRequires: cmake(KF6DocTools)
-BuildRequires: cmake(KF6Sonnet)
-BuildRequires: cmake(KF6WidgetsAddons)
-BuildRequires: cmake(KF6XmlGui)
+BuildRequires:  cmake(KF6ConfigWidgets)
+BuildRequires:  cmake(KF6CoreAddons)
+BuildRequires:  cmake(KF6DocTools)
+BuildRequires:  cmake(KF6Sonnet)
+BuildRequires:  cmake(KF6SyntaxHighlighting)
+BuildRequires:  cmake(KF6WidgetsAddons)
+BuildRequires:  cmake(KF6XmlGui)
 
-BuildRequires: cmake(Qt6Concurrent)
-BuildRequires: cmake(Qt6Core)
-BuildRequires: cmake(Qt6Core5Compat)
-BuildRequires: cmake(Qt6Gui)
-BuildRequires: cmake(Qt6Svg)
-BuildRequires: cmake(Qt6WebChannel)
-BuildRequires: cmake(Qt6WebEngineWidgets)
-BuildRequires: cmake(Qt6Widgets)
+BuildRequires:  cmake(Qt6Concurrent)
+BuildRequires:  cmake(Qt6Core)
+BuildRequires:  cmake(Qt6Core5Compat)
+BuildRequires:  cmake(Qt6Gui)
+BuildRequires:  cmake(Qt6Svg)
+BuildRequires:  cmake(Qt6WebChannel)
+BuildRequires:  cmake(Qt6WebEngineWidgets)
+BuildRequires:  cmake(Qt6Widgets)
 
-BuildRequires: pkgconfig(hunspell)
+BuildRequires:  pkgconfig(hunspell)
 
-Provides: bundled(cmark-gfm) = 0.29.0.gfm.6
-Provides: bundled(fontawesome-fonts) = 5.10.2
-Provides: bundled(nodejs-mathjax-full) = 3.1.2
-Provides: bundled(nodejs-react) = 17.0.1
+Provides:       bundled(cmark-gfm) = 0.29.0.gfm.6
+Provides:       bundled(fontawesome-fonts) = 5.10.2
+Provides:       bundled(nodejs-mathjax-full) = 3.1.2
+Provides:       bundled(nodejs-react) = 17.0.1
 
-Requires: hicolor-icon-theme
+Requires:       hicolor-icon-theme
 
-Recommends: cmark%{?_isa}
-Recommends: multimarkdown%{?_isa}
-Recommends: pandoc%{?_isa}
-
-# Required qt6-qtwebengine is not available on some arches.
-ExclusiveArch: %{qt6_qtwebengine_arches}
+Recommends:     cmark%{?_isa}
+Recommends:     multimarkdown%{?_isa}
+Recommends:     pandoc%{?_isa}
 
 %description
 Ghostwriter is a text editor for Markdown, which is a plain text markup

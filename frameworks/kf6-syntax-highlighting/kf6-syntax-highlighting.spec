@@ -1,6 +1,6 @@
-%global commit0 90c211d40aa5e52b418e4064de016313616be7c0
+%global commit0 1e3cdb08940300b6be0856a556366d5a1bac770f
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 8
+%global bumpver 9
 
 %global framework syntax-highlighting
 
