@@ -1,6 +1,6 @@
-%global commit0 3128708d388a80d2c95cc7a29e8f6cbc95ec4549
+%global commit0 8f4d30529f599762d719fbfb3d9f9f225cc0d0b3
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 15
+%global bumpver 16
 
 Name:           merkuro
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -12,9 +12,6 @@ URL:            https://invent.kde.org/pim/%{name}
 %apps_source
 
 BuildRequires:  desktop-file-utils
-BuildRequires:  extra-cmake-modules
-BuildRequires:  gcc-c++
-BuildRequires:  kf6-rpm-macros
 BuildRequires:  libappstream-glib
 
 BuildRequires:  cmake(KF6CalendarCore)
@@ -33,22 +30,25 @@ BuildRequires:  cmake(KF6KirigamiAddons)
 BuildRequires:  cmake(KF6Notifications)
 BuildRequires:  cmake(KF6Purpose)
 BuildRequires:  cmake(KF6QQC2DesktopStyle)
+BuildRequires:  cmake(KF6SyntaxHighlighting)
 BuildRequires:  cmake(KF6WindowSystem)
 BuildRequires:  cmake(KF6XmlGui)
 
 BuildRequires:  cmake(Plasma)
 
+BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KPim6Akonadi)
 BuildRequires:  cmake(KPim6AkonadiCalendar)
 BuildRequires:  cmake(KPim6AkonadiContactCore)
 BuildRequires:  cmake(KPim6AkonadiMime)
 BuildRequires:  cmake(KPim6AkonadiSearch)
 BuildRequires:  cmake(KPim6IdentityManagementQuick)
+BuildRequires:  cmake(KPim6KManageSieve)
+BuildRequires:  cmake(KPim6KSieve)
 BuildRequires:  cmake(KPim6Libkdepim)
 BuildRequires:  cmake(KPim6MailCommon)
 BuildRequires:  cmake(KPim6MailTransport)
 BuildRequires:  cmake(KPim6Mbox)
-BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KPim6MessageComposer)
 BuildRequires:  cmake(KPim6MessageCore)
 BuildRequires:  cmake(KPim6MessageList)
@@ -67,6 +67,7 @@ BuildRequires:  cmake(Qt6Test)
 BuildRequires:  qt6-qtbase-private-devel
 
 BuildRequires:  cmake(QGpgmeQt6)
+BuildRequires:  cmake(Qt6Keychain)
 
 BuildRequires:  kmail-account-wizard
 
@@ -75,7 +76,6 @@ Requires:       kf6-kirigami-addons%{?_isa}
 Requires:       kf6-kirigami%{?_isa}
 Requires:       kf6-kitemmodels%{?_isa}
 Requires:       kf6-prison%{?_isa}
-Requires:       qt6-qt5compat%{?_isa}
 Requires:       qt6-qtlocation%{?_isa}
 Requires:       qt6-qtpositioning%{?_isa}
 Requires:       kf6-qqc2-desktop-style%{?_isa}

@@ -1,6 +1,6 @@
-%global commit0 aa113fa925c630bf8d0bafc0071a2ce79c60c6b2
+%global commit0 a9fae238e4bd5d08b80aff86ffd74e5cf8a39bd3
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 23
+%global bumpver 24
 
 Name:           dolphin
 Summary:        KDE File Manager

@@ -1,6 +1,6 @@
-%global commit0 f7061d2f223b76e0d214f4b90563016d5ca3142a
+%global commit0 67e9dff88a968af1644da67e3c2ea1cef5f48bb0
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 8
+%global bumpver 9
 
 Name:           audex
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

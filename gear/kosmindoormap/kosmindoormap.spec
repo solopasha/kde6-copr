@@ -1,6 +1,6 @@
-%global commit0 0ea13ef642e2659ea1f748b1c03fb52a7cc5bb70
+%global commit0 8ff5f985c4417e079ff792b451af169e44e84643
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:    kosmindoormap
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

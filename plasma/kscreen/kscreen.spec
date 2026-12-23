@@ -1,6 +1,6 @@
-%global commit0 206c1b8889a65a0a3a8af1f9ff75205c25690a1b
+%global commit0 2d6487cfadd633e97aac34506574df62c760356a
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 19
+%global bumpver 20
 
 Name:           kscreen
 Epoch:          1
