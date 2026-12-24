@@ -1,6 +1,6 @@
-%global commit0 58e37f5dc824fbfc1c13d6584ce18e6538e8e5ec
+%global commit0 86dfec392413b3798e7e4d88b384598e5b6fabc1
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 40
+%global bumpver 41
 
 %global base_name discover
 # enable snap support (or not)
@@ -17,7 +17,7 @@ Release:        1%{?dist}
 License:        BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-only AND LGPL-2.0-or-later AND LGPL-2.1-only AND LGPL-3.0-only AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only)
 URL:            https://invent.kde.org/plasma/discover
 %plasma_source
-Patch:          https://invent.kde.org/plasma/discover/-/merge_requests/1443.patch
+Patch:          1443.patch
 
 BuildOption(conf): -DPACKAGEKIT_AUTOREMOVE:BOOL=ON
 %if 0%{?fedora}

@@ -1,6 +1,6 @@
-%global commit0 b677ab287e4f4db375f62b76abd3df825e7a6ff2
+%global commit0 5fe69430defef4e4f5d62cbf6b87e67638f48879
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 %global framework karchive
 

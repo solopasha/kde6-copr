@@ -1,6 +1,6 @@
-%global commit0 abb6fc4aeb584a7c27d1d78fb1b80a6c254b5353
+%global commit0 bf15e757007b40743fe836bfd7adb3ae1465f9a2
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 35
+%global bumpver 36
 
 Name:           plasma-bigscreen
 Summary:        Plasma shell for TVs
@@ -49,9 +49,11 @@ BuildRequires:  cmake(QCoro6Quick)
 
 BuildRequires:  cmake(SDL3)
 BuildRequires:  pkgconfig(libcec)
+BuildRequires:  qt6qml(org.kde.bigscreen.ui)
 BuildRequires:  qt6qml(org.kde.kdeconnect)
 BuildRequires:  qt6qml(org.kde.prison)
 
+Requires:       bigscreen-ui%{?_isa}
 Requires:       kde-connect%{?_isa}
 Requires:       kf6-kdeclarative%{?_isa}
 Requires:       kf6-kirigami-addons%{?_isa}

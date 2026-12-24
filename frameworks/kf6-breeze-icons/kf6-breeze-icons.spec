@@ -1,6 +1,6 @@
-%global commit0 0bb831cc06393ccf43a5428df2d8a7b491569e82
+%global commit0 a78b6ab91177c7ba1bc4ab8b8ae0419ef159d56a
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 5
+%global bumpver 6
 
 # If KF7 still provides these icons, then their installation should then
 # be disabled in KF6 builds.
