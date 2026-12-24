@@ -1,6 +1,6 @@
-%global commit0 f481fd0218805814e4e2687c42d189ae2c0ea3e0
+%global commit0 f24e14bfb085d85decec1f142f3c93d1464b53a4
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 %global framework extra-cmake-modules
 

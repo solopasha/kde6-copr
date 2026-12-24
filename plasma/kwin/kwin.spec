@@ -1,6 +1,6 @@
-%global commit0 f9b251517456460dbf5b544ce1b8def7cce0993b
+%global commit0 04a2ee8545bf1b09ca369ad3b398a965e3b47590
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 78
+%global bumpver 79
 
 Name:           kwin
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -40,7 +40,6 @@ BuildRequires:  cmake(KF6XmlGui)
 
 BuildRequires:  cmake(Qt6Concurrent)
 BuildRequires:  cmake(Qt6Core)
-BuildRequires:  cmake(Qt6Core5Compat)
 BuildRequires:  cmake(Qt6DBus)
 BuildRequires:  cmake(Qt6Quick)
 BuildRequires:  cmake(Qt6Svg)
@@ -103,7 +102,6 @@ Requires:       kwayland%{?_isa} >= %{majmin_ver_kf6}
 Requires:       libplasma%{?_isa} >= %{majmin_ver_kf6}
 Requires:       plasma-breeze%{?_isa} >= %{majmin_ver_kf6}
 Requires:       plasma-milou%{?_isa} >= %{majmin_ver_kf6}
-Requires:       qt6-qt5compat%{?_isa}
 Requires:       qt6-qtdeclarative%{?_isa}
 Requires:       qt6-qtmultimedia%{?_isa}
 Requires:       xorg-x11-server-Xwayland%{?_isa}
