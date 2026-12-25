@@ -1,6 +1,6 @@
-%global commit0 24a85dcb4ba51562ed6c3c4ea27f64219f652163
+%global commit0 9da4fbc78fa6692fdf3cb417d242ff66b3633fea
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 5
+%global bumpver 6
 
 %global framework kwidgetsaddons
 

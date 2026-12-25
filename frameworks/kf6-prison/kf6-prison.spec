@@ -1,6 +1,6 @@
-%global commit0 39f3c9d10c2686270279a499c3f2aba9847d8dad
+%global commit0 0dd7a069af5dbc95e51fa0d3d4e74dc51c1d9d9d
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 %global framework prison
 

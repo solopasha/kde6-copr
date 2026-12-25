@@ -1,6 +1,6 @@
-%global commit0 a8e64f05dd8f1b4a8dc13d817f4190eb15996d0c
+%global commit0 95ee9560434c3e409ac5cb6801beead9f621e6d5
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 
 Name:    kmousetool
