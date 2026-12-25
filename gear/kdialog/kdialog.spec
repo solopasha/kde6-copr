@@ -1,6 +1,6 @@
-%global commit0 eb4a3f792fdb7984b10b557a14ca4ec3e2960e10
+%global commit0 0f6344c021e2d3be3befeebfa4112fa3ab1bce8e
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:    kdialog
 Summary: Nice dialog boxes from shell scripts

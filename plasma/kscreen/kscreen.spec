@@ -1,6 +1,6 @@
-%global commit0 2d6487cfadd633e97aac34506574df62c760356a
+%global commit0 dc9a51355acb4f9a69d7cf9d7ff6a5bbe8ff47d8
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 20
+%global bumpver 21
 
 Name:           kscreen
 Epoch:          1
@@ -38,6 +38,7 @@ BuildRequires:  cmake(PlasmaQuick)
 
 BuildRequires:  qt6qml(org.kde.kitemmodels)
 BuildRequires:  qt6qml(org.kde.plasma.plasma5support)
+BuildRequires:  qt6qml(org.kde.plasma.private.inhibition)
 
 BuildRequires:  wayland-devel
 BuildRequires:  wayland-protocols-devel

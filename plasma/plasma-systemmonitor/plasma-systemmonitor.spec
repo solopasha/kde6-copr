@@ -1,6 +1,6 @@
-%global commit0 12dc6cdeab5db523bb654d0d8b5f8e459a4e640c
+%global commit0 8bce0edbfbf07c694523e1b55d49c4ca628cb149
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 19
+%global bumpver 20
 
 Name:           plasma-systemmonitor
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}

@@ -1,6 +1,6 @@
-%global commit0 d4b1adb46c4af7b099b5379e86476e6c50b00aab
+%global commit0 2a9a8989be69309773d382990402ebab563038fe
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 21
+%global bumpver 22
 
 %global base_name oxygen
 

@@ -1,6 +1,6 @@
-%global commit0 0cdd7591224a395dea3b1925792fd72f2ee93ada
+%global commit0 8786752573ad39c016d880b0907dc13c2aa4695c
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 23
+%global bumpver 24
 
 Name:           xdg-desktop-portal-kde
 Summary:        Backend implementation for xdg-desktop-portal using Qt/KF6

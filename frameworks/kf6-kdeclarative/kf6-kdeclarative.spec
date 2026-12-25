@@ -1,6 +1,6 @@
-%global commit0 615fc046e472d9b5fd16932ad228c87df52c54e1
+%global commit0 bfc418a3dc56f8fc4ef94d04c27756da6632f4ec
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 %global framework kdeclarative
 

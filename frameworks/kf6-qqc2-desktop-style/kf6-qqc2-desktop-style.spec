@@ -1,6 +1,6 @@
-%global commit0 6503f0ff4c69703cfd8328c9ef4130070bb8bfe3
+%global commit0 e5e223c803a7b0d003109987e62606f6aa4fbbe4
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 %global framework qqc2-desktop-style
 
