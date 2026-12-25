@@ -1,58 +1,50 @@
 %global commit0 0f6344c021e2d3be3befeebfa4112fa3ab1bce8e
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
-Name:    kdialog
-Summary: Nice dialog boxes from shell scripts
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
+Name:           kdialog
+Summary:        Nice dialog boxes from shell scripts
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
 
-License: GPL-2.0-or-later
-URL:     https://apps.kde.org/kdialog/
+License:        GPL-2.0-or-later
+URL:            https://apps.kde.org/kdialog/
 %apps_source
 
-BuildRequires: desktop-file-utils
+BuildRequires:  desktop-file-utils
 
-BuildRequires: extra-cmake-modules
-BuildRequires: kf6-rpm-macros
-BuildRequires: cmake(KF6TextWidgets)
-BuildRequires: cmake(KF6Notifications)
-BuildRequires: cmake(KF6GuiAddons)
-BuildRequires: cmake(KF6IconThemes)
-BuildRequires: cmake(KF6WindowSystem)
-BuildRequires: cmake(KF6KIO)
-BuildRequires: cmake(KF6DBusAddons)
+BuildRequires:  cmake(KF6DBusAddons)
+BuildRequires:  cmake(KF6GuiAddons)
+BuildRequires:  cmake(KF6IconThemes)
+BuildRequires:  cmake(KF6KIO)
+BuildRequires:  cmake(KF6TextWidgets)
+BuildRequires:  cmake(KF6WindowSystem)
 
-BuildRequires: cmake(Qt6DBus)
+BuildRequires:  cmake(Qt6DBus)
 
 %description
 KDialog can be used to show nice dialog boxes from shell scripts.
-
 
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
 
-
 %build
 %cmake_kf6
 %cmake_build
-
 
 %install
 %cmake_install
 
 %find_lang %{name} --with-html --with-man
 
-
 %files -f %{name}.lang
 %license COPYING*
 %{_kf6_bindir}/kdialog
 %{_kf6_bindir}/kdialog_progress_helper
-%{_kf6_datadir}/dbus-1/interfaces/org.kde.kdialog.ProgressDialog.xml
 %{_kf6_datadir}/applications/org.kde.kdialog.desktop
+%{_kf6_datadir}/dbus-1/interfaces/org.kde.kdialog.ProgressDialog.xml
 %{_kf6_metainfodir}/org.kde.kdialog.metainfo.xml
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}
@@ -369,7 +361,7 @@ KDialog can be used to show nice dialog boxes from shell scripts.
 - 16.12.2
 
 * Sat Jan 28 2017 Rex Dieter <rdieter@fedoraproject.org> - 16.12.1-1
-- import changelog, -Requires: kf5-filesystem 
+- import changelog, -Requires: kf5-filesystem
 
 * Fri Jan 20 2017 Christian Dersch <lupinix@mailbox.org> - 16.12.1-0.1
 - initial packaging effort

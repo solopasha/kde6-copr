@@ -1,67 +1,58 @@
 %global commit0 95ee9560434c3e409ac5cb6801beead9f621e6d5
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 
-Name:    kmousetool
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
-Summary: A program that clicks the mouse for you
+Name:           kmousetool
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
+Summary:        A program that clicks the mouse for you
 
-License: GPLv2+
-URL:     http://accessibility.kde.org/
+License:        GPLv2+
+URL:            https://invent.kde.org/accessibility/kmousetool
 %apps_source
 
-BuildRequires: desktop-file-utils
-BuildRequires: extra-cmake-modules
-BuildRequires: kf6-rpm-macros
-BuildRequires: libappstream-glib
+BuildRequires:  desktop-file-utils
+BuildRequires:  libappstream-glib
 
-BuildRequires: cmake(KF6Config)
-BuildRequires: cmake(KF6CoreAddons)
-BuildRequires: cmake(KF6DBusAddons)
-BuildRequires: cmake(KF6DocTools)
-BuildRequires: cmake(KF6I18n)
-BuildRequires: cmake(KF6IconThemes)
-BuildRequires: cmake(KF6StatusNotifierItem)
-BuildRequires: cmake(KF6WidgetsAddons)
-BuildRequires: cmake(KF6WindowSystem)
-BuildRequires: cmake(KF6XmlGui)
+BuildRequires:  cmake(KF6Config)
+BuildRequires:  cmake(KF6CoreAddons)
+BuildRequires:  cmake(KF6DBusAddons)
+BuildRequires:  cmake(KF6DocTools)
+BuildRequires:  cmake(KF6I18n)
+BuildRequires:  cmake(KF6StatusNotifierItem)
+BuildRequires:  cmake(KF6WidgetsAddons)
+BuildRequires:  cmake(KF6WindowSystem)
+BuildRequires:  cmake(KF6XmlGui)
 
-BuildRequires: cmake(Qt6Core)
-BuildRequires: cmake(Qt6Gui)
-BuildRequires: cmake(Qt6Multimedia)
-BuildRequires: cmake(Qt6Widgets)
+BuildRequires:  cmake(Qt6Core)
+BuildRequires:  cmake(Qt6Gui)
+BuildRequires:  cmake(Qt6Multimedia)
+BuildRequires:  cmake(Qt6Widgets)
 
-BuildRequires: pkgconfig(x11)
-BuildRequires: pkgconfig(xt)
-BuildRequires: pkgconfig(xtst)
-
+BuildRequires:  pkgconfig(x11)
+BuildRequires:  pkgconfig(xt)
+BuildRequires:  pkgconfig(xtst)
 
 %description
 A program for people whom it hurts to click the mouse.
-
 
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
 
-
 %build
 %cmake_kf6
 %cmake_build
-
 
 %install
 %cmake_install
 
 %find_lang %{name} --all-name --with-html --with-man
 
-
 %check
 appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/*.xml ||:
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/*.desktop ||:
-
 
 %files -f %{name}.lang
 %doc AUTHORS ChangeLog README TODO
@@ -72,7 +63,6 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/*.desktop ||:
 %{_kf6_datadir}/kmousetool/
 %{_kf6_metainfodir}/org.kde.%{name}.appdata.xml
 %{_mandir}/man1/*.1*
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}
