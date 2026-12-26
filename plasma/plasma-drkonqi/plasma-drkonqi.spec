@@ -1,6 +1,6 @@
-%global commit0 27de1af7a58748226a59be64f76f68f6f24b592c
+%global commit0 8db32f01d7bbd4654483879eaead98d12c43e5ec
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 9
+%global bumpver 10
 
 %global base_name drkonqi
 

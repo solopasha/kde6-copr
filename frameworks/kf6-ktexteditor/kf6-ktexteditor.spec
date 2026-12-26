@@ -1,6 +1,6 @@
-%global commit0 2cc2a5a0c089d084f875411b1db19fec2da0d9a3
+%global commit0 cecbd4b78dd0781c5d59bd6209dea1a7cea5d393
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 11
+%global bumpver 12
 
 %global framework ktexteditor
 

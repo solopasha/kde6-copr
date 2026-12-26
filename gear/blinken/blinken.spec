@@ -1,6 +1,6 @@
-%global commit0 53f29e929913493b659cd101c228ece0fe2ec9fb
+%global commit0 8b836a15eaed327e99ba1c40d8d41df37cbbbf6b
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:    blinken
 Summary: Memory Enhancement Game

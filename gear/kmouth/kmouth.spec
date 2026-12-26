@@ -1,63 +1,55 @@
-%global commit0 af9cc7654fe57a6db402ef3c1ea64076a67513ee
+%global commit0 6b1e2c3a3176ad34ee84a3af9e3f12aca99bd0ba
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
-Name:    kmouth
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
-Summary: A program that speaks for you
+Name:           kmouth
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
+Summary:        A program that speaks for you
 
-License: GPLv2+
-URL:     https://apps.kde.org/kmouth/
+License:        GPLv2+
+URL:            https://apps.kde.org/kmouth/
 %apps_source
 
-BuildRequires: desktop-file-utils
-BuildRequires: extra-cmake-modules
-BuildRequires: kf6-rpm-macros
-BuildRequires: libappstream-glib
+BuildRequires:  libappstream-glib
+BuildRequires:  desktop-file-utils
 
-BuildRequires: cmake(KF6Completion)
-BuildRequires: cmake(KF6Config)
-BuildRequires: cmake(KF6ConfigWidgets)
-BuildRequires: cmake(KF6CoreAddons)
-BuildRequires: cmake(KF6Crash)
-BuildRequires: cmake(KF6DocTools)
-BuildRequires: cmake(KF6I18n)
-BuildRequires: cmake(KF6KIO)
-BuildRequires: cmake(KF6WidgetsAddons)
-BuildRequires: cmake(KF6XmlGui)
+BuildRequires:  cmake(KF6Completion)
+BuildRequires:  cmake(KF6Config)
+BuildRequires:  cmake(KF6ConfigWidgets)
+BuildRequires:  cmake(KF6CoreAddons)
+BuildRequires:  cmake(KF6DocTools)
+BuildRequires:  cmake(KF6I18n)
+BuildRequires:  cmake(KF6KIO)
+BuildRequires:  cmake(KF6WidgetsAddons)
+BuildRequires:  cmake(KF6XmlGui)
 
-BuildRequires: cmake(Qt6Core)
-BuildRequires: cmake(Qt6PrintSupport)
-BuildRequires: cmake(Qt6TextToSpeech)
-BuildRequires: cmake(Qt6Widgets)
-BuildRequires: cmake(Qt6Xml)
+BuildRequires:  cmake(Qt6Core)
+BuildRequires:  cmake(Qt6PrintSupport)
+BuildRequires:  cmake(Qt6TextToSpeech)
+BuildRequires:  cmake(Qt6Widgets)
+BuildRequires:  cmake(Qt6Xml)
 
 %description
 Program that allows people who have lost their voice to let their
 computer speak for them.
 
-
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
 
-
 %build
 %cmake_kf6
 %cmake_build
-
 
 %install
 %cmake_install
 
 %find_lang %{name} --all-name --with-html --with-man
 
-
 %check
 appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/org.kde.%{name}.appdata.xml
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.kmouth.desktop
-
 
 %files -f %{name}.lang
 %license COPYING*
@@ -68,7 +60,6 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/org.kde.kmouth.de
 %{_kf6_mandir}/man1/*.1*
 %{_kf6_metainfodir}/org.kde.kmouth.appdata.xml
 %{_kf6_sysconfdir}/xdg/kmouthrc
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}

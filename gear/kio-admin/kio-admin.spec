@@ -1,6 +1,6 @@
-%global commit0 c2e11e6e6e853935e39ead8911b821c5901739d9
+%global commit0 c461cca8334ae93c2cfa2f6e896c9ae87d094086
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:           kio-admin
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
