@@ -1,6 +1,6 @@
-%global commit0 1ad29eb00e4f0287174b784ef9b5bc046a7dbcfe
+%global commit0 64b2585d7d7366d131d51a4e23f76290326d9181
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:           ktrip
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

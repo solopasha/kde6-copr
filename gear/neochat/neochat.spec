@@ -1,6 +1,6 @@
-%global commit0 565727e94947bb744898a5421eb0488bab020e8c
+%global commit0 0897e74943b3342d40e46853444237dfeb89e42c
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 17
+%global bumpver 18
 
 Name:    neochat
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

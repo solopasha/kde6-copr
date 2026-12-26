@@ -1,6 +1,6 @@
-%global commit0 fbed48a602e2b3ee5c1cabb2fa719d6318bd40a0
+%global commit0 ce7482a03f27a9b6f9d846439c467dfc9ca813ee
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 72
+%global bumpver 73
 
 Name:           plasma-desktop
 Summary:        Plasma Desktop shell

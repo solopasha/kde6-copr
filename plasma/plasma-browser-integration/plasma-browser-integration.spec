@@ -1,6 +1,6 @@
-%global commit0 009c96e93937fcca4fe649a2a1b5a8bf6a23706e
+%global commit0 a821a18d39dafa528341944a4ace8726b4e57295
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 13
+%global bumpver 14
 
 Name:           plasma-browser-integration
 Summary:        %{name} provides components necessary to integrate browsers into the Plasma Desktop

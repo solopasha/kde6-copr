@@ -1,6 +1,6 @@
-%global commit0 886254ca57269b3c8d47ea00ab60a1f0ba253ffb
+%global commit0 59441add834cc4c7e494e62d71aafc9d37711a08
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 18
+%global bumpver 19
 
 Name:           kscreenlocker
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}

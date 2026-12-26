@@ -1,6 +1,6 @@
-%global commit0 2015894fd7de59adc2164a1ead18f43e14577a88
+%global commit0 f142d84321e055eacf0c745d81a57453a05e5f56
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global framework kfilemetadata
 

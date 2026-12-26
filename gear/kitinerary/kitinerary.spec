@@ -1,6 +1,6 @@
-%global commit0 07cfca6829c879e2fbef01730cde59645c13b7dc
+%global commit0 c364baa23452746cfefb843a634c4d8466787ea6
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 16
+%global bumpver 17
 
 Name:    kitinerary
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
