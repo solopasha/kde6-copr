@@ -1,6 +1,6 @@
-%global commit0 b3dd7926b86db233cd818b07abfcfde71d9b5fb6
+%global commit0 1e24523fdfe9777090e71d36abaf7f54c424cab8
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global framework kmime
 

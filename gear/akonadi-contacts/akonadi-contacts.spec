@@ -1,20 +1,15 @@
-%global commit0 f26076368764279d52916013992d7f480d8955ff
+%global commit0 b627ec150ec02c2d2d935209fb7028a822c2a7f3
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 10
+%global bumpver 11
 
-#global tests 1
+Name:           akonadi-contacts
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
+Summary:        The Akonadi Contacts Library
 
-Name:    akonadi-contacts
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
-Summary: The Akonadi Contacts Library
-
-License: BSD-3-Clause AND CC0-1.0 AND GPL-2.0-or-later AND LGPL-2.0-or-later
-URL:     https://invent.kde.org/pim/akonadi-contacts
+License:        BSD-3-Clause AND CC0-1.0 AND GPL-2.0-or-later AND LGPL-2.0-or-later
+URL:            https://invent.kde.org/pim/akonadi-contacts
 %apps_source
-
-BuildRequires:  extra-cmake-modules
-BuildRequires:  kf6-rpm-macros
 
 BuildRequires:  cmake(KF6Codecs)
 BuildRequires:  cmake(KF6ColorScheme)
@@ -26,70 +21,48 @@ BuildRequires:  cmake(KF6GuiAddons)
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6IconThemes)
 BuildRequires:  cmake(KF6KIO)
+BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KF6Prison)
 BuildRequires:  cmake(KF6TextTemplate)
-BuildRequires:  cmake(KF6TextUtils)
 BuildRequires:  cmake(KF6TextWidgets)
 BuildRequires:  cmake(KF6WidgetsAddons)
 BuildRequires:  cmake(KF6XmlGui)
 
 BuildRequires:  cmake(KPim6Akonadi)
 BuildRequires:  cmake(KPim6GrantleeTheme)
-BuildRequires:  cmake(KF6Mime)
 
 BuildRequires:  cmake(Qt6Test)
 BuildRequires:  cmake(Qt6Widgets)
 
-
-%if 0%{?tests}
-BuildRequires: akonadi
-BuildRequires: akonadi-mysql
-BuildRequires: xorg-x11-server-Xvfb
-%endif
-
-%if %{fedora} >= 40
 Obsoletes:      kf5-akonadi-contacts < 24.01.80-1
-%endif
 
 %description
 %{summary}.
 
-%package   devel
-Summary:   Development files for %{name}
-Conflicts: kf5-%{name}-devel < 23.08.3-2
-Requires:  %{name}%{?_isa} = %{version}-%{release}
-Requires:  cmake(KF6Contacts)
-Requires:  cmake(KPim6Akonadi)
-Requires:  cmake(KPim6GrantleeTheme)
-Requires:  cmake(Qt6Widgets)
+%package        devel
+Summary:        Development files for %{name}
+Obsoletes:      kf5-%{name}-devel < 24.01.80-1
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+Requires:       cmake(KF6Contacts)
+Requires:       cmake(KPim6Akonadi)
+Requires:       cmake(KPim6GrantleeTheme)
+Requires:       cmake(Qt6Widgets)
 %description    devel
 The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
-
 
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
 
-
 %build
-%cmake_kf6 \
-  -DBUILD_TESTING:BOOL=%{?tests:ON}%{!?tests:OFF}
-
+%cmake_kf6
 %cmake_build
-
 
 %install
 %cmake_install
 
 %find_lang %{name} --all-name --with-html
-
-
-%check
-%if 0%{?tests}
-xvfb-run -a bash -c "%ctest"
-%endif
-
 
 %files -f %{name}.lang
 %dir %{_kf6_datadir}/kf6/akonadi/
@@ -107,7 +80,6 @@ xvfb-run -a bash -c "%ctest"
 %{_kf6_libdir}/cmake/KPim6AkonadiContactWidgets/
 %{_kf6_libdir}/libKPim6AkonadiContactCore.so
 %{_kf6_libdir}/libKPim6AkonadiContactWidgets.so
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}

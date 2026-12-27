@@ -1,25 +1,23 @@
-%global commit0 3a8a938855ab940eefbe7b0988349f32a43061e3
+%global commit0 cec0678e3bf3ce78fe81fe836793403b3ccebbaa
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 9
+%global bumpver 10
 
-Name:    akonadi-mime
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
-Summary: The Akonadi Mime Library
+Name:           akonadi-mime
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
+Summary:        The Akonadi Mime Library
 
-License: BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-only AND LicenseRef-KDE-Accepted-LGPL
-URL:     https://invent.kde.org/pim/akonadi-mime
+License:        BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-3.0-only AND LicenseRef-KDE-Accepted-LGPL
+URL:            https://invent.kde.org/pim/akonadi-mime
 %apps_source
-
-BuildRequires:  extra-cmake-modules
-BuildRequires:  kf6-rpm-macros
 
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6KIO)
+BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KF6XmlGui)
 
 BuildRequires:  cmake(KPim6Akonadi)
-BuildRequires:  cmake(KF6Mime)
+BuildRequires:  cmake(KPim6IMAP)
 
 BuildRequires:  cmake(Qt6Widgets)
 BuildRequires:  cmake(Qt6QmlIntegration)
@@ -32,30 +30,26 @@ Obsoletes:      kf5-akonadi-mime < 24.01.80-1
 %description
 %{summary}.
 
-%package   devel
-Summary:   Development files for %{name}
-Requires:  %{name}%{?_isa} = %{version}-%{release}
-Requires:  cmake(KPim6Akonadi)
+%package        devel
+Summary:        Development files for %{name}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+Requires:       cmake(KPim6Akonadi)
 %description    devel
 The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
-
 
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
 
-
 %build
 %cmake_kf6
 %cmake_build
-
 
 %install
 %cmake_install
 
 %find_lang %{name} --all-name
-
 
 %files -f %{name}.lang
 %license LICENSES/*
@@ -71,7 +65,6 @@ developing applications that use %{name}.
 %{_includedir}/KPim6/AkonadiMime/
 %{_kf6_libdir}/cmake/KPim6AkonadiMime/
 %{_kf6_libdir}/libKPim6AkonadiMime.so
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}

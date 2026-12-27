@@ -1,6 +1,6 @@
-%global commit0 aebe9179fcb0f3ceb28ab87db7f48855aaf18bc5
+%global commit0 c592794a3ab501a08fad2ef07ceee00feba13032
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:           dragon-media-backend
 Version:        0.91.0%{?bumpver:^%{bumpver}.git%{shortcommit0}}

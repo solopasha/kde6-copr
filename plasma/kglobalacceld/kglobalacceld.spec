@@ -1,6 +1,6 @@
-%global commit0 daa037b5053219417ed2f1a6d3dbc8893b6d0f9b
+%global commit0 9a37d7a11be2d2c0cf60347b0b884881ced18d84
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 9
+%global bumpver 10
 
 Name:           kglobalacceld
 Summary:        Daemon providing Global Keyboard Shortcut functionality

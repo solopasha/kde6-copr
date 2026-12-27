@@ -1,6 +1,6 @@
-%global commit0 841bd67c01899f5047a89d95d320e264e0dad2bc
+%global commit0 110a840fe213a2c3b4004ee685aba90dee5a0d70
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:           kemoji
 Version:        0.2.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
