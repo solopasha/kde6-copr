@@ -1,25 +1,20 @@
-%global commit0 efc16e42c13790e772d920bf5cba365b4d4b874d
+%global commit0 819e945fce105af13a58bf906bf12c762e8eebd4
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 23
+%global bumpver 24
 
-#global tests 1
+Name:           kdepim-runtime
+Summary:        KDE PIM Runtime Environment
+Epoch:          1
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
 
-Name:    kdepim-runtime
-Summary: KDE PIM Runtime Environment
-Epoch:   1
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
-
-License: GPLv2
-URL:     https://invent.kde.org/pim/%{name}
+License:        GPLv2
+URL:            https://invent.kde.org/pim/kdepim-runtime
 %apps_source
 
 BuildConflicts: kmime
 
 BuildRequires:  desktop-file-utils
-BuildRequires:  extra-cmake-modules
-BuildRequires:  gettext
-BuildRequires:  kf6-rpm-macros
 
 BuildRequires:  cmake(KF6CalendarCore)
 BuildRequires:  cmake(KF6Codecs)
@@ -32,6 +27,7 @@ BuildRequires:  cmake(KF6ItemModels)
 BuildRequires:  cmake(KF6KCMUtils)
 BuildRequires:  cmake(KF6KIO)
 BuildRequires:  cmake(KF6Kirigami)
+BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KF6Notifications)
 BuildRequires:  cmake(KF6NotifyConfig)
 BuildRequires:  cmake(KF6TextCustomEditor)
@@ -48,7 +44,6 @@ BuildRequires:  cmake(KPim6IMAP)
 BuildRequires:  cmake(KPim6LdapWidgets)
 BuildRequires:  cmake(KPim6MailTransport)
 BuildRequires:  cmake(KPim6Mbox)
-BuildRequires:  cmake(KF6Mime)
 BuildRequires:  cmake(KPim6PimCommonActivities)
 
 BuildRequires:  cmake(Qt6Concurrent)
@@ -70,13 +65,8 @@ BuildRequires:  cmake(Qca-qt6)
 BuildRequires:  pkgconfig(libical)
 BuildRequires:  pkgconfig(libxml-2.0)
 BuildRequires:  pkgconfig(libxslt)
+BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(shared-mime-info)
-
-%if 0%{?tests}
-BuildRequires:  dbus-x11
-BuildRequires:  akonadi-mysql
-BuildRequires:  xorg-x11-server-Xvfb
-%endif
 
 Requires:       %{name}-libs%{?_isa} = %{epoch}:%{version}-%{release}
 Requires:       kf6-kirigami-addons%{?_isa}
@@ -84,37 +74,28 @@ Requires:       kf6-kirigami-addons%{?_isa}
 %description
 %{summary}.
 
-%package libs
-Summary: %{name} runtime libraries
-Obsoletes: kf5-kmailtransport-akonadi < 23.08.0
-Requires: %{name} = %{epoch}:%{version}-%{release}
-Requires: akonadi-server%{?_isa} >= %{majmin_ver_kf6}
-%description libs
+%package        libs
+Summary:        %{name} runtime libraries
+Obsoletes:      kf5-kmailtransport-akonadi < 23.08.0
+Requires:       %{name} = %{epoch}:%{version}-%{release}
+Requires:       akonadi-server%{?_isa} >= %{majmin_ver_kf6}
+%description    libs
 %{summary}.
-
 
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
 
-
 %build
-%cmake_kf6 \
-  -DBUILD_TESTING:BOOL=%{?tests:ON}%{!?tests:OFF}
-
+%cmake_kf6
 %cmake_build
-
 
 %install
 %cmake_install
 
 %find_lang %{name} --all-name --with-html
 
-
 %check
-%if 0%{?tests}
-xvfb-run -a bash -c "%ctest" || :
-%endif
 desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 
 %files -f %{name}.lang
@@ -122,15 +103,14 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %{_kf6_bindir}/akonadi_*
 %{_kf6_bindir}/gidmigrator
 %{_kf6_datadir}/akonadi/agents/*
-%{_kf6_datadir}/akonadi/firstrun/*
 %{_kf6_datadir}/akonadi/davgroupware-providers/*
+%{_kf6_datadir}/akonadi/firstrun/*
 %{_kf6_datadir}/applications/org.kde.akonadi_*.desktop
 %{_kf6_datadir}/dbus-1/interfaces/*.xml
 %{_kf6_datadir}/icons/hicolor/*/apps/*
 %{_kf6_datadir}/knotifications6/*
 %{_kf6_datadir}/mime/packages/kdepim-mime.xml
 %{_kf6_datadir}/qlogging-categories6/*%{name}.*
-
 
 %files libs
 %{_kf6_libdir}/libakonadi-filestore.so.*
@@ -141,11 +121,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %{_kf6_libdir}/libmaildir.so.*
 %{_kf6_libdir}/libnewmailnotifier.so.*
 %{_kf6_plugindir}/kio/akonadi.so
-# todo: enumerate akonadi config plugins -- rdieter
 %{_kf6_qtplugindir}/pim6/akonadi/config/
 %{_kf6_qtplugindir}/pim6/kcms/common/kcm_ldap.so
 %{_kf6_qtplugindir}/pim6/mailtransport/mailtransport_akonadiplugin.so
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}

@@ -1,6 +1,6 @@
-%global commit0 04a2ee8545bf1b09ca369ad3b398a965e3b47590
+%global commit0 4561857f459341249365e3c2fcb310d347c66605
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 79
+%global bumpver 80
 
 Name:           kwin
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -27,6 +27,7 @@ BuildRequires:  cmake(KF6GuiAddons)
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6IdleTime)
 BuildRequires:  cmake(KF6KCMUtils)
+BuildRequires:  cmake(KF6KIO)
 BuildRequires:  cmake(KF6Kirigami)
 BuildRequires:  cmake(KF6NewStuff)
 BuildRequires:  cmake(KF6Notifications)

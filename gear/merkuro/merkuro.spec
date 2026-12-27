@@ -1,6 +1,6 @@
-%global commit0 c4ec9679a92d8e7165b458b86c7a78340d627ff2
+%global commit0 8fdbec808503aada1c97553ecbfd70bd30bd39f1
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 18
+%global bumpver 19
 
 Name:           merkuro
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -53,7 +53,6 @@ BuildRequires:  cmake(KPim6MessageComposer)
 BuildRequires:  cmake(KPim6MessageCore)
 BuildRequires:  cmake(KPim6MessageList)
 BuildRequires:  cmake(KPim6MimeTreeParserCore)
-BuildRequires:  cmake(KPim6PimCommonAkonadi)
 
 BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6DBus)
@@ -109,11 +108,9 @@ Requires:       qt6qml(org.kde.plasma.plasmoid)
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
 
-
 %build
 %cmake_kf6
 %cmake_build
-
 
 %install
 %cmake_install
@@ -121,11 +118,9 @@ Requires:       qt6qml(org.kde.plasma.plasmoid)
 
 rm %{buildroot}%{_kf6_libdir}/libmerkuro_contact.so %{buildroot}%{_kf6_libdir}/libMerkuroComponents.so
 
-
 %check
 desktop-file-validate %{buildroot}/%{_datadir}/applications/*.desktop
 appstream-util validate-relax --nonet %{buildroot}%{_kf6_metainfodir}/*.xml ||:
-
 
 %files -f %{name}.lang
 %license LICENSES/*
