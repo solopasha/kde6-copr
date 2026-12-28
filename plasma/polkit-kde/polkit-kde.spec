@@ -1,6 +1,6 @@
-%global commit0 20cfab782042ad209b1429609a0c75f73a2a89ff
+%global commit0 5a11c1d7a4b10c15cc126c2466dd89dc6365262d
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global base_name polkit-kde-agent-1
 

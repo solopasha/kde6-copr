@@ -1,6 +1,6 @@
 %global commit0 b627ec150ec02c2d2d935209fb7028a822c2a7f3
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 11
+%global bumpver 12
 
 Name:           akonadi-contacts
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

@@ -1,6 +1,6 @@
-%global commit0 fb278cc4a4c43353b1de65096338d9d20ee99e2c
+%global commit0 746c2b1bda7ba5098c0e6f75c2c9f5371a960800
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 %global framework kiconthemes
 

@@ -1,6 +1,6 @@
-%global commit0 8fdbec808503aada1c97553ecbfd70bd30bd39f1
+%global commit0 75e1d34818ae9bda4aa410048cdf48ca341b5de6
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 19
+%global bumpver 21
 
 Name:           merkuro
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

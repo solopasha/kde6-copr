@@ -1,21 +1,18 @@
-%global commit0 4f5f950fd7879c17e4b0a641b01d9b5a3337617e
+%global commit0 2d0bdffee998d2336ecbbfb08736c3921da97db6
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 9
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1895674
 %global _lto_cflags %{nil}
 
-Name:    libkgapi
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
-Summary: Library to access to Google services
+Name:           libkgapi
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
+Summary:        Library to access to Google services
 
-License: GPLv2+
-URL:     https://invent.kde.org/pim/%{name}
+License:        GPLv2+
+URL:            https://invent.kde.org/pim/%{name}
 %apps_source
-
-BuildRequires:  kf6-rpm-macros
-BuildRequires:  extra-cmake-modules
 
 BuildRequires:  cmake(KF6CalendarCore)
 BuildRequires:  cmake(KF6Contacts)
@@ -25,8 +22,8 @@ BuildRequires:  cmake(Qt6Core)
 BuildRequires:  cmake(Qt6Network)
 BuildRequires:  cmake(Qt6Widgets)
 
+BuildRequires:  cmake(Qt6Keychain)
 BuildRequires:  pkgconfig(libsasl2)
-
 
 %description
 Library to access to Google services, this package is needed by kdepim-runtime
@@ -41,22 +38,18 @@ Requires:       cmake(KF6Contacts)
 Libraries and header files for developing applications that use akonadi-google
 resources.
 
-
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
-
 
 %build
 %cmake_kf6
 %cmake_build
 
-
 %install
 %cmake_install
 
 %find_lang_kf6 libkgapi6_qt
-
 
 %files -f libkgapi6_qt.lang
 %doc README*
