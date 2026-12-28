@@ -1,6 +1,6 @@
-%global commit0 819e945fce105af13a58bf906bf12c762e8eebd4
+%global commit0 918e794578f908340b7b74661ef58aef84bec996
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 24
+%global bumpver 25
 
 Name:           kdepim-runtime
 Summary:        KDE PIM Runtime Environment

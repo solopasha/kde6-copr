@@ -1,6 +1,6 @@
-%global commit0 4f5f950fd7879c17e4b0a641b01d9b5a3337617e
+%global commit0 b2353e580faf6854586216b76790d39ef2a62bac
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1895674
 %global _lto_cflags %{nil}
