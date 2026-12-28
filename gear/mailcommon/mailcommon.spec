@@ -1,6 +1,6 @@
-%global commit0 8c8c0bf481bc99e1aad12bc7780866200e793a2c
+%global commit0 aa1ccc2b9482bde50db7c038f2f1dfe6576fdbb4
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 18
+%global bumpver 19
 
 Name:           mailcommon
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

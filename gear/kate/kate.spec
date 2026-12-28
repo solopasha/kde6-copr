@@ -1,6 +1,6 @@
-%global commit0 4e595aaa7258622f9f1be2538b9464b5eb090e2b
+%global commit0 d278542e6d0d8ce70748e5d44710862725d30685
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 34
+%global bumpver 35
 
 Name:           kate
 Summary:        Advanced Text Editor

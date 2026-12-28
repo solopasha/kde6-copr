@@ -1,6 +1,6 @@
 %global commit0 cec0678e3bf3ce78fe81fe836793403b3ccebbaa
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 10
+%global bumpver 11
 
 Name:           akonadi-mime
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
@@ -34,6 +34,7 @@ Obsoletes:      kf5-akonadi-mime < 24.01.80-1
 Summary:        Development files for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       cmake(KPim6Akonadi)
+Requires:       cmake(KPim6IMAP)
 %description    devel
 The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.

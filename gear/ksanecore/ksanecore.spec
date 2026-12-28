@@ -1,6 +1,6 @@
-%global commit0 d0ef58de827c16468e7b9de23918360bd457ec9c
+%global commit0 8feaf84463dfd090e3a83a191090ffa106c2e532
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           ksanecore
 Summary:        Library providing logic to interface scanners

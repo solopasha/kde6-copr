@@ -1,6 +1,6 @@
-%global commit0 84c482fc2ed9816a053eaf3c960810b7ebc7cebb
+%global commit0 69fcc8a3135ee1f6976dd3edfbd216494edf4aa7
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 
 Name:    ksystemlog
