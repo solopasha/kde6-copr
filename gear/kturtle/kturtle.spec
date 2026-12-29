@@ -1,6 +1,6 @@
-%global commit0 26cee792768d6e413426c65a2856e27e9feae2bb
+%global commit0 39903606253f2062bc8f91b0f979e72616be656b
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:    kturtle
 Summary: Educational Programming Environment 
