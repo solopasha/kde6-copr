@@ -1,6 +1,6 @@
-%global commit0 0862ea91e591418d7bcb4fe479ede7a7817afeb8
+%global commit0 86ce1687b4c9ff73e7b211cbb518e45558684327
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 20
+%global bumpver 21
 
 %global orgname org.kde.plasma-welcome
 

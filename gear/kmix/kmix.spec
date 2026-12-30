@@ -1,6 +1,6 @@
-%global commit0 3308687b2bc0a58eced21f5aac4e05508427ea86
+%global commit0 4175449ac797f1cd55776125b2fbeb6a99ee9be9
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           kmix
 Summary:        KDE volume control

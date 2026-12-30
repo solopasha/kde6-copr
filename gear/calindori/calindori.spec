@@ -1,6 +1,6 @@
-%global commit0 b21801215567a24f46aea2a298a313e3cfdedd3e
+%global commit0 8d1176811a140929ecfed5bb95cabdec9e745683
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           calindori
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

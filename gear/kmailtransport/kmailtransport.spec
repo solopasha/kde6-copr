@@ -1,6 +1,6 @@
-%global commit0 6d7b0970fbff01914cb963a1ff0cdd4789b8aac4
+%global commit0 92c23ae39e0618424193fd52ef60bc0262adbc36
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 10
+%global bumpver 11
 
 Name:           kmailtransport
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

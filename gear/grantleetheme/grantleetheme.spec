@@ -1,6 +1,6 @@
-%global commit0 63ba0f45eb05c426dabc00a44089c28127b735df
+%global commit0 6cb70001e1ccf05051f6292385b95081644e682b
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 10
+%global bumpver 11
 
 Name:    grantleetheme
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

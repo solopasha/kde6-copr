@@ -1,6 +1,6 @@
-%global commit0 4f7eb51f78f8afb2f207c39a0058709d9fda5441
+%global commit0 4a8c57fcf470e1083666bc82e3f7b0bc1bdb6cbd
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 11
+%global bumpver 12
 
 #global tests 1
 
