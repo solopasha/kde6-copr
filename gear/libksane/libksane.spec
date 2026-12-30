@@ -1,6 +1,6 @@
-%global commit0 1b020e68701d5f0ff714b4fa409f451964051efc
+%global commit0 5ab79c4986242a601320affb71fafb8317212f5f
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           libksane
 Summary:        SANE Library interface for KDE

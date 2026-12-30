@@ -1,6 +1,6 @@
-%global commit0 6d1abe2845f1ec72071dedbb9340b38736c7ea07
+%global commit0 f619a36873a6c634b1b9f169808e185d6e573561
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 5
+%global bumpver 6
 
 %global framework kunitconversion
 

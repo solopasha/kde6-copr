@@ -1,6 +1,6 @@
-%global commit0 87392be8d6923d90645508ef13199fca93700697
+%global commit0 d268395f4255895e64e40bc19e1d5f1a627ad359
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:    kcron
 Summary: Cron KDE configuration module
