@@ -1,6 +1,6 @@
-%global commit0 539ca32ea9b0c99b22247d9631e75f1ab0785493
+%global commit0 816b50535a680e59d3b83d8d9570109bfcb35cfb
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global framework kitemmodels
 

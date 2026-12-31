@@ -1,6 +1,6 @@
-%global commit0 38e100e5646fdbd478ae7e6d30ef26e9ca4586d0
+%global commit0 792ef3aa460087fcc561e743194219762219f3b7
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework kdesu
 

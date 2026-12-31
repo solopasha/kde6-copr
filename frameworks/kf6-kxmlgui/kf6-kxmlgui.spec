@@ -1,6 +1,6 @@
-%global commit0 4c824d4cef79840903b1b374cc7c467fd2967fdd
+%global commit0 d51cd8c36525efbc96405d6e487a0d73a920eadf
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 5
+%global bumpver 6
 
 %global framework kxmlgui
 

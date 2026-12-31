@@ -1,6 +1,6 @@
-%global commit0 3b6da6b34a648e80e4fb0cbf73d1ad8069ce843a
+%global commit0 dc081de12d1a3cf4fec3a38c3f93e068d13004bc
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 %global framework kwallet
 

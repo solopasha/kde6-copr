@@ -1,6 +1,6 @@
-%global commit0 61212972bbdd63f925b153605a3cd24fc08171a0
+%global commit0 a19edbd88a0c386361a8c3df78f1a54470e66503
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global framework syndication
 

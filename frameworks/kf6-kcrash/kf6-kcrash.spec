@@ -1,6 +1,6 @@
-%global commit0 29393820460ae891c70ec46410a1c240d493fecc
+%global commit0 19df821125b132253ab698267e04e7a2ec0dab94
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework kcrash
 

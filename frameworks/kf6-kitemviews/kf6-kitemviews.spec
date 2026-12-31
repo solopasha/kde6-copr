@@ -1,6 +1,6 @@
-%global commit0 b77465aca8a48cc443d81fe3af63a52c68c94b41
+%global commit0 58638121631515a491b89c1eb69c2e6bdecd6eae
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global framework kitemviews
 

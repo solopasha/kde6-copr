@@ -1,6 +1,6 @@
-%global commit0 623b70d402eb3caa1cc9358ba1861da858dec533
+%global commit0 b591dde7f6d73ecbf7edba575d535b193f12c6ce
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework kdnssd
 

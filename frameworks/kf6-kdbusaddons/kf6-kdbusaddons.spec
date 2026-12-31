@@ -1,6 +1,6 @@
-%global commit0 fb54ad22d86a35f69c81c85d8495ba0ecc824c96
+%global commit0 f9ef7388d806dda0c53a823f31ab8ab93d5b9418
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 %global framework kdbusaddons
 

@@ -1,6 +1,6 @@
-%global commit0 d556e33065a6a7758c9c4c95e60fe9b3866bc7c3
+%global commit0 09c351a9e8c5d53e98fd026df379214d76cb2305
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 %global framework kparts
 

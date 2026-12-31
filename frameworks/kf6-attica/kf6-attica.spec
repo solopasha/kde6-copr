@@ -1,6 +1,6 @@
-%global commit0 adeaf0c73ff93ffa2331b2cc72180e0e7bba0f37
+%global commit0 ea2641cd9194c347094d1c5b10455861239f5792
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 %global framework attica
 

@@ -1,6 +1,6 @@
-%global commit0 ed34bc951eb45b1f1edfaccbd40cc34248fe3c48
+%global commit0 4b4ab9a119f4bf1870adb413e0a8c59a97345754
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global framework kcontacts
 

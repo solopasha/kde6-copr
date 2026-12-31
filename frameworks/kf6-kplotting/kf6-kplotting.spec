@@ -1,6 +1,6 @@
-%global commit0 914ae4ef2b81d36cb2e464d6d25bd67c5304a0ab
+%global commit0 3db4d87992da26d7cf767da767eab2534049eefd
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework kplotting
 

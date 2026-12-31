@@ -1,6 +1,6 @@
-%global commit0 e3bd59cb76e72377ef2c5fb6120f961abb5ae383
+%global commit0 cac520c76ea36bd1c8600798403d3694728821d2
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global framework kglobalaccel
 

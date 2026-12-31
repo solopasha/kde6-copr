@@ -1,6 +1,6 @@
-%global commit0 bf2c2898dc2fc90a5eccf7fd959fcba75ca98e85
+%global commit0 8559b61ca34e2fae4c235ebcdff75e1358906646
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 %global framework frameworkintegration
 

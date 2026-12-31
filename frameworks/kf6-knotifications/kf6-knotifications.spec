@@ -1,6 +1,6 @@
-%global commit0 025b6d5d2044aaf9129b538f2482197f1eaad3ce
+%global commit0 9d3dac94e3b62dc46749165ba691aee3767a6ba0
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 %global framework knotifications
 

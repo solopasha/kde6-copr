@@ -1,6 +1,6 @@
-%global commit0 04ae034c2904b8bd9708c9bd59a6f7f8bdcad901
+%global commit0 b20266d4a150dde1c72baebf2fd24f7b22f50cbd
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 %global framework kbookmarks
 

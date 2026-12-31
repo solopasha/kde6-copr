@@ -1,6 +1,6 @@
-%global commit0 a7b799163416115c13f43d3f898b19ff94de60d6
+%global commit0 c26545d325af846b1fe60ec66dfcb44755fc6c07
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 %global framework krunner
 

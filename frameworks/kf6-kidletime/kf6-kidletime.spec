@@ -1,6 +1,6 @@
-%global commit0 d34a46a304ad9166688566e87f3e5b02213ea856
+%global commit0 e20a3893f857c1229250fdafe8e84a22f07bde30
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework kidletime
 

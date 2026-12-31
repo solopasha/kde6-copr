@@ -1,6 +1,6 @@
-%global commit0 0c956240af150072ea245ffd40d02afe900bc65f
+%global commit0 739f2800ee4fcb9340c9ef76b2695f9f06b60102
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 %global framework kcolorscheme
 

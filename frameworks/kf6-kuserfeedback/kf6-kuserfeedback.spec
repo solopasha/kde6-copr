@@ -1,6 +1,6 @@
-%global commit0 06c6d7416da8312c1099f12b1a45a30120ec5e6a
+%global commit0 2fde8571cecc05b46323f247cb37b493880bbf6c
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 %global framework kuserfeedback
 
