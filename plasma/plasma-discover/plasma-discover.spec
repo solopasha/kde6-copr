@@ -1,6 +1,6 @@
-%global commit0 5ec270c540df98d4f0f6083410f910f1e015963b
+%global commit0 3af0d358b983130af16fb5fd683a720a30cb0645
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 44
+%global bumpver 45
 
 %global base_name discover
 # enable snap support (or not)

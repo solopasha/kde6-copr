@@ -1,6 +1,6 @@
-%global commit0 97e58997be6743c5212f4c448145e3c89d6c6de0
+%global commit0 7467776194fb4b6a459f04125565c82fd99fa5eb
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:           kunifiedpush
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

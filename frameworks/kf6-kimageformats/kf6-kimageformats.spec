@@ -1,6 +1,6 @@
-%global commit0 34e02756a5708c9bb672c222ddea965af3f8d260
+%global commit0 74a4a1cdd222cc3c062a9f3b2d615da1c658f832
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
 %global framework kimageformats
 
