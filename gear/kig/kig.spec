@@ -1,6 +1,6 @@
-%global commit0 12bc39c3ae8fd50f694298dc3d9ef1cf1766b83b
+%global commit0 f2ed7909977313161939ff842d83763938154925
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %define _python3_include %(%{__python3} -Ic 'from sysconfig import get_path; print(get_path("include"))')
 %define _python3_lib /usr/%{_lib}/lib%(basename %{_python3_include}).so

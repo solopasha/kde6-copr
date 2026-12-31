@@ -1,25 +1,24 @@
-%global commit0 4dbc6e4d088494af65f2a55ce519ce5dd5cb249e
+%global commit0 011b163f8559d248f070364cbc0fee0526e6a52c
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 10
+%global bumpver 11
 
-Name:    kdebugsettings
-Summary: Application to choose which QLoggingCategory are displayed
-Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
-Release: 1%{?dist}
+Name:           kdebugsettings
+Summary:        Application to choose which QLoggingCategory are displayed
+Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Release:        1%{?dist}
 
-License: LGPL-2.0-or-later
-URL:     https://invent.kde.org/utilities/kdebugsettings
+License:        LGPL-2.0-or-later
+URL:            https://invent.kde.org/utilities/kdebugsettings
 %apps_source
 
 BuildRequires:  desktop-file-utils
-BuildRequires:  extra-cmake-modules
-BuildRequires:  kf6-rpm-macros
 
 BuildRequires:  cmake(KF6Completion)
 BuildRequires:  cmake(KF6Config)
 BuildRequires:  cmake(KF6CoreAddons)
 BuildRequires:  cmake(KF6Crash)
 BuildRequires:  cmake(KF6DBusAddons)
+BuildRequires:  cmake(KF6DocTools)
 BuildRequires:  cmake(KF6I18n)
 BuildRequires:  cmake(KF6IconThemes)
 BuildRequires:  cmake(KF6KCMUtils)
@@ -31,30 +30,24 @@ BuildRequires:  cmake(Qt6Widgets)
 
 Requires:       kf6-qqc2-desktop-style%{?_isa}
 
-
 %description
 %{summary}.
-
 
 %prep
 %{!?bumpver:%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'}
 %autosetup -n %{sourcerootdir} -p1
 
-
 %build
 %cmake_kf6
 %cmake_build
-
 
 %install
 %cmake_install
 
 %find_lang %{name} --all-name --with-html --with-man
 
-
 %check
 desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/*.desktop
-
 
 %files -f %{name}.lang
 %license LICENSES/*
@@ -68,7 +61,6 @@ desktop-file-validate %{buildroot}%{_kf6_datadir}/applications/*.desktop
 %{_kf6_libdir}/libkdebugsettingscore.so.*
 %{_kf6_metainfodir}/org.kde.kdebugsettings.*.xml
 %{_kf6_qtplugindir}/plasma/kcms/systemsettings/kcm_debugsettings.so
-
 
 %changelog
 %{?kde_snapshot_changelog_entry}

@@ -1,6 +1,6 @@
-%global commit0 093f8706d3dda0a7755c6bc138ea3b7870387b37
+%global commit0 901bf45f28b4098162a93f435b905d26aee386ec
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 37
+%global bumpver 38
 
 Name:           plasma-bigscreen
 Summary:        Plasma shell for TVs
@@ -88,10 +88,10 @@ mkdir -p %{buildroot}%{_udevrulesdir}
 mv %{buildroot}%{_kf6_libdir}/udev/rules.d/40-uinput.rules %{buildroot}%{_udevrulesdir}/40-uinput.rules
 
 %files -f %{name}.lang
-%{_kf6_bindir}/plasma-bigscreen-linkredirector
 %{_kf6_bindir}/plasma-bigscreen-common-env
 %{_kf6_bindir}/plasma-bigscreen-envmanager
 %{_kf6_bindir}/plasma-bigscreen-inputhandler
+%{_kf6_bindir}/plasma-bigscreen-linkredirector
 %{_kf6_bindir}/plasma-bigscreen-settings
 %{_kf6_bindir}/plasma-bigscreen-swap-session
 %{_kf6_bindir}/plasma-bigscreen-uvcviewer
@@ -101,6 +101,7 @@ mv %{buildroot}%{_kf6_libdir}/udev/rules.d/40-uinput.rules %{buildroot}%{_udevru
 %{_kf6_datadir}/applications/org.kde.plasma.bigscreen.*.desktop
 %{_kf6_datadir}/applications/plasma-bigscreen-swap-session.desktop
 %{_kf6_datadir}/dbus-1/interfaces/org.kde.biglauncher.xml
+%{_kf6_datadir}/kwin/scripts/bigscreendialogs/
 %{_kf6_datadir}/plasma/look-and-feel/org.kde.plasma.bigscreen/
 %{_kf6_datadir}/plasma/plasmoids/org.kde.bigscreen.homescreen/
 %{_kf6_datadir}/plasma/shells/org.kde.plasma.bigscreen/
