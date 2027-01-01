@@ -1,6 +1,6 @@
-%global commit0 85061695b740583d9b9b000051a11c43a700efbc
+%global commit0 9c31321e2c1765584a208b7095c38bb78ed3f194
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 7
+%global bumpver 8
 
 Name:           grantlee-editor
 Summary:        KMail Theme Editor
