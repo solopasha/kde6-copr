@@ -1,6 +1,6 @@
-%global commit0 599269f7b062ce5b77c2a8ce3f6e08c48b649426
+%global commit0 bed51451778dd62129f067f2288de6260dbccf54
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 %global framework kcompletion
 

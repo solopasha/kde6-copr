@@ -1,6 +1,6 @@
-%global commit0 a5e34bec8964ffa280b78de6bbe5b0c62b99525d
+%global commit0 2f512c7e6aa62e77158a580f0676d38e73b0a555
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 10
+%global bumpver 11
 
 %global framework sonnet
 

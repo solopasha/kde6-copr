@@ -1,6 +1,6 @@
-%global commit0 71b4212ff755534a2c2f298c9fd0851a9cc75d45
+%global commit0 a823de2583226a895d2b57887a71ebf90e62bf7c
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:           kgraphviewer
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

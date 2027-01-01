@@ -1,6 +1,6 @@
-%global commit0 ff9cdc9c063999dcbcc251b0f256c52960b29cb3
+%global commit0 da9e9f34f692c56607a5fe4314cdacd70ae64a0f
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 5
+%global bumpver 6
 
 %global framework knewstuff
 
