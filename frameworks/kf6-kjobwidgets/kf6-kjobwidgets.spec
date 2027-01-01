@@ -1,11 +1,11 @@
-%global commit0 56c9707b90bc260c77eca32d87dbab75fc934c90
+%global commit0 87cb09d409a6f5ee65754653573d92542bdd75fd
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 1
 
 %global framework kjobwidgets
 
 Name:           kf6-%{framework}
-Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.35.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        KDE Frameworks 6 Tier 2 addon for KJobs
 # The following are in the LICENSES folder, but go unused: LGPL-3.0-only, LicenseRef-KDE-Accepted-LGPL

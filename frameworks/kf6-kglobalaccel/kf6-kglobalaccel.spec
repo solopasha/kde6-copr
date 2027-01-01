@@ -1,11 +1,11 @@
-%global commit0 e3bd59cb76e72377ef2c5fb6120f961abb5ae383
+%global commit0 63f4b2c7eb868df996ea48cb46d49440fcb6e5a4
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 1
 
 %global framework kglobalaccel
 
 Name:           kf6-%{framework}
-Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.35.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        KDE Frameworks 6 Tier 3 integration module for global shortcuts
 

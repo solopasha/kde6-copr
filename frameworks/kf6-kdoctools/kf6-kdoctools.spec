@@ -1,11 +1,11 @@
-%global commit0 aa3b5d0bfa250f221a2c417de8daa865d8a054f9
+%global commit0 db29f363f1c4d33d0e226f2bee13b62d5279d3e1
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 1
 
 %global framework kdoctools
 
 Name:           kf6-%{framework}
-Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.35.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        KDE Frameworks 6 Tier 2 addon for generating documentation
 

@@ -1,11 +1,11 @@
-%global commit0 fbc480d5e673fb7cd9a55faf0781863d06da6c27
+%global commit0 1dd7bc5729b13ce47f6da7a4e2ad2b279a4fe9a9
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 18
+%global bumpver 1
 
 %global framework kio
 
 Name:           kf6-%{framework}
-Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.35.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        KDE Frameworks 6 Tier 3 solution for filesystem abstraction
 

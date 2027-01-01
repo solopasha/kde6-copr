@@ -1,11 +1,11 @@
-%global commit0 953a8070c0772bf4e6420dd5a4b3ad5efcb75dd0
+%global commit0 9d3bb432a361b18e74aa62e82adbf870d68e7c3a
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 1
 
 %global framework kstatusnotifieritem
 
 Name:           kf6-%{framework}
-Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.35.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        Implementation of Status Notifier Items
 

@@ -1,11 +1,11 @@
-%global commit0 f619a36873a6c634b1b9f169808e185d6e573561
+%global commit0 7ed1dd6afe251b574e65b146eb9a55e73fea1085
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 1
 
 %global framework kunitconversion
 
 Name:           kf6-%{framework}
-Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.35.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        Converting physical units
 
