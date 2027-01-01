@@ -1,11 +1,11 @@
-%global commit0 1e3cdb08940300b6be0856a556366d5a1bac770f
+%global commit0 d92a51c513d6863a2c8001dacf0ae8aefbd655ff
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 9
+%global bumpver 1
 
 %global framework syntax-highlighting
 
 Name:           kf6-%{framework}
-Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.35.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        KDE Frameworks 6 Syntax highlighting engine for Kate syntax definitions
 License:        MIT AND BSD-2-Clause AND BSD-3-Clause AND CC0-1.0 AND GPL-2.0-only AND LGPL-2.0-or-later

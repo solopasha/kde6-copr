@@ -1,11 +1,11 @@
-%global commit0 b60a941945b9310059be0ce1f32b8814ae28af5e
+%global commit0 0f1df78a84f6a2d708ab580c5de3cf3f1bb90bbc
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 1
 
 %global framework networkmanager-qt
 
 Name:           kf6-%{framework}
-Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.35.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        A Tier 1 KDE Frameworks 6 module that wraps NetworkManager DBus API
 License:        LGPL-2.0-or-later AND GPL-2.0-only AND GPL-3.0-only AND LGPL-2.1-only AND LGPL-3.0-only AND LicenseRef-KDE-Accepted-GPL AND LicenseRef-KDE-Accepted-LGPL AND CC0-1.0

@@ -1,11 +1,11 @@
-%global commit0 0085c890d4a335b76f42c8f7ba501c756e09ca13
+%global commit0 d2f6ad0395b2acce4ee4ac59d105514904ac9701
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 8
+%global bumpver 1
 
 %global framework kholidays
 
 Name:           kf6-%{framework}
-Version:        6.34.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
+Version:        6.35.0%{?bumpver:~%{bumpver}.git%{shortcommit0}}
 Release:        1%{?dist}
 Summary:        The KHolidays Library
 
