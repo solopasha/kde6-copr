@@ -1,6 +1,6 @@
-%global commit0 0de39997866f850a9e7708796d63892631a2eb76
+%global commit0 9c4318bb8fd3d31bf18bb4222b002e30761868e8
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 11
+%global bumpver 12
 
 Name:    kimap
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

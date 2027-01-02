@@ -1,6 +1,6 @@
-%global commit0 ce537008dce6de14a1e345a37c53070f129f675c
+%global commit0 b08371526ae80ee18e981f2c54e86449311bcac8
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:           rocs
 Summary:        Graph Theory IDE

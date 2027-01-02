@@ -1,6 +1,6 @@
-%global commit0 20dcc6e3a5ecd345337fe70178ef701604062da9
+%global commit0 8524138fc76c636e4d7feeb93b7b1913356161fa
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 2
+%global bumpver 3
 
 Name:           telly-skout
 Version:        27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

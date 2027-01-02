@@ -1,6 +1,6 @@
-%global commit0 8b5a255b7aaed2cf1f97f77767da7ea282347f79
+%global commit0 c1c06b09ff65d7bda0dbcd56db2f269ad0085995
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 11
+%global bumpver 12
 
 %global base_name kup
 
