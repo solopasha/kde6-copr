@@ -1,6 +1,6 @@
-%global commit0 18b7ed886fd10f89c537196f84f697d69cfb183b
+%global commit0 14a2350346f9220c3f2bd892ac27371b5afe82ea
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 6
+%global bumpver 7
 
 Name:    ksmtp
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

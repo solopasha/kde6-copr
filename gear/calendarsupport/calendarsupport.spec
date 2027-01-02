@@ -1,6 +1,6 @@
-%global commit0 bafe3f16603ccb5edd1aca89ded94c9f8617c824
+%global commit0 e3ac991b7b55d910c43530cc9093bba98f990646
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 16
+%global bumpver 17
 
 Name:    calendarsupport
 Version: 27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}

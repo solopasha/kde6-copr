@@ -1,6 +1,6 @@
-%global commit0 04901a9d58513958cea6ac65a99d07a525a11d89
+%global commit0 d13074b338f43b42bec46356815d31374dd1a9d2
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 Name:           kdecoration
 Summary:        A plugin-based library to create window decorations

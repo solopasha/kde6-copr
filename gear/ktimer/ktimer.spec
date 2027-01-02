@@ -1,6 +1,6 @@
-%global commit0 abb3ac57858dced11f9c071e6d90d4734f0ac9fb
+%global commit0 6918cbd393e949017772c03540581bb75c9dc75c
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 4
+%global bumpver 5
 
 Name:           ktimer
 Summary:        Task Scheduler

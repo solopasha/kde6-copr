@@ -1,6 +1,6 @@
-%global commit0 5e970a50f8b2ed2b52e3acc4c66c1a8f5b698e5a
+%global commit0 e40122b362609a54d678ad34d86a6454a52a26a8
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 1
+%global bumpver 2
 
 Name:           kwayland-integration
 Version:        6.8.80%{?bumpver:~%{bumpver}.git%{shortcommit0}}

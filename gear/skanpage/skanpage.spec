@@ -1,6 +1,6 @@
-%global commit0 10cb6fdc19eee0bee7969b29adc04aa1bad9d7b1
+%global commit0 f53fa6bffd9d22bf96da624bcd24bda62ce61d88
 %global shortcommit0 %{sub %{commit0} 1 7}
-%global bumpver 3
+%global bumpver 4
 
 Name:     skanpage
 Version:  27.03.70%{?bumpver:~%{bumpver}.git%{shortcommit0}}
